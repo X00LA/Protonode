@@ -2,7 +2,15 @@
 
 Protonode is a local, open tool for planning games and fictional worlds. Characters, mechanics, levels and story elements are nodes, and typed connections show how they depend on each other.
 
-The milestones are in order, but have no fixed dates. Details may change as the project develops.
+The milestones are in order, but have no fixed dates. Details may change as the project develops. Finished work is described in the [changelog](CHANGELOG.md).
+
+| Milestone | Status |
+|---|---|
+| 1: Usable editor | In progress |
+| 2: Larger projects | Some parts finished early |
+| 3: Team server | Planned |
+| 4: AI assistance | Planned |
+| 5: Plugins | Planned |
 
 ## Platforms
 
@@ -27,17 +35,21 @@ The structure of the code is described in [docs/ARCHITECTURE.md](docs/ARCHITECTU
 
 Goal: plan a small game concept from start to finish in Protonode.
 
-- [ ] Canvas with pan, zoom and multi-select
+- [x] Canvas with pan, zoom and multi-select
+- [x] Grid with optional snapping
 - [x] Create, move and connect nodes by drag and drop
 - [x] Node types: character, location, item, mechanic, level, story element, plus a generic node
 - [x] Connections with type, direction and label (e.g. "requires", "unlocks", "is located in")
-- [ ] Node names and descriptions in plain text or Markdown
-- [ ] Tags, custom properties and images on nodes
+- [x] Node names in plain text, descriptions in plain text or Markdown
+- [x] Tags and custom properties on nodes
+- [ ] Images on nodes
 - [x] Undo and redo
 - [x] Search across nodes and connections
-- [ ] Save and load projects in an open, documented file format
+- [x] Save and load projects in an open, text-based file format
+- [ ] Documentation of the file format
 - [ ] Export as PNG and SVG
 - [x] Builds for Windows and Linux
+- [ ] First release to download
 
 Groundwork for the later server version:
 
@@ -63,10 +75,12 @@ Goal: keep a concept with hundreds of nodes manageable.
 - [ ] Share a project as a single file
 - [ ] Import and export of further formats (e.g. JSON Canvas, Mermaid, Markdown)
 - [x] Light and dark theme, color themes for nodes
-- [x] Interface in several languages
-- [ ] Translations checked by native speakers
-- [ ] Languages written from right to left
+- [x] Adjustable thickness of connections
 - [ ] More options for the appearance of nodes
+- [x] Interface in 15 languages
+- [ ] More languages: Belarusian, Bulgarian, Greek, Hungarian, Lithuanian, Macedonian, Portuguese (European), Romanian, Serbo-Croatian, Slovene and Swedish
+- [ ] Languages written from right to left
+- [ ] Translations checked by native speakers
 - [ ] Built-in help and an interactive tutorial with a sample project
 
 ## Milestone 3: Team server

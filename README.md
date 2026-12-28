@@ -23,17 +23,23 @@ Features and functionality may change frequently, and stability is not guarantee
 <p>Thanks to all people that have contributed to this project, whether through code, testing, feedback, or suggestions. Your support is greatly appreciated.</p>
 <br><br>
 <p><img src="https://img.shields.io/badge/FEATURES-%20-blue?logo=kedro&logoColor=white&logoSize=auto&labelColor=blue" alt="features"></p>
-<p>Protonode is a local, open tool for planning games and fictional worlds. These key features are planned:</p>
+<p>Protonode is a local, open tool for planning games and fictional worlds.</p>
 <ul>
-    <li><b>Visual editor:</b> create, move and connect nodes by drag and drop</li>
-    <li><b>Typed nodes and connections:</b> characters, locations, mechanics, levels and story elements, linked by relations such as "requires" or "unlocks"</li>
-    <li><b>Rich content:</b> Markdown, tags, custom properties and images on every node</li>
-    <li><b>Search and filters:</b> find nodes and connections quickly, even in large projects</li>
-    <li><b>Open file format:</b> text-based and documented</li>
-    <li><b>Team server:</b> work on projects together in the browser over the local network</li>
-    <li><b>Optional AI assistance:</b> local models or online providers</li>
-    <li><b>Plugins:</b> extend Protonode with your own node types, formats and tools</li>
+    <li><b>Visual editor:</b> create, move and connect nodes by drag and drop, on a grid with optional snapping ✅</li>
+    <li><b>Typed nodes and connections:</b> characters, locations, items, mechanics, levels and story elements, linked by relations such as "requires" or "unlocks" ✅</li>
+    <li><b>Rich content:</b> Markdown, tags and custom properties on every node ✅</li>
+    <li><b>Search:</b> find nodes and connections quickly ✅</li>
+    <li><b>Undo and redo:</b> for every change to a project ✅</li>
+    <li><b>Appearance:</b> light and dark theme, six color themes for nodes, adjustable thickness of connections ✅</li>
+    <li><b>Open file format:</b> projects are normal folders with a readable JSON file ✅</li>
+    <li><b>Images:</b> add pictures to nodes ✴️</li>
+    <li><b>Export:</b> save a project as PNG or SVG ✴️</li>
+    <li><b>Filters:</b> keep an overview of large projects ✴️</li>
+    <li><b>Team server:</b> work on projects together in the browser over the local network ✴️</li>
+    <li><b>Optional AI assistance:</b> local models or online providers ✴️</li>
+    <li><b>Plugins:</b> extend Protonode with your own node types, formats and tools ✴️</li>
 </ul>
+<p><b>Legend:</b> ✅ available, ✴️ planned</p>
 <br><br>
 <p><img src="https://img.shields.io/badge/MULTI--LANGUAGE--SUPPORT-%20-darkturquoise?logo=kedro&logoColor=white&logoSize=auto&labelColor=darkturquoise" alt="languages"></p>
 <p>Protonode aims to support multiple languages for a wider user base.</p>
@@ -66,6 +72,7 @@ Features and functionality may change frequently, and stability is not guarantee
     <li><b>Ukrainian</b> ✅</li>
 </ul>
 <p><b>Legend:</b> ✅ supported, ✴️ planned</p>
+<p>The translations other than English and German have not been checked by native speakers yet. Corrections are welcome.</p>
 <p>If you want your language to be supported, feel free to contribute translations or open a ticket with your request.</p>
 <br><br>
 <p><img src="https://img.shields.io/badge/SCREENSHOTS-%20-purple?logo=kedro&logoColor=white&logoSize=auto&labelColor=purple" alt="screenshots"></p>
@@ -84,21 +91,54 @@ Features and functionality may change frequently, and stability is not guarantee
 <p>A server version for shared use in the browser is planned for a later milestone.</p>
 <br><br>
 <p><img src="https://img.shields.io/badge/START-%20-darkgreen?logo=kedro&logoColor=white&logoSize=auto&labelColor=darkgreen" alt="start"></p>
+<p>There is no release to download yet. Until then, you can create the app yourself with the commands under "Development".</p>
 <p>Protonode does not need to be installed. Keep all files of its folder together.</p>
 <ul>
     <li><b>Windows:</b> open the folder <code>Protonode-windows</code> and double-click <code>Protonode.exe</code>. For quick access, right-click it and create a shortcut.</li>
     <li><b>Linux (x64):</b> unpack <code>Protonode-linux-x64.tar.gz</code> and double-click <code>Protonode.desktop</code>. Some desktops ask first whether you trust the file. If your file manager opens it as text (e.g. on GNOME), right-click <code>start.sh</code> and choose "Run as a Program". After the first start, Protonode is also in the application menu.</li>
 </ul>
 <br><br>
+<p><img src="https://img.shields.io/badge/USAGE-%20-slateblue?logo=kedro&logoColor=white&logoSize=auto&labelColor=slateblue" alt="usage"></p>
+<ol>
+    <li><b>Add nodes:</b> click a node type in the bar on the left.</li>
+    <li><b>Connect nodes:</b> choose the type of the connection in the toolbar, then drag from the dot on the right side of a node to the dot on the left side of another one.</li>
+    <li><b>Edit:</b> select a node or a connection and change it in the panel on the right.</li>
+    <li><b>Save:</b> choose a folder for the project. Each project needs its own folder.</li>
+</ol>
+<p>Language, theme, node colors, snapping and the thickness of connections can be changed in the settings.</p>
+<p><b>Keyboard shortcuts:</b></p>
+<table>
+    <tr><th>Keys</th><th>Action</th></tr>
+    <tr><td><kbd>Ctrl</kbd> + <kbd>N</kbd></td><td>New project</td></tr>
+    <tr><td><kbd>Ctrl</kbd> + <kbd>O</kbd></td><td>Open project</td></tr>
+    <tr><td><kbd>Ctrl</kbd> + <kbd>S</kbd></td><td>Save project</td></tr>
+    <tr><td><kbd>Ctrl</kbd> + <kbd>Z</kbd></td><td>Undo</td></tr>
+    <tr><td><kbd>Ctrl</kbd> + <kbd>Y</kbd> or <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Z</kbd></td><td>Redo</td></tr>
+    <tr><td><kbd>Ctrl</kbd> + <kbd>F</kbd></td><td>Search</td></tr>
+    <tr><td><kbd>Shift</kbd> + drag</td><td>Select several nodes</td></tr>
+    <tr><td>Arrow keys</td><td>Move the selected nodes</td></tr>
+    <tr><td><kbd>Delete</kbd> or <kbd>Backspace</kbd></td><td>Delete the selection</td></tr>
+</table>
+<br><br>
+<p><img src="https://img.shields.io/badge/PROJECT--FILES-%20-sienna?logo=kedro&logoColor=white&logoSize=auto&labelColor=sienna" alt="project files"></p>
+<p>A project is a normal folder on your computer. It contains the file <code>protonode.json</code> with all nodes and connections as readable text.</p>
+<ul>
+    <li><b>Share or back up:</b> copy the whole folder.</li>
+    <li><b>Private:</b> Protonode works without an internet connection or an account, and your projects stay on your computer.</li>
+</ul>
+<br><br>
 <p><img src="https://img.shields.io/badge/ROADMAP-%20-rebeccapurple?logo=kedro&logoColor=white&logoSize=auto&labelColor=rebeccapurple" alt="roadmap"></p>
 <p>These are the planned milestones. See the <a href="ROADMAP.md">full roadmap</a> for details.</p>
 <ul>
-    <li><b>Milestone 1:</b> Usable editor</li>
+    <li><b>Milestone 1:</b> Usable editor (in progress)</li>
     <li><b>Milestone 2:</b> Larger projects</li>
     <li><b>Milestone 3:</b> Team server</li>
     <li><b>Milestone 4:</b> AI assistance</li>
     <li><b>Milestone 5:</b> Plugins</li>
 </ul>
+<br><br>
+<p><img src="https://img.shields.io/badge/CHANGELOG-%20-crimson?logo=kedro&logoColor=white&logoSize=auto&labelColor=crimson" alt="changelog"></p>
+<p>All notable changes are listed in the <a href="CHANGELOG.md">changelog</a>.</p>
 <br><br>
 <p><img src="https://img.shields.io/badge/DEVELOPMENT-%20-teal?logo=kedro&logoColor=white&logoSize=auto&labelColor=teal" alt="development"></p>
 <p>You need <a href="https://nodejs.org">Node.js</a> 22.12 or newer. Run these commands in the project folder:</p>
