@@ -1,13 +1,13 @@
 import { LANGUAGES, THEMES, type Appearance, type Language } from "@protonode/core";
+import { MESSAGES, type Messages } from "@protonode/i18n";
 import { ipcMain, nativeTheme } from "electron";
 import { CHANNELS } from "../shared/desktopBridge.ts";
-import { MESSAGES, type DesktopMessages } from "./messages.ts";
 
 let language: Language = "en";
 
 /** Texts for the dialogs of the desktop app, in the language chosen in the editor. */
-export function messages(): DesktopMessages {
-  return MESSAGES[language];
+export function messages(): Messages["desktop"] {
+  return MESSAGES[language].desktop;
 }
 
 export function registerAppearanceHandler(): void {

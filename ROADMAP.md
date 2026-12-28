@@ -63,7 +63,9 @@ Goal: keep a concept with hundreds of nodes manageable.
 - [ ] Share a project as a single file
 - [ ] Import and export of further formats (e.g. JSON Canvas, Mermaid, Markdown)
 - [x] Light and dark theme, color themes for nodes
-- [x] Interface in several languages (English and German for now)
+- [x] Interface in several languages
+- [ ] Translations checked by native speakers
+- [ ] Languages written from right to left
 - [ ] More options for the appearance of nodes
 - [ ] Built-in help and an interactive tutorial with a sample project
 

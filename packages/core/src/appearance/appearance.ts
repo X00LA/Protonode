@@ -1,5 +1,21 @@
-/** Languages of the interface. Each one needs texts in the editor and in the desktop app. */
-export const LANGUAGES = ["en", "de"] as const;
+/** Languages of the interface, in the order of their own names. The texts are in the i18n package. */
+export const LANGUAGES = [
+  "cs",
+  "de",
+  "en",
+  "es",
+  "fr",
+  "it",
+  "nl",
+  "pl",
+  "pt",
+  "tr",
+  "ru",
+  "uk",
+  "ja",
+  "zh",
+  "ko",
+] as const;
 
 export type Language = (typeof LANGUAGES)[number];
 

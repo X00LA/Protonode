@@ -1,4 +1,4 @@
-import type { Messages } from "./messages.tsx";
+import type { Messages } from "../index.ts";
 
 export const de: Messages = {
   toolbar: {
@@ -52,7 +52,7 @@ export const de: Messages = {
   inspector: {
     title: "Details",
     hint: "Wähle einen Knoten oder eine Verbindung aus, um sie zu bearbeiten.",
-    selected: (count) => `${count} Elemente ausgewählt`,
+    selected: (count) => `Ausgewählte Elemente: ${count}`,
     unnamed: "Ohne Namen",
     type: "Typ",
     name: "Name",
@@ -86,6 +86,9 @@ export const de: Messages = {
       colorblind: "Für Farbenblinde geeignet",
       mono: "Einfarbig",
     },
+    canvas: "Zeichenfläche",
+    snapToGrid: "Knoten am Raster ausrichten",
+    connectionWidth: "Dicke der Verbindungen",
   },
   canvas: {
     nodeHelp:
@@ -99,5 +102,17 @@ export const de: Messages = {
     toggleInteractivity: "Bearbeiten sperren oder freigeben",
     miniMap: "Übersichtskarte",
     handle: "Verbindungspunkt",
+  },
+  desktop: {
+    cancel: "Abbrechen",
+    openProject: "Projektordner öffnen",
+    noProject: "Dieser Ordner enthält kein Protonode-Projekt.",
+    chooseFolder: "Ordner für das Projekt auswählen",
+    saveHere: "Hier speichern",
+    folderHasProject: "Dieser Ordner enthält bereits ein Protonode-Projekt.",
+    replaceProject: "Projekt ersetzen",
+    unsavedChanges: "Es gibt ungespeicherte Änderungen.",
+    unsavedChangesDetail: "Sie gehen verloren, wenn du fortfährst.",
+    discardChanges: "Änderungen verwerfen",
   },
 };

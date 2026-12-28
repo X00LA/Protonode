@@ -5,8 +5,10 @@ import {
   type Operation,
   type Project,
 } from "@protonode/core";
+import type { Messages } from "@protonode/i18n";
 import {
   Background,
+  BackgroundVariant,
   Controls,
   MiniMap,
   ReactFlow,
@@ -19,9 +21,9 @@ import {
 } from "@xyflow/react";
 import "@xyflow/react/style.css";
 import { useEffect, useState } from "react";
-import { useMessages, type Messages } from "../i18n/messages.tsx";
+import { useMessages } from "../i18n/messages.tsx";
 import { nodeColor } from "../settings/nodeColors.ts";
-import { mergeFlowElements, toFlowEdge, toFlowNode, type FlowNode } from "./flowElements.ts";
+import { GRID_SIZE, mergeFlowElements, toFlowEdge, toFlowNode, type FlowNode } from "./flowElements.ts";
 import { ProjectNodeView } from "./ProjectNodeView.tsx";
 
 const nodeTypes = { project: ProjectNodeView };
@@ -30,6 +32,9 @@ export interface CanvasProps {
   project: Project;
   /** Type for newly drawn connections. */
   connectionType: ConnectionType;
+  /** Thickness of the connections in pixels. */
+  connectionWidth: number;
+  snapToGrid: boolean;
   onChange(operations: readonly Operation[]): void;
 }
 
@@ -37,7 +42,7 @@ export interface CanvasProps {
  * Shows the project with React Flow.
  * React Flow keeps its own copy for smooth dragging. Finished changes are reported as operations.
  */
-export function Canvas({ project, connectionType, onChange }: CanvasProps) {
+export function Canvas({ project, connectionType, connectionWidth, snapToGrid, onChange }: CanvasProps) {
   const messages = useMessages();
   const [nodes, setNodes, onNodesChange] = useNodesState(project.nodes.map(toFlowNode));
   const [edges, setEdges, onEdgesChange] = useEdgesState<Edge>([]);
@@ -49,9 +54,11 @@ export function Canvas({ project, connectionType, onChange }: CanvasProps) {
   }, [project.nodes, setNodes]);
 
   useEffect(() => {
-    const next = project.connections.map((connection) => toFlowEdge(connection, messages.connectionTypes));
+    const next = project.connections.map((connection) =>
+      toFlowEdge(connection, messages.connectionTypes, connectionWidth),
+    );
     setEdges((current) => mergeFlowElements(current, next));
-  }, [project.connections, messages, setEdges]);
+  }, [project.connections, messages, connectionWidth, setEdges]);
 
   const handleNodesChange: OnNodesChange<FlowNode> = (changes) => {
     onNodesChange(changes);
@@ -78,12 +85,23 @@ export function Canvas({ project, connectionType, onChange }: CanvasProps) {
             ),
           )
         }
+        snapToGrid={snapToGrid}
+        snapGrid={[GRID_SIZE, GRID_SIZE]}
+        // null: arrows get the same color as the lines, from the style sheet
+        defaultMarkerColor={null}
         deleteKeyCode={["Delete", "Backspace"]}
         ariaLabelConfig={toAriaLabels(messages.canvas)}
         fitView={fitViewOnOpen}
         fitViewOptions={{ maxZoom: 1 }}
       >
-        <Background />
+        <Background id="fine" variant={BackgroundVariant.Lines} gap={GRID_SIZE} color="var(--pn-grid-fine)" />
+        <Background
+          id="strong"
+          variant={BackgroundVariant.Lines}
+          gap={5 * GRID_SIZE}
+          color="var(--pn-grid-strong)"
+          bgColor="transparent"
+        />
         <Controls />
         <MiniMap<FlowNode> pannable zoomable nodeColor={({ data }) => nodeColor(data.node.type)} />
       </ReactFlow>

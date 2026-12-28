@@ -5,9 +5,8 @@ import { Canvas } from "./canvas/Canvas.tsx";
 import "./editor.css";
 import { MessagesProvider, systemLanguage, useMessages } from "./i18n/messages.tsx";
 import { Inspector } from "./inspector/Inspector.tsx";
-import { nodeColorVariables } from "./settings/nodeColors.ts";
 import { SettingsDialog } from "./settings/SettingsDialog.tsx";
-import { useSettings, type Settings } from "./settings/useSettings.ts";
+import { settingsStyle, useSettings, type Settings } from "./settings/useSettings.ts";
 import { useProjectEditor } from "./state/useProjectEditor.ts";
 import { useShortcuts } from "./state/useShortcuts.ts";
 import { NodePalette } from "./toolbar/NodePalette.tsx";
@@ -34,7 +33,7 @@ export function Editor({ storage, onAppearanceChange }: EditorProps) {
       <div
         className="pn-editor"
         data-theme={theme === "system" ? undefined : theme}
-        style={nodeColorVariables(settings.nodeColors)}
+        style={settingsStyle(settings)}
       >
         <Workspace storage={storage} settings={settings} onSettingsChange={changeSettings} />
       </div>
@@ -75,8 +74,14 @@ function Workspace({ storage, settings, onSettingsChange }: WorkspaceProps) {
         </div>
       )}
       <div className="pn-workspace">
-        <NodePalette project={editor.project} onChange={editor.change} />
-        <Canvas project={editor.project} connectionType={connectionType} onChange={editor.change} />
+        <NodePalette project={editor.project} snapToGrid={settings.snapToGrid} onChange={editor.change} />
+        <Canvas
+          project={editor.project}
+          connectionType={connectionType}
+          connectionWidth={settings.connectionWidth}
+          snapToGrid={settings.snapToGrid}
+          onChange={editor.change}
+        />
         <Inspector project={editor.project} onChange={editor.change} />
       </div>
       {areSettingsOpen && (

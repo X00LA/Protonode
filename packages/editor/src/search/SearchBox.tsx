@@ -1,7 +1,8 @@
 import { searchProject, type Project, type SearchResult } from "@protonode/core";
+import type { Messages } from "@protonode/i18n";
 import { useReactFlow } from "@xyflow/react";
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
-import { useMessages, type Messages } from "../i18n/messages.tsx";
+import { useMessages } from "../i18n/messages.tsx";
 import { nodeTypeStyle } from "../settings/nodeColors.ts";
 
 const MAX_RESULTS = 50;

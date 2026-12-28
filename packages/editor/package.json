@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@protonode/core": "^0.0.0",
+    "@protonode/i18n": "^0.0.0",
     "@xyflow/react": "^13.1.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

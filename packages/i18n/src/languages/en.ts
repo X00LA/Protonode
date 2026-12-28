@@ -1,4 +1,4 @@
-/** English texts. They also define which texts every other language needs. */
+/** English texts. They also define which texts every other language needs. "desktop" is for the system dialogs. */
 export const en = {
   toolbar: {
     new: "New",
@@ -51,7 +51,7 @@ export const en = {
   inspector: {
     title: "Details",
     hint: "Select a node or a connection to edit it.",
-    selected: (count: number) => `${count} elements selected`,
+    selected: (count: number) => `Selected elements: ${count}`,
     unnamed: "Unnamed",
     type: "Type",
     name: "Name",
@@ -85,6 +85,9 @@ export const en = {
       colorblind: "Colorblind-friendly",
       mono: "Single color",
     },
+    canvas: "Canvas",
+    snapToGrid: "Snap nodes to the grid",
+    connectionWidth: "Thickness of connections",
   },
   canvas: {
     nodeHelp:
@@ -97,5 +100,17 @@ export const en = {
     toggleInteractivity: "Lock or unlock editing",
     miniMap: "Overview map",
     handle: "Connection point",
+  },
+  desktop: {
+    cancel: "Cancel",
+    openProject: "Open project folder",
+    noProject: "This folder does not contain a Protonode project.",
+    chooseFolder: "Choose a folder for the project",
+    saveHere: "Save here",
+    folderHasProject: "This folder already contains a Protonode project.",
+    replaceProject: "Replace project",
+    unsavedChanges: "There are unsaved changes.",
+    unsavedChangesDetail: "They will be lost if you continue.",
+    discardChanges: "Discard changes",
   },
 };

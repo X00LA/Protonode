@@ -3,6 +3,8 @@
   --pn-border: light-dark(#d4d6dc, #3a3c44);
   --pn-text: light-dark(#1d1f24, #eceef2);
   --pn-muted: light-dark(#5c606b, #a4a8b3);
+  --pn-grid-fine: light-dark(#e3e5ea, #2a2c32);
+  --pn-grid-strong: light-dark(#c3c7d0, #43464f);
 
   color-scheme: light dark;
   display: flex;
@@ -115,7 +117,8 @@
 
 .pn-canvas .react-flow {
   --xy-edge-stroke: light-dark(#8a8f9c, #7d8290);
-  --xy-edge-stroke-width: 1.5;
+  --xy-edge-stroke-width: var(--pn-connection-width);
+  --xy-connectionline-stroke-width: var(--pn-connection-width);
   --xy-edge-stroke-selected: var(--pn-text);
 }
 
@@ -190,6 +193,10 @@
 .pn-row {
   display: flex;
   gap: 6px;
+}
+
+.pn-row button {
+  flex: none;
 }
 
 .pn-tags {
@@ -278,6 +285,24 @@
 
 .pn-choice input {
   margin: 0;
+}
+
+.pn-choice-range {
+  flex-wrap: wrap;
+}
+
+.pn-choice-range > span {
+  flex-basis: 100%;
+}
+
+.pn-editor .pn-choice-range input {
+  flex: 1;
+  min-width: 90px;
+  padding: 0;
+}
+
+.pn-connection-sample {
+  stroke: currentcolor;
 }
 
 .pn-swatches {

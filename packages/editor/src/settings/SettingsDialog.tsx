@@ -1,8 +1,9 @@
 import { LANGUAGES, NODE_TYPES, THEMES } from "@protonode/core";
+import { LANGUAGE_NAMES } from "@protonode/i18n";
 import { useEffect, useRef } from "react";
-import { LANGUAGE_NAMES, systemLanguage, useMessages } from "../i18n/messages.tsx";
+import { systemLanguage, useMessages } from "../i18n/messages.tsx";
 import { NODE_COLOR_THEME_IDS, nodeColor, nodeColorVariables } from "./nodeColors.ts";
-import type { Settings } from "./useSettings.ts";
+import { CONNECTION_WIDTH, type Settings } from "./useSettings.ts";
 
 export interface SettingsDialogProps {
   settings: Settings;
@@ -77,6 +78,36 @@ export function SettingsDialog({ settings, onChange, onClose }: SettingsDialogPr
               </span>
             </label>
           ))}
+        </div>
+      </fieldset>
+
+      <fieldset className="pn-field">
+        <legend className="pn-field-label">{messages.canvas}</legend>
+        <div className="pn-choices">
+          <label className="pn-choice">
+            <input
+              type="checkbox"
+              name="snapToGrid"
+              checked={settings.snapToGrid}
+              onChange={(event) => onChange({ snapToGrid: event.target.checked })}
+            />
+            {messages.snapToGrid}
+          </label>
+          <label className="pn-choice pn-choice-range">
+            <span>{messages.connectionWidth}</span>
+            <input
+              type="range"
+              name="connectionWidth"
+              min={CONNECTION_WIDTH.min}
+              max={CONNECTION_WIDTH.max}
+              step={CONNECTION_WIDTH.step}
+              value={settings.connectionWidth}
+              onChange={(event) => onChange({ connectionWidth: event.target.valueAsNumber })}
+            />
+            <svg className="pn-connection-sample" width="40" height="12" aria-hidden="true">
+              <line x1="0" y1="6" x2="40" y2="6" strokeWidth={settings.connectionWidth} />
+            </svg>
+          </label>
         </div>
       </fieldset>
 

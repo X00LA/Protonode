@@ -3,12 +3,15 @@
 Protonode is split into parts with one job each. Dependencies only point in one direction:
 
 ```
-apps/desktop  ──►  packages/editor  ──►  packages/core
+apps/desktop  ──►  packages/editor  ──►  packages/i18n  ──►  packages/core
 ```
+
+The desktop app also uses `i18n` directly, for the texts of its system dialogs.
 
 | Part | Job | Must not use |
 |---|---|---|
 | `packages/core` | Data model, operations, undo history, file format, storage interface | Browser, Node.js, React |
+| `packages/i18n` | Texts in all languages | Browser, Node.js, React |
 | `packages/editor` | User interface: canvas, toolbar, shortcuts | Node.js, Electron |
 | `apps/desktop` | Window, dialogs, local files | – |
 
@@ -26,6 +29,9 @@ packages/core/src/
   search/        Search in nodes and connections
   format/        Reading and writing project files
   storage/       Interface for loading and saving
+packages/i18n/src/
+  index.ts       List of the languages and their names
+  languages/     One file per language with all texts
 packages/editor/src/
   Editor.tsx     Puts the parts of the interface together
   state/         Open project, unsaved changes, shortcuts
@@ -34,7 +40,7 @@ packages/editor/src/
   search/        Search field
   markdown/      Formatted display of Markdown
   settings/      Settings dialog, themes and node colors
-  i18n/          Texts in all languages
+  i18n/          Passes the texts of the chosen language to the interface
   toolbar/       Toolbar and bar with the node types
 apps/desktop/
   build/         Icon and start files for Linux
@@ -76,7 +82,7 @@ On Linux, `start.sh` adds Protonode to the application menu. If the system does 
 ## Example: adding a node type
 
 1. Add it to `NODE_TYPES` in `packages/core/src/model/project.ts`.
-2. Add its names in every language in `packages/editor/src/i18n`.
+2. Add its names in every language in `packages/i18n/src/languages`.
 3. Add its colors in `packages/editor/src/settings/nodeColors.ts`.
 
 The type check fails until nothing is missing.
@@ -84,7 +90,8 @@ The type check fails until nothing is missing.
 ## Example: adding a language
 
 1. Add its code to `LANGUAGES` in `packages/core/src/appearance/appearance.ts`.
-2. Copy `packages/editor/src/i18n/en.ts`, translate it and register it in `messages.tsx`.
-3. Add the texts of the system dialogs in `apps/desktop/src/main/messages.ts`.
+2. Copy `packages/i18n/src/languages/en.ts`, translate it and register it in `packages/i18n/src/index.ts`.
 
-Here, too, the type check shows what is missing.
+Here, too, the type check shows what is missing. Languages written from right to left also need a mirrored layout, which does not exist yet.
+
+The languages other than English and German have not been checked by native speakers yet. Corrections are welcome.
