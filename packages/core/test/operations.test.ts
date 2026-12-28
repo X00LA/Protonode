@@ -10,6 +10,7 @@ import {
   redo,
   removalOperations,
   undo,
+  type History,
   type Project,
 } from "../src/index.ts";
 
@@ -68,6 +69,34 @@ describe("history", () => {
     const undone = undo(applyStep(createHistory(project), rename("A")));
     const changed = applyStep(undone, rename("B"));
     expect(redo(changed)).toBe(changed);
+  });
+
+  it("undoes typing in one field as a single step", () => {
+    const type = (history: History, name: string, editKey: string) =>
+      applyStep(history, [{ kind: "updateNode", id: hero.id, changes: { name } }], editKey);
+    let history = type(createHistory(project), "A", "first");
+    history = type(history, "Ab", "first");
+    history = type(history, "Abc", "second");
+
+    const once = undo(history);
+    expect(once.project.nodes[0]?.name).toBe("Ab");
+    const twice = undo(once);
+    expect(twice.project.nodes[0]?.name).toBe("Hero");
+    expect(twice.undoSteps).toEqual([]);
+    expect(redo(redo(twice)).project.nodes[0]?.name).toBe("Abc");
+
+    // After undo, typing in the same field starts a new step.
+    expect(undo(type(once, "Abx", "first")).project.nodes[0]?.name).toBe("Ab");
+  });
+
+  it("returns to the same revision only when the project is the same again", () => {
+    const rename = (name: string) => [{ kind: "updateNode", id: hero.id, changes: { name } } as const];
+    const start = createHistory(project);
+    const saved = applyStep(start, rename("A"));
+    const changed = applyStep(saved, rename("B"));
+    expect(undo(changed).revision).toBe(saved.revision);
+    expect(redo(undo(changed)).revision).toBe(changed.revision);
+    expect(applyStep(undo(changed), rename("C")).revision).not.toBe(changed.revision);
   });
 
   it("does nothing when there is nothing to undo or redo", () => {

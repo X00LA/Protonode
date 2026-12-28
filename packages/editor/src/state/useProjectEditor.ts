@@ -16,8 +16,8 @@ export interface ProjectEditor {
   canUndo: boolean;
   canRedo: boolean;
   error: string | null;
-  /** Applies operations as one step that can be undone. */
-  change(operations: readonly Operation[]): void;
+  /** Applies operations as one step that can be undone. For `editKey`, see `applyStep` in the core. */
+  change(operations: readonly Operation[], editKey?: string): void;
   undo(): void;
   redo(): void;
   create(): void;
@@ -27,20 +27,20 @@ export interface ProjectEditor {
 }
 
 interface SavedState {
-  /** The project as it was last saved, opened or created. */
-  project: Project;
+  /** Revision of the project when it was last saved, opened or created. */
+  revision: number;
   location: string | null;
 }
 
 /** Holds the open project and connects it to undo, redo and the storage. */
 export function useProjectEditor(storage: ProjectStorage): ProjectEditor {
   const [history, setHistory] = useState(() => createHistory(createProject("Untitled project")));
-  const [saved, setSaved] = useState<SavedState>({ project: history.project, location: null });
+  const [saved, setSaved] = useState<SavedState>({ revision: history.revision, location: null });
   const [error, setError] = useState<string | null>(null);
   const isStorageBusy = useRef(false);
 
-  const { project } = history;
-  const hasUnsavedChanges = project !== saved.project;
+  const { project, revision } = history;
+  const hasUnsavedChanges = revision !== saved.revision;
 
   useEffect(() => {
     if (!hasUnsavedChanges) return;
@@ -50,8 +50,9 @@ export function useProjectEditor(storage: ProjectStorage): ProjectEditor {
   }, [hasUnsavedChanges]);
 
   const show = (next: Project, location: string | null) => {
-    setHistory(createHistory(next));
-    setSaved({ project: next, location });
+    const newHistory = createHistory(next);
+    setHistory(newHistory);
+    setSaved({ revision: newHistory.revision, location });
     setError(null);
   };
 
@@ -77,7 +78,7 @@ export function useProjectEditor(storage: ProjectStorage): ProjectEditor {
     canUndo: history.undoSteps.length > 0,
     canRedo: history.redoSteps.length > 0,
     error,
-    change: (operations) => setHistory((current) => applyStep(current, operations)),
+    change: (operations, editKey) => setHistory((current) => applyStep(current, operations, editKey)),
     undo: () => setHistory(undo),
     redo: () => setHistory(redo),
     create: () => {
@@ -93,7 +94,7 @@ export function useProjectEditor(storage: ProjectStorage): ProjectEditor {
       withStorage(async () => {
         const location = await storage.save(project, saved.location);
         if (location === null) return;
-        setSaved({ project, location });
+        setSaved({ revision, location });
         setError(null);
       }),
     dismissError: () => setError(null),

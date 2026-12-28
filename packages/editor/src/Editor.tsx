@@ -3,6 +3,7 @@ import { ReactFlowProvider } from "@xyflow/react";
 import { useState } from "react";
 import { Canvas } from "./canvas/Canvas.tsx";
 import "./editor.css";
+import { Inspector } from "./inspector/Inspector.tsx";
 import { useProjectEditor } from "./state/useProjectEditor.ts";
 import { useShortcuts } from "./state/useShortcuts.ts";
 import { Toolbar } from "./toolbar/Toolbar.tsx";
@@ -29,7 +30,10 @@ export function Editor({ storage }: EditorProps) {
             </button>
           </div>
         )}
-        <Canvas project={editor.project} connectionType={connectionType} onChange={editor.change} />
+        <div className="pn-workspace">
+          <Canvas project={editor.project} connectionType={connectionType} onChange={editor.change} />
+          <Inspector project={editor.project} onChange={editor.change} />
+        </div>
       </div>
     </ReactFlowProvider>
   );

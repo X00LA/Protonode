@@ -7,7 +7,7 @@ export function ProjectNodeView({ data: { node } }: NodeProps<FlowNode>) {
     <div className="pn-node" data-node-type={node.type}>
       <Handle type="target" position={Position.Left} />
       <div className="pn-node-type">{NODE_TYPE_LABELS[node.type]}</div>
-      <div className="pn-node-name">{node.name}</div>
+      <div className="pn-node-name">{node.name || "Unnamed"}</div>
       <Handle type="source" position={Position.Right} />
     </div>
   );

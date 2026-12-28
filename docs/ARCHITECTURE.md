@@ -28,6 +28,7 @@ packages/editor/src/
   Editor.tsx     Puts the parts of the interface together
   state/         Open project, unsaved changes, shortcuts
   canvas/        Display of nodes and connections (React Flow)
+  inspector/     Side panel for the content of the selected node
   toolbar/       Toolbar
   labels.ts      Display names of node and connection types
 apps/desktop/
@@ -44,7 +45,7 @@ Tests are in the `test` folder of each part.
 
 ## Rules
 
-- **Changes are operations.** A project is never changed directly, only through an `Operation`. Operations that belong together form one undo step. The version history and the team server will use the same operations.
+- **Changes are operations.** A project is never changed directly, only through an `Operation`. Operations that belong together form one undo step, and so does typing in one text field. The version history and the team server will use the same operations.
 - **The editor does not know where projects are stored.** It only uses the `ProjectStorage` interface.
 - **The window has no direct access to the computer.** It can only call the functions in `desktopBridge.ts`, and can only save to folders the user has chosen.
 - **Project files are checked when opened.** Invalid files are rejected with a message.
