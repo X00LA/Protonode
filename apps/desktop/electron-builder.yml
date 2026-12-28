@@ -20,7 +20,8 @@ extraFiles:
 # A folder instead of a single EXE: a single file unpacks itself on every start, which takes several seconds.
 win:
   target: dir
-  icon: build/icon.png
+  # A ready-made ICO file: the conversion from PNG in electron-builder crashes now and then.
+  icon: build/icon.ico
 
 linux:
   target: dir

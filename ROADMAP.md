@@ -37,7 +37,7 @@ Goal: plan a small game concept from start to finish in Protonode.
 - [ ] Search across nodes and connections
 - [ ] Save and load projects in an open, documented file format
 - [ ] Export as PNG and SVG
-- [ ] Builds for Windows and Linux
+- [x] Builds for Windows and Linux
 
 Groundwork for the later server version:
 

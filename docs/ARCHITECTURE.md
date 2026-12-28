@@ -62,6 +62,8 @@ A project is a folder. It contains `protonode.json`, and later also the images a
 2. `electron-builder` adds Electron. Its settings are in `apps/desktop/electron-builder.yml`.
 3. `scripts/finishPackage.mjs` creates the final folder or archive.
 
+The icon is in `apps/desktop/build`: `icon.ico` for Windows and `icon.png` for Linux. If the design in `docs/icons` changes, replace both.
+
 Both packages can be built on Windows. The script therefore sets the Linux file permissions itself.
 
 On Linux, `start.sh` adds Protonode to the application menu. If the system does not allow the Chromium sandbox, it starts the app with `--no-sandbox`.
