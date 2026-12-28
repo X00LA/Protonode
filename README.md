@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/icons/protonode_icon.png" alt="Protonode Icon" style="width:164px; height:auto;" align="center"></p>
+
 <h1 align="center"><u>PROTONODE</u></h1>
 
 <br>
