@@ -28,12 +28,12 @@ packages/editor/src/
   Editor.tsx     Puts the parts of the interface together
   state/         Open project, unsaved changes, shortcuts
   canvas/        Display of nodes and connections (React Flow)
-  inspector/     Side panel for the content of the selected node
+  inspector/     Side panel to edit the selected node or connection
   toolbar/       Toolbar
   labels.ts      Display names of node and connection types
 apps/desktop/
   build/         Icon and start files for Linux
-  scripts/       Last step of packaging
+  scripts/       Last step of packaging, and a start test for the finished app
 apps/desktop/src/
   main/          Electron main process: window, dialogs, files
   preload/       Passes the allowed functions to the window
@@ -41,7 +41,7 @@ apps/desktop/src/
   renderer/      Starts the editor and connects it to local files
 ```
 
-Tests are in the `test` folder of each part.
+Tests are in the `test` folder of each part. On every push to GitHub, `.github/workflows/check.yml` runs them on Linux, builds the Linux package and starts it.
 
 ## Rules
 

@@ -9,9 +9,12 @@ export type Operation =
   | { readonly kind: "updateNode"; readonly id: string; readonly changes: NodeChanges }
   | { readonly kind: "removeNode"; readonly id: string }
   | { readonly kind: "addConnection"; readonly connection: ProjectConnection }
+  | { readonly kind: "updateConnection"; readonly id: string; readonly changes: ConnectionChanges }
   | { readonly kind: "removeConnection"; readonly id: string };
 
 export type NodeChanges = Partial<Omit<ProjectNode, "id">>;
+
+export type ConnectionChanges = Partial<Pick<ProjectConnection, "type" | "label">>;
 
 export class OperationError extends Error {
   override name = "OperationError";
@@ -24,13 +27,7 @@ export function applyOperation(project: Project, operation: Operation): Project 
       return { ...project, nodes: [...project.nodes, operation.node] };
 
     case "updateNode":
-      find(project.nodes, operation.id);
-      return {
-        ...project,
-        nodes: project.nodes.map((node) =>
-          node.id === operation.id ? { ...node, ...operation.changes } : node,
-        ),
-      };
+      return { ...project, nodes: update<ProjectNode>(project.nodes, operation.id, operation.changes) };
 
     case "removeNode":
       find(project.nodes, operation.id);
@@ -44,6 +41,9 @@ export function applyOperation(project: Project, operation: Operation): Project 
       find(project.nodes, operation.connection.from);
       find(project.nodes, operation.connection.to);
       return { ...project, connections: [...project.connections, operation.connection] };
+
+    case "updateConnection":
+      return { ...project, connections: update<ProjectConnection>(project.connections, operation.id, operation.changes) };
 
     case "removeConnection":
       find(project.connections, operation.id);
@@ -59,9 +59,7 @@ export function invertOperation(project: Project, operation: Operation): Operati
 
     case "updateNode": {
       const node = find(project.nodes, operation.id);
-      const keys = Object.keys(operation.changes) as (keyof NodeChanges)[];
-      const changes: NodeChanges = Object.fromEntries(keys.map((key) => [key, node[key]]));
-      return { kind: "updateNode", id: operation.id, changes };
+      return { ...operation, changes: currentValues(node, operation.changes) };
     }
 
     case "removeNode":
@@ -69,6 +67,11 @@ export function invertOperation(project: Project, operation: Operation): Operati
 
     case "addConnection":
       return { kind: "removeConnection", id: operation.connection.id };
+
+    case "updateConnection": {
+      const connection = find(project.connections, operation.id);
+      return { ...operation, changes: currentValues(connection, operation.changes) };
+    }
 
     case "removeConnection":
       return { kind: "addConnection", connection: find(project.connections, operation.id) };
@@ -97,6 +100,17 @@ function find<T extends { readonly id: string }>(items: readonly T[], id: string
   const item = items.find((candidate) => candidate.id === id);
   if (!item) throw new OperationError(`Unknown ID: ${id}`);
   return item;
+}
+
+function update<T extends { readonly id: string }>(items: readonly T[], id: string, changes: Partial<T>): T[] {
+  find(items, id);
+  return items.map((item) => (item.id === id ? { ...item, ...changes } : item));
+}
+
+/** The values that `item` has now for everything that `changes` would change. */
+function currentValues<T extends object>(item: T, changes: Partial<T>): Partial<T> {
+  const keys = Object.keys(changes) as (keyof T)[];
+  return Object.fromEntries(keys.map((key) => [key, item[key]])) as Partial<T>;
 }
 
 function assertUnused(items: readonly { readonly id: string }[], id: string): void {

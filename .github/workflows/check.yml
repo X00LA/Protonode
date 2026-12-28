@@ -1,0 +1,60 @@
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    name: Test, build and start on Linux
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run package:linux
+
+      - name: Unpack the package like a user
+        run: |
+          # The space in the path is intended: the start files have to cope with it.
+          mkdir "$RUNNER_TEMP/my games"
+          tar -xzf release/Protonode-linux-x64.tar.gz -C "$RUNNER_TEMP/my games"
+          echo "APP_FOLDER=$RUNNER_TEMP/my games/Protonode" >> "$GITHUB_ENV"
+
+      - name: Start with start.sh
+        run: xvfb-run --auto-servernum node apps/desktop/scripts/smokeTest.mjs "$APP_FOLDER/start.sh"
+
+      - name: Install tools for .desktop files
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -qq --no-install-recommends desktop-file-utils libglib2.0-bin xdotool
+
+      - name: Check the .desktop files
+        run: |
+          desktop-file-validate "$APP_FOLDER/Protonode.desktop"
+          desktop-file-validate "$HOME/.local/share/applications/protonode.desktop"
+
+      - name: Start with Protonode.desktop
+        run: |
+          xvfb-run --auto-servernum bash -c '
+            gio launch "$APP_FOLDER/Protonode.desktop"
+            timeout 30 xdotool search --sync --onlyvisible --name "^Protonode$"
+          '
+
+      - name: Start from the application menu
+        run: |
+          xvfb-run --auto-servernum bash -c '
+            gio launch "$HOME/.local/share/applications/protonode.desktop"
+            timeout 30 xdotool search --sync --onlyvisible --name "^Protonode$"
+          '

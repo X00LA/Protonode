@@ -64,6 +64,14 @@ describe("history", () => {
     expect(redo(undone).project).toEqual(changed.project);
   });
 
+  it("changes a connection and restores it", () => {
+    const changed = applyStep(createHistory(project), [
+      { kind: "updateConnection", id: heroKey.id, changes: { type: "unlocks", label: "opens" } },
+    ]);
+    expect(changed.project.connections).toEqual([{ ...heroKey, type: "unlocks", label: "opens" }, keyDoor]);
+    expect(undo(changed).project).toEqual(project);
+  });
+
   it("drops redo steps after a new change", () => {
     const rename = (name: string) => [{ kind: "updateNode", id: hero.id, changes: { name } } as const];
     const undone = undo(applyStep(createHistory(project), rename("A")));

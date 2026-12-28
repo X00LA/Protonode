@@ -1,6 +1,7 @@
-import { NODE_TYPES, type NodeChanges, type NodeType, type ProjectNode } from "@protonode/core";
+import { NODE_TYPES, type NodeChanges, type ProjectNode } from "@protonode/core";
 import { NODE_TYPE_LABELS } from "../labels.ts";
 import { AddField } from "./AddField.tsx";
+import { SelectField } from "./SelectField.tsx";
 import { TextField } from "./TextField.tsx";
 
 export interface NodeFormProps {
@@ -11,16 +12,13 @@ export interface NodeFormProps {
 export function NodeForm({ node, onChange }: NodeFormProps) {
   return (
     <>
-      <label className="pn-field">
-        <span className="pn-field-label">Type</span>
-        <select value={node.type} onChange={(event) => onChange({ type: event.target.value as NodeType })}>
-          {NODE_TYPES.map((type) => (
-            <option key={type} value={type}>
-              {NODE_TYPE_LABELS[type]}
-            </option>
-          ))}
-        </select>
-      </label>
+      <SelectField
+        label="Type"
+        value={node.type}
+        options={NODE_TYPES}
+        optionLabels={NODE_TYPE_LABELS}
+        onChange={(type) => onChange({ type })}
+      />
       <TextField label="Name" value={node.name} onChange={(name, editKey) => onChange({ name }, editKey)} />
       <TextField
         label="Description"

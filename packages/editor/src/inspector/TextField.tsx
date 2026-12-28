@@ -4,6 +4,7 @@ import { useId, useRef } from "react";
 export interface TextFieldProps {
   label: string;
   value: string;
+  placeholder?: string;
   multiline?: boolean;
   /** `editKey` stays the same while the field has the focus, so that typing becomes one undo step. */
   onChange(value: string, editKey: string): void;
@@ -11,7 +12,7 @@ export interface TextFieldProps {
   onRemove?(): void;
 }
 
-export function TextField({ label, value, multiline = false, onChange, onRemove }: TextFieldProps) {
+export function TextField({ label, value, placeholder, multiline = false, onChange, onRemove }: TextFieldProps) {
   const id = useId();
   const editKey = useRef("");
   const Input = multiline ? "textarea" : "input";
@@ -25,6 +26,7 @@ export function TextField({ label, value, multiline = false, onChange, onRemove 
         <Input
           id={id}
           value={value}
+          placeholder={placeholder}
           onFocus={() => {
             editKey.current = createId();
           }}

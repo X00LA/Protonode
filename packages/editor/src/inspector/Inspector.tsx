@@ -1,6 +1,6 @@
 import type { Operation, Project } from "@protonode/core";
-import { useNodes } from "@xyflow/react";
-import type { FlowNode } from "../canvas/flowElements.ts";
+import { useEdges, useNodes } from "@xyflow/react";
+import { ConnectionForm } from "./ConnectionForm.tsx";
 import { NodeForm } from "./NodeForm.tsx";
 
 export interface InspectorProps {
@@ -8,24 +8,47 @@ export interface InspectorProps {
   onChange(operations: readonly Operation[], editKey?: string): void;
 }
 
-/** Side panel that shows and edits the content of the selected node. */
-export function Inspector({ project, onChange }: InspectorProps) {
-  const selected = useNodes<FlowNode>().filter((node) => node.selected);
-  const node = selected.length === 1 ? project.nodes.find(({ id }) => id === selected[0]?.id) : undefined;
+/** Side panel that shows and edits the selected node or connection. */
+export function Inspector(props: InspectorProps) {
+  const selectedIds = [...useNodes(), ...useEdges()].filter(({ selected }) => selected).map(({ id }) => id);
 
   return (
-    <aside className="pn-inspector" aria-label="Node details">
-      {node ? (
-        <NodeForm
-          key={node.id}
-          node={node}
-          onChange={(changes, editKey) => onChange([{ kind: "updateNode", id: node.id, changes }], editKey)}
-        />
+    <aside className="pn-inspector" aria-label="Details">
+      {selectedIds.length > 1 ? (
+        <p className="pn-hint">{selectedIds.length} elements selected</p>
       ) : (
-        <p className="pn-hint">
-          {selected.length > 1 ? `${selected.length} nodes selected` : "Select a node to edit it."}
-        </p>
+        <SelectedElement {...props} id={selectedIds[0]} />
       )}
     </aside>
   );
+}
+
+function SelectedElement({ project, onChange, id }: InspectorProps & { id: string | undefined }) {
+  const findNode = (nodeId: string | undefined) => project.nodes.find((node) => node.id === nodeId);
+
+  const node = findNode(id);
+  if (node) {
+    return (
+      <NodeForm
+        key={node.id}
+        node={node}
+        onChange={(changes, editKey) => onChange([{ kind: "updateNode", id: node.id, changes }], editKey)}
+      />
+    );
+  }
+
+  const connection = project.connections.find((candidate) => candidate.id === id);
+  if (connection) {
+    return (
+      <ConnectionForm
+        key={connection.id}
+        connection={connection}
+        fromName={findNode(connection.from)?.name ?? ""}
+        toName={findNode(connection.to)?.name ?? ""}
+        onChange={(changes, editKey) => onChange([{ kind: "updateConnection", id: connection.id, changes }], editKey)}
+      />
+    );
+  }
+
+  return <p className="pn-hint">Select a node or a connection to edit it.</p>;
 }

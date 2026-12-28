@@ -30,7 +30,7 @@ export function createHistory(project: Project): History {
  * Applies operations as one undo step.
  *
  * Changes with the same `editKey` in a row become a single undo step, for example while typing in a text field.
- * They all have to change the same values of the same node.
+ * They all have to change the same values of the same node or connection.
  */
 export function applyStep(
   history: History,

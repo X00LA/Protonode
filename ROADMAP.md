@@ -30,7 +30,7 @@ Goal: plan a small game concept from start to finish in Protonode.
 - [ ] Canvas with pan, zoom and multi-select
 - [x] Create, move and connect nodes by drag and drop
 - [x] Node types: character, location, item, mechanic, level, story element, plus a generic node
-- [ ] Connections with type, direction and label (e.g. "requires", "unlocks", "is located in")
+- [x] Connections with type, direction and label (e.g. "requires", "unlocks", "is located in")
 - [ ] Node names and descriptions in plain text or Markdown
 - [ ] Tags, custom properties and images on nodes
 - [x] Undo and redo

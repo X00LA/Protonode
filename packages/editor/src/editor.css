@@ -190,3 +190,9 @@
   background: none;
   border: 0;
 }
+
+.pn-connection-ends {
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
