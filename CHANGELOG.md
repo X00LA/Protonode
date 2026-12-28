@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-28
+
+First release to download.
+
 ### Added
 
 - **Canvas:** add, move, connect and delete nodes, with zoom, overview map and selection of several nodes
@@ -33,4 +37,5 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Projects stayed marked as unsaved after undoing all changes
 - Error messages when opening or saving a project were hard to understand
 
-[Unreleased]: https://github.com/X00LA/Protonode/commits/main
+[Unreleased]: https://github.com/X00LA/Protonode/compare/v0.1.0...main
+[0.1.0]: https://github.com/X00LA/Protonode/releases/tag/v0.1.0

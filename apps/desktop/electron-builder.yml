@@ -16,6 +16,8 @@ npmRebuild: false
 extraFiles:
   - from: ../../LICENSE.md
     to: LICENSE.md
+  - from: out/renderer/licenses.md
+    to: LICENSES.libraries.md
 
 # A folder instead of a single EXE: a single file unpacks itself on every start, which takes several seconds.
 win:

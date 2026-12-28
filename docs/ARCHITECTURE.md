@@ -52,7 +52,7 @@ apps/desktop/src/
   renderer/      Starts the editor and connects it to local files
 ```
 
-Tests are in the `test` folder of each part. On every push to GitHub, `.github/workflows/check.yml` runs them on Linux, builds the Linux package and starts it.
+Tests are in the `test` folder of each part. On every push to GitHub, `.github/workflows/check.yml` runs them on Linux and Windows, builds both packages and starts them.
 
 ## Rules
 
@@ -69,7 +69,7 @@ A project is a folder. It contains `protonode.json`, and later also the images a
 
 `npm run package:win` and `npm run package:linux` create the finished app in `release`:
 
-1. `electron-vite` bundles the code.
+1. `electron-vite` bundles the code and collects the license texts of all libraries in it.
 2. `electron-builder` adds Electron. Its settings are in `apps/desktop/electron-builder.yml`.
 3. `scripts/finishPackage.mjs` creates the final folder or archive.
 
@@ -78,6 +78,15 @@ The icon is in `apps/desktop/build`: `icon.ico` for Windows and `icon.png` for L
 Both packages can be built on Windows. The script therefore sets the Linux file permissions itself.
 
 On Linux, `start.sh` adds Protonode to the application menu. If the system does not allow the Chromium sandbox, it starts the app with `--no-sandbox`.
+
+## Releases
+
+Releases are built, tested and published by GitHub (`.github/workflows/release.yml`):
+
+1. Set the new version: `npm version <version> --no-git-tag-version`, and the same again with `-w @protonode/desktop`.
+2. In `CHANGELOG.md`, move the entries from "Unreleased" to a section with the version and the date. This section becomes the release notes.
+3. Commit and push to `main`, and wait until the check has passed.
+4. Push the tag: `git tag v<version>` and `git push origin v<version>`.
 
 ## Example: adding a node type
 

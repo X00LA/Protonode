@@ -2,7 +2,7 @@
   "name": "@protonode/desktop",
   "productName": "Protonode",
   "desktopName": "protonode.desktop",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "description": "Desktop app of Protonode",
   "author": "Markus Petautschnig",

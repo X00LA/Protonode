@@ -49,7 +49,7 @@ Goal: plan a small game concept from start to finish in Protonode.
 - [ ] Documentation of the file format
 - [ ] Export as PNG and SVG
 - [x] Builds for Windows and Linux
-- [ ] First release to download
+- [x] First release to download
 
 Groundwork for the later server version:
 

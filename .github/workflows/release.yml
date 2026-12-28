@@ -1,0 +1,42 @@
+name: Release
+
+# Publishes a version when its tag is pushed. See "Releases" in docs/ARCHITECTURE.md.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    uses: ./.github/workflows/check.yml
+
+  publish:
+    name: Publish the release
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Read the changes of this version from the changelog
+        run: |
+          version="${TAG#v}"
+          test "$version" = "$(node -p 'require("./apps/desktop/package.json").version')"
+          awk -v start="## [$version]" 'index($0, start) == 1 { found = 1; next } /^(## )?\[/ || /^## / { found = 0 } found' CHANGELOG.md > notes.md
+          grep -q '[^[:space:]]' notes.md
+          printf '\nHow to start Protonode is described in the [README](https://github.com/%s#readme).\n' "$GITHUB_REPOSITORY" >> notes.md
+
+      - uses: actions/download-artifact@v8
+        with:
+          path: packages-to-publish
+          merge-multiple: true
+
+      - name: Publish
+        run: gh release create "$TAG" packages-to-publish/* --verify-tag --title "Protonode ${TAG#v}" --notes-file notes.md

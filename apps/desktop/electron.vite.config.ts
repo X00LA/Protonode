@@ -28,5 +28,7 @@ export default defineConfig({
   },
   renderer: {
     plugins: [react(), contentSecurityPolicy],
+    // Collects the license texts of all libraries in the bundle. They have to be part of the finished app.
+    build: { license: { fileName: "licenses.md" } },
   },
 });

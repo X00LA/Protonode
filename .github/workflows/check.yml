@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   pull_request:
+  # Also used by release.yml
+  workflow_call:
 
 permissions:
   contents: read
@@ -31,6 +33,7 @@ jobs:
           mkdir "$RUNNER_TEMP/my games"
           tar -xzf release/Protonode-linux-x64.tar.gz -C "$RUNNER_TEMP/my games"
           echo "APP_FOLDER=$RUNNER_TEMP/my games/Protonode" >> "$GITHUB_ENV"
+          test -s "$RUNNER_TEMP/my games/Protonode/app/LICENSES.libraries.md"
 
       - name: Start with start.sh
         run: xvfb-run --auto-servernum node apps/desktop/scripts/smokeTest.mjs "$APP_FOLDER/start.sh"
@@ -58,3 +61,47 @@ jobs:
             gio launch "$HOME/.local/share/applications/protonode.desktop"
             timeout 30 xdotool search --sync --onlyvisible --name "^Protonode$"
           '
+
+      - name: Keep the package for the release
+        if: github.ref_type == 'tag'
+        uses: actions/upload-artifact@v7
+        with:
+          name: Protonode-linux-x64.tar.gz
+          path: release/Protonode-linux-x64.tar.gz
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+
+  windows:
+    name: Test, build and start on Windows
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+      - run: npm test
+      - run: npm run package:win
+
+      - name: Create the ZIP file and unpack it like a user
+        run: |
+          Compress-Archive -Path release/Protonode-windows -DestinationPath release/Protonode-windows-x64.zip
+          Expand-Archive -Path release/Protonode-windows-x64.zip -DestinationPath "$env:RUNNER_TEMP/my games"
+          Get-Item "$env:RUNNER_TEMP/my games/Protonode-windows/LICENSES.libraries.md"
+
+      - name: Start Protonode.exe
+        run: node apps/desktop/scripts/smokeTest.mjs "$env:RUNNER_TEMP/my games/Protonode-windows/Protonode.exe"
+
+      - name: Keep the package for the release
+        if: github.ref_type == 'tag'
+        uses: actions/upload-artifact@v7
+        with:
+          name: Protonode-windows-x64.zip
+          path: release/Protonode-windows-x64.zip
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error

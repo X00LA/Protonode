@@ -91,10 +91,9 @@ Features and functionality may change frequently, and stability is not guarantee
 <p>A server version for shared use in the browser is planned for a later milestone.</p>
 <br><br>
 <p><img src="https://img.shields.io/badge/START-%20-darkgreen?logo=kedro&logoColor=white&logoSize=auto&labelColor=darkgreen" alt="start"></p>
-<p>There is no release to download yet. Until then, you can create the app yourself with the commands under "Development".</p>
-<p>Protonode does not need to be installed. Keep all files of its folder together.</p>
+<p>Download the <a href="https://github.com/X00LA/Protonode/releases/latest">latest release</a>. Protonode does not need to be installed. Keep all files of its folder together.</p>
 <ul>
-    <li><b>Windows:</b> open the folder <code>Protonode-windows</code> and double-click <code>Protonode.exe</code>. For quick access, right-click it and create a shortcut.</li>
+    <li><b>Windows:</b> unpack <code>Protonode-windows-x64.zip</code> and double-click <code>Protonode.exe</code>. The app is not digitally signed, so Windows may show a warning at the first start. Then choose "More info" and "Run anyway". For quick access, right-click it and create a shortcut.</li>
     <li><b>Linux (x64):</b> unpack <code>Protonode-linux-x64.tar.gz</code> and double-click <code>Protonode.desktop</code>. Some desktops ask first whether you trust the file. If your file manager opens it as text (e.g. on GNOME), right-click <code>start.sh</code> and choose "Run as a Program". After the first start, Protonode is also in the application menu.</li>
 </ul>
 <br><br>
