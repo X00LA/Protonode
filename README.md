@@ -16,7 +16,7 @@ Features and functionality may change frequently, and stability is not guarantee
 
 
 <p><img src="https://img.shields.io/badge/DESCRIPTION-%20-royalblue?logo=kedro&logoColor=white&logoSize=auto&labelColor=royalblue" alt="description"></p>
-<p><b>Protonode Description:</b> Protonode is designed to help game developers and world-builders visually organize and manage their projects with ease, offering a flexible and extensible environment for planning complex narratives and mechanics.</p>
+<p>Protonode is designed to help game developers and world-builders visually organize and manage their projects with ease, offering a flexible and extensible environment for planning complex narratives and mechanics.</p>
 <br><br>
 <p><img src="https://img.shields.io/badge/CONTRIBUTE-%20-orange?logo=kedro&logoColor=white&logoSize=auto&labelColor=orange" alt="contribute"></p>
 <p>You can contribute to this project by testing the software, providing feedback, submitting pull requests, reporting issues, or suggesting new features.</p>
@@ -77,8 +77,8 @@ Features and functionality may change frequently, and stability is not guarantee
 <br><br>
 <p><img src="https://img.shields.io/badge/SCREENSHOTS-%20-purple?logo=kedro&logoColor=white&logoSize=auto&labelColor=purple" alt="screenshots"></p>
 <p align="center">
-    <a href="docs/screenshots/screenshot_1.webp"><img style="width:450; height:auto;" src="docs/screenshots/screenshot_1.webp" alt="Screenshot 1"></a>
-    <a href="docs/screenshots/screenshot_2.webp"><img style="width:450; height:auto;" src="docs/screenshots/screenshot_2.webp" alt="Screenshot 2"></a>
+    <a href="docs/screenshots/screenshot_1.webp"><img style="width:625px; height:auto;" src="docs/screenshots/screenshot_1.webp" alt="Screenshot 1"></a>
+    <a href="docs/screenshots/screenshot_2.webp"><img style="width:625px; height:auto;" src="docs/screenshots/screenshot_2.webp" alt="Screenshot 2"></a>
 </p>
 <br><br>
 <p><img src="https://img.shields.io/badge/COMPATIBILITY-%20-green?logo=kedro&logoColor=white&logoSize=auto&labelColor=green" alt="compatibility"></p>
