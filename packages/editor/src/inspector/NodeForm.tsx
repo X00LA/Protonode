@@ -1,6 +1,7 @@
 import { NODE_TYPES, type NodeChanges, type ProjectNode } from "@protonode/core";
 import { useMessages } from "../i18n/messages.tsx";
 import { AddField } from "./AddField.tsx";
+import { DescriptionField } from "./DescriptionField.tsx";
 import { SelectField } from "./SelectField.tsx";
 import { TextField } from "./TextField.tsx";
 
@@ -22,9 +23,7 @@ export function NodeForm({ node, onChange }: NodeFormProps) {
         onChange={(type) => onChange({ type })}
       />
       <TextField label={messages.name} value={node.name} onChange={(name, editKey) => onChange({ name }, editKey)} />
-      <TextField
-        label={messages.description}
-        multiline
+      <DescriptionField
         value={node.description}
         onChange={(description, editKey) => onChange({ description }, editKey)}
       />

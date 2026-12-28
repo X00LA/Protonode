@@ -23,6 +23,7 @@ packages/core/src/
   appearance/    Available languages and themes
   model/         Project, nodes, connections and functions to create them
   operations/    All possible changes, and undo/redo
+  search/        Search in nodes and connections
   format/        Reading and writing project files
   storage/       Interface for loading and saving
 packages/editor/src/
@@ -30,6 +31,8 @@ packages/editor/src/
   state/         Open project, unsaved changes, shortcuts
   canvas/        Display of nodes and connections (React Flow)
   inspector/     Side panel to edit the selected node or connection
+  search/        Search field
+  markdown/      Formatted display of Markdown
   settings/      Settings dialog, themes and node colors
   i18n/          Texts in all languages
   toolbar/       Toolbar and bar with the node types

@@ -44,6 +44,11 @@ export const de: Messages = {
     unlocks: "schaltet frei",
     "located-in": "befindet sich in",
   },
+  search: {
+    label: "Suchen",
+    results: "Suchergebnisse",
+    noResults: "Nichts gefunden",
+  },
   inspector: {
     title: "Details",
     hint: "Wähle einen Knoten oder eine Verbindung aus, um sie zu bearbeiten.",
@@ -52,6 +57,9 @@ export const de: Messages = {
     type: "Typ",
     name: "Name",
     description: "Beschreibung",
+    descriptionHint: "Du kannst den Text mit Markdown formatieren, zum Beispiel **fett**.",
+    edit: "Bearbeiten",
+    preview: "Vorschau",
     tags: "Tags",
     newTag: "Neuer Tag",
     removeTag: (tag) => `Tag ${tag} entfernen`,

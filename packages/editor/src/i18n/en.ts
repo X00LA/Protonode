@@ -43,6 +43,11 @@ export const en = {
     unlocks: "unlocks",
     "located-in": "is located in",
   },
+  search: {
+    label: "Search",
+    results: "Search results",
+    noResults: "Nothing found",
+  },
   inspector: {
     title: "Details",
     hint: "Select a node or a connection to edit it.",
@@ -51,6 +56,9 @@ export const en = {
     type: "Type",
     name: "Name",
     description: "Description",
+    descriptionHint: "You can format the text with Markdown, for example **bold**.",
+    edit: "Edit",
+    preview: "Preview",
     tags: "Tags",
     newTag: "New tag",
     removeTag: (tag: string) => `Remove tag ${tag}`,

@@ -7,6 +7,8 @@
 - Project structure with core, editor and desktop app
 - Canvas with nodes and typed connections: add, move, connect, delete
 - Side panel to edit type, name, description, tags and properties of a node, and type and label of a connection
+- Search across nodes and connections
+- Formatted display of descriptions with Markdown
 - Undo and redo
 - Create, open and save projects as local folders
 - Settings for language (English and German), light or dark theme and node colors

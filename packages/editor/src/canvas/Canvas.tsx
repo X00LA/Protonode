@@ -5,7 +5,18 @@ import {
   type Operation,
   type Project,
 } from "@protonode/core";
-import { Background, Controls, MiniMap, ReactFlow, useEdgesState, useNodesState, type AriaLabelConfig, type Edge } from "@xyflow/react";
+import {
+  Background,
+  Controls,
+  MiniMap,
+  ReactFlow,
+  useEdgesState,
+  useNodesState,
+  type AriaLabelConfig,
+  type Edge,
+  type OnNodesChange,
+  type PositionChange,
+} from "@xyflow/react";
 import "@xyflow/react/style.css";
 import { useEffect, useState } from "react";
 import { useMessages, type Messages } from "../i18n/messages.tsx";
@@ -42,12 +53,10 @@ export function Canvas({ project, connectionType, onChange }: CanvasProps) {
     setEdges((current) => mergeFlowElements(current, next));
   }, [project.connections, messages, setEdges]);
 
-  const reportMoves = (_event: unknown, moved: FlowNode[]) =>
-    onChange(
-      moved
-        .filter(({ position, data }) => position.x !== data.node.position.x || position.y !== data.node.position.y)
-        .map(({ id, position }) => ({ kind: "updateNode", id, changes: { position: { ...position } } })),
-    );
+  const handleNodesChange: OnNodesChange<FlowNode> = (changes) => {
+    onNodesChange(changes);
+    onChange(finishedMoves(project, changes.getByType("position")));
+  };
 
   return (
     <main className="pn-canvas">
@@ -55,10 +64,8 @@ export function Canvas({ project, connectionType, onChange }: CanvasProps) {
         nodes={nodes}
         edges={edges}
         nodeTypes={nodeTypes}
-        onNodesChange={onNodesChange}
+        onNodesChange={handleNodesChange}
         onEdgesChange={onEdgesChange}
-        onNodeDragStop={(event, _node, moved) => reportMoves(event, moved)}
-        onSelectionDragStop={reportMoves}
         onConnect={({ source, target }) =>
           onChange([{ kind: "addConnection", connection: createConnection(connectionType, source, target) }])
         }
@@ -82,6 +89,16 @@ export function Canvas({ project, connectionType, onChange }: CanvasProps) {
       </ReactFlow>
     </main>
   );
+}
+
+/** Operations for nodes that were moved with the mouse or the arrow keys, but not for those still being dragged. */
+function finishedMoves(project: Project, changes: readonly PositionChange[]): Operation[] {
+  return changes.flatMap(({ id, position, dragging }): Operation[] => {
+    const current = project.nodes.find((node) => node.id === id)?.position;
+    if (dragging || !position || !current) return [];
+    if (position.x === current.x && position.y === current.y) return [];
+    return [{ kind: "updateNode", id, changes: { position: { x: position.x, y: position.y } } }];
+  });
 }
 
 /** Texts for React Flow's own buttons and for screen readers. */

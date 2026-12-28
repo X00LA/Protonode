@@ -1,5 +1,6 @@
 import { CONNECTION_TYPES, type ConnectionType, type Theme } from "@protonode/core";
 import { useMessages } from "../i18n/messages.tsx";
+import { SearchBox } from "../search/SearchBox.tsx";
 import { useIsDark } from "../settings/useIsDark.ts";
 import type { ProjectEditor } from "../state/useProjectEditor.ts";
 
@@ -59,6 +60,7 @@ export function Toolbar(props: ToolbarProps) {
         </select>
       </label>
       <div className="pn-toolbar-group pn-toolbar-end">
+        <SearchBox project={editor.project} />
         <ThemeSwitch theme={theme} onChange={onThemeChange} />
         <button type="button" onClick={onOpenSettings}>
           {messages.toolbar.settings}

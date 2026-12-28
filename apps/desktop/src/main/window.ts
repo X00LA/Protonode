@@ -1,4 +1,4 @@
-import { app, BrowserWindow, dialog } from "electron";
+import { app, BrowserWindow, dialog, shell } from "electron";
 import { join } from "node:path";
 import { messages } from "./appearance.ts";
 
@@ -17,8 +17,11 @@ export function createWindow(): void {
     },
   });
 
-  // The window only ever shows the editor.
-  window.webContents.setWindowOpenHandler(() => ({ action: "deny" }));
+  // The window only ever shows the editor. Web links, for example in descriptions, open in the browser.
+  window.webContents.setWindowOpenHandler(({ url }) => {
+    if (/^https?:/i.test(url)) void shell.openExternal(url);
+    return { action: "deny" };
+  });
   window.webContents.on("will-navigate", (event) => event.preventDefault());
 
   // The editor blocks closing while there are unsaved changes.

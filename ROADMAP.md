@@ -34,7 +34,7 @@ Goal: plan a small game concept from start to finish in Protonode.
 - [ ] Node names and descriptions in plain text or Markdown
 - [ ] Tags, custom properties and images on nodes
 - [x] Undo and redo
-- [ ] Search across nodes and connections
+- [x] Search across nodes and connections
 - [ ] Save and load projects in an open, documented file format
 - [ ] Export as PNG and SVG
 - [x] Builds for Windows and Linux
@@ -62,7 +62,9 @@ Goal: keep a concept with hundreds of nodes manageable.
 - [ ] Version history with restore
 - [ ] Share a project as a single file
 - [ ] Import and export of further formats (e.g. JSON Canvas, Mermaid, Markdown)
-- [ ] Themes and configurable node appearance
+- [x] Light and dark theme, color themes for nodes
+- [x] Interface in several languages (English and German for now)
+- [ ] More options for the appearance of nodes
 - [ ] Built-in help and an interactive tutorial with a sample project
 
 ## Milestone 3: Team server

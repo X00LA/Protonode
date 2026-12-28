@@ -41,7 +41,7 @@ export function SettingsDialog({ settings, onChange, onClose }: SettingsDialogPr
 
       <fieldset className="pn-field">
         <legend className="pn-field-label">{messages.theme}</legend>
-        <div className="pn-choices">
+        <div className="pn-choices pn-choices-short">
           {THEMES.map((theme) => (
             <label key={theme} className="pn-choice">
               <input
