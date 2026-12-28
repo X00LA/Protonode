@@ -5,6 +5,7 @@ import type { ProjectEditor } from "./useProjectEditor.ts";
 export function useShortcuts(editor: ProjectEditor): void {
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
+      if (event.target instanceof Element && event.target.closest("dialog")) return;
       if (!(event.ctrlKey || event.metaKey) || event.altKey) return;
       const action = findAction(editor, event);
       if (!action) return;

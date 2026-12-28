@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useMessages } from "../i18n/messages.tsx";
 
 export interface AddFieldProps {
   label: string;
@@ -9,6 +10,7 @@ export interface AddFieldProps {
 
 /** Input with a button that adds an entry to a list. */
 export function AddField({ label, existing, onAdd }: AddFieldProps) {
+  const messages = useMessages().inspector;
   const [text, setText] = useState("");
   const entry = text.trim();
   const canAdd = entry !== "" && !existing.includes(entry);
@@ -25,7 +27,7 @@ export function AddField({ label, existing, onAdd }: AddFieldProps) {
     >
       <input aria-label={label} placeholder={label} value={text} onChange={(event) => setText(event.target.value)} />
       <button type="submit" disabled={!canAdd}>
-        Add
+        {messages.add}
       </button>
     </form>
   );

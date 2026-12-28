@@ -1,6 +1,5 @@
-import type { ProjectConnection, ProjectNode } from "@protonode/core";
+import type { ConnectionType, ProjectConnection, ProjectNode } from "@protonode/core";
 import { MarkerType, type Edge, type Node } from "@xyflow/react";
-import { CONNECTION_TYPE_LABELS } from "../labels.ts";
 
 /** React Flow's view of a project node. */
 export type FlowNode = Node<{ node: ProjectNode }, "project">;
@@ -9,12 +8,15 @@ export function toFlowNode(node: ProjectNode): FlowNode {
   return { id: node.id, type: "project", position: { ...node.position }, data: { node } };
 }
 
-export function toFlowEdge(connection: ProjectConnection): Edge {
+export function toFlowEdge(
+  connection: ProjectConnection,
+  typeNames: Readonly<Record<ConnectionType, string>>,
+): Edge {
   return {
     id: connection.id,
     source: connection.from,
     target: connection.to,
-    label: connection.label || CONNECTION_TYPE_LABELS[connection.type],
+    label: connection.label || typeNames[connection.type],
     markerEnd: { type: MarkerType.ArrowClosed },
   };
 }

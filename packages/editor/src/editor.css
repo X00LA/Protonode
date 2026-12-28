@@ -3,7 +3,6 @@
   --pn-border: light-dark(#d4d6dc, #3a3c44);
   --pn-text: light-dark(#1d1f24, #eceef2);
   --pn-muted: light-dark(#5c606b, #a4a8b3);
-  --pn-type-color: light-dark(#6b7080, #9aa0b0);
 
   color-scheme: light dark;
   display: flex;
@@ -15,13 +14,13 @@
   font: 14px/1.4 system-ui, sans-serif;
 }
 
-/* One color per node type, used by nodes and by the buttons that add them. */
-.pn-editor [data-node-type="character"] { --pn-type-color: light-dark(#2f6fde, #6ea0ff); }
-.pn-editor [data-node-type="location"] { --pn-type-color: light-dark(#2b8a4b, #5cc983); }
-.pn-editor [data-node-type="item"] { --pn-type-color: light-dark(#b07400, #e6b450); }
-.pn-editor [data-node-type="mechanic"] { --pn-type-color: light-dark(#8a46c9, #be8cf0); }
-.pn-editor [data-node-type="level"] { --pn-type-color: light-dark(#0f8a8f, #4fc6cb); }
-.pn-editor [data-node-type="story"] { --pn-type-color: light-dark(#c8402f, #f58a7b); }
+.pn-editor[data-theme="light"] {
+  color-scheme: light;
+}
+
+.pn-editor[data-theme="dark"] {
+  color-scheme: dark;
+}
 
 .pn-toolbar {
   display: flex;
@@ -39,7 +38,7 @@
   gap: 6px;
 }
 
-.pn-editor :is(.pn-toolbar, .pn-error, .pn-inspector) :is(button, select, input, textarea) {
+.pn-editor :is(.pn-toolbar, .pn-palette, .pn-error, .pn-inspector, .pn-settings) :is(button, select, input, textarea) {
   padding: 4px 10px;
   color: inherit;
   background: var(--pn-surface);
@@ -48,21 +47,49 @@
   font: inherit;
 }
 
-.pn-toolbar button[data-node-type] {
-  border-left: 4px solid var(--pn-type-color);
+.pn-palette {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+  overflow-y: auto;
+  border-right: 1px solid var(--pn-border);
 }
 
-.pn-editor :is(.pn-toolbar, .pn-error, .pn-inspector) :is(button, select, input, textarea):hover:enabled {
+.pn-palette button {
+  border-left: 5px solid var(--pn-type-color);
+  text-align: left;
+}
+
+.pn-editor :is(.pn-toolbar, .pn-palette, .pn-error, .pn-inspector, .pn-settings) :is(button, select, input, textarea):hover:enabled {
   border-color: var(--pn-muted);
+}
+
+.pn-toolbar button {
+  position: relative;
 }
 
 .pn-toolbar button:disabled {
   opacity: 0.45;
 }
 
-.pn-unsaved {
+.pn-toolbar-end {
   margin-left: auto;
-  color: var(--pn-muted);
+}
+
+.pn-theme-switch svg {
+  display: block;
+}
+
+/* A dot on top of the button, so that nothing moves when it appears. */
+.pn-unsaved {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 10px;
+  height: 10px;
+  background: light-dark(#d9480f, #ff922b);
+  border-radius: 50%;
 }
 
 .pn-error {
@@ -97,9 +124,9 @@
   max-width: 280px;
   padding: 8px 14px;
   color: var(--pn-text);
-  background: var(--pn-surface);
-  border: 1px solid var(--pn-border);
-  border-left: 4px solid var(--pn-type-color);
+  background: color-mix(in srgb, var(--pn-type-color) 14%, var(--pn-surface));
+  border: 1px solid color-mix(in srgb, var(--pn-type-color) 45%, var(--pn-border));
+  border-left: 5px solid var(--pn-type-color);
   border-radius: 8px;
 }
 
@@ -108,7 +135,7 @@
 }
 
 .pn-node-type {
-  color: var(--pn-type-color);
+  color: var(--pn-muted);
   font-size: 11px;
 }
 
@@ -195,4 +222,68 @@
   margin: 0;
   font-weight: 600;
   overflow-wrap: anywhere;
+}
+
+.pn-settings {
+  box-sizing: border-box;
+  width: min(560px, calc(100vw - 32px));
+  padding: 20px;
+  color: var(--pn-text);
+  background: var(--pn-surface);
+  border: 1px solid var(--pn-border);
+  border-radius: 12px;
+}
+
+.pn-settings[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.pn-settings::backdrop {
+  background: rgb(0 0 0 / 45%);
+}
+
+.pn-settings h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.pn-settings-close {
+  align-self: flex-end;
+}
+
+.pn-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 6px;
+}
+
+.pn-choice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--pn-border);
+  border-radius: 8px;
+}
+
+.pn-choice:has(:checked) {
+  border-color: var(--pn-text);
+}
+
+.pn-choice input {
+  margin: 0;
+}
+
+.pn-swatches {
+  display: flex;
+  gap: 3px;
+  margin-left: auto;
+}
+
+.pn-swatches span {
+  width: 9px;
+  height: 18px;
+  border-radius: 3px;
 }

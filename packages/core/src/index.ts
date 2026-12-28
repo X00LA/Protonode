@@ -1,3 +1,4 @@
+export * from "./appearance/appearance.ts";
 export * from "./format/projectFile.ts";
 export * from "./model/factories.ts";
 export * from "./model/project.ts";

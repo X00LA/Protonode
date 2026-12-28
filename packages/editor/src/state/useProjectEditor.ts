@@ -9,6 +9,7 @@ import {
   type ProjectStorage,
 } from "@protonode/core";
 import { useEffect, useRef, useState } from "react";
+import { useMessages } from "../i18n/messages.tsx";
 
 export interface ProjectEditor {
   project: Project;
@@ -34,6 +35,7 @@ interface SavedState {
 
 /** Holds the open project and connects it to undo, redo and the storage. */
 export function useProjectEditor(storage: ProjectStorage): ProjectEditor {
+  const messages = useMessages().project;
   const [history, setHistory] = useState(() => createHistory(createProject("Untitled project")));
   const [saved, setSaved] = useState<SavedState>({ revision: history.revision, location: null });
   const [error, setError] = useState<string | null>(null);
@@ -57,16 +59,16 @@ export function useProjectEditor(storage: ProjectStorage): ProjectEditor {
   };
 
   const mayDiscardChanges = () =>
-    !hasUnsavedChanges || window.confirm("Discard the unsaved changes in the current project?");
+    !hasUnsavedChanges || window.confirm(messages.confirmDiscard);
 
   /** Runs one storage action at a time and shows its error, if any. */
-  const withStorage = async (action: () => Promise<void>) => {
+  const withStorage = async (action: () => Promise<void>, describeError: (reason: string) => string) => {
     if (isStorageBusy.current) return;
     isStorageBusy.current = true;
     try {
       await action();
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : String(cause));
+      setError(describeError(cause instanceof Error ? cause.message : String(cause)));
     } finally {
       isStorageBusy.current = false;
     }
@@ -89,14 +91,14 @@ export function useProjectEditor(storage: ProjectStorage): ProjectEditor {
         if (!mayDiscardChanges()) return;
         const stored = await storage.open();
         if (stored) show(stored.project, stored.location);
-      }),
+      }, messages.openFailed),
     save: () =>
       withStorage(async () => {
         const location = await storage.save(project, saved.location);
         if (location === null) return;
         setSaved({ revision, location });
         setError(null);
-      }),
+      }, messages.saveFailed),
     dismissError: () => setError(null),
   };
 }

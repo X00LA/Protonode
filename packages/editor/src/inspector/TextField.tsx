@@ -1,5 +1,6 @@
 import { createId } from "@protonode/core";
 import { useId, useRef } from "react";
+import { useMessages } from "../i18n/messages.tsx";
 
 export interface TextFieldProps {
   label: string;
@@ -13,6 +14,7 @@ export interface TextFieldProps {
 }
 
 export function TextField({ label, value, placeholder, multiline = false, onChange, onRemove }: TextFieldProps) {
+  const messages = useMessages().inspector;
   const id = useId();
   const editKey = useRef("");
   const Input = multiline ? "textarea" : "input";
@@ -33,7 +35,7 @@ export function TextField({ label, value, placeholder, multiline = false, onChan
           onChange={(event) => onChange(event.target.value, editKey.current)}
         />
         {onRemove && (
-          <button type="button" aria-label={`Remove property ${label}`} onClick={onRemove}>
+          <button type="button" aria-label={messages.removeProperty(label)} onClick={onRemove}>
             ×
           </button>
         )}

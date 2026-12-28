@@ -1,5 +1,6 @@
 import { app, BrowserWindow, dialog } from "electron";
 import { join } from "node:path";
+import { messages } from "./appearance.ts";
 
 export function createWindow(): void {
   const window = new BrowserWindow({
@@ -24,9 +25,9 @@ export function createWindow(): void {
   window.webContents.on("will-prevent-unload", (event) => {
     const choice = dialog.showMessageBoxSync(window, {
       type: "warning",
-      message: "There are unsaved changes.",
-      detail: "They will be lost if you continue.",
-      buttons: ["Discard changes", "Cancel"],
+      message: messages().unsavedChanges,
+      detail: messages().unsavedChangesDetail,
+      buttons: [messages().discardChanges, messages().cancel],
       defaultId: 1,
       cancelId: 1,
     });

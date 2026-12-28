@@ -5,9 +5,11 @@ import {
   type Operation,
   type Project,
 } from "@protonode/core";
-import { Background, Controls, MiniMap, ReactFlow, useEdgesState, useNodesState } from "@xyflow/react";
+import { Background, Controls, MiniMap, ReactFlow, useEdgesState, useNodesState, type AriaLabelConfig, type Edge } from "@xyflow/react";
 import "@xyflow/react/style.css";
 import { useEffect, useState } from "react";
+import { useMessages, type Messages } from "../i18n/messages.tsx";
+import { nodeColor } from "../settings/nodeColors.ts";
 import { mergeFlowElements, toFlowEdge, toFlowNode, type FlowNode } from "./flowElements.ts";
 import { ProjectNodeView } from "./ProjectNodeView.tsx";
 
@@ -25,15 +27,20 @@ export interface CanvasProps {
  * React Flow keeps its own copy for smooth dragging. Finished changes are reported as operations.
  */
 export function Canvas({ project, connectionType, onChange }: CanvasProps) {
+  const messages = useMessages();
   const [nodes, setNodes, onNodesChange] = useNodesState(project.nodes.map(toFlowNode));
-  const [edges, setEdges, onEdgesChange] = useEdgesState(project.connections.map(toFlowEdge));
+  const [edges, setEdges, onEdgesChange] = useEdgesState<Edge>([]);
   // In an empty project, React Flow would wait and make the view jump when the first node is added.
   const [fitViewOnOpen] = useState(project.nodes.length > 0);
 
   useEffect(() => {
     setNodes((current) => mergeFlowElements(current, project.nodes.map(toFlowNode)));
-    setEdges((current) => mergeFlowElements(current, project.connections.map(toFlowEdge)));
-  }, [project, setNodes, setEdges]);
+  }, [project.nodes, setNodes]);
+
+  useEffect(() => {
+    const next = project.connections.map((connection) => toFlowEdge(connection, messages.connectionTypes));
+    setEdges((current) => mergeFlowElements(current, next));
+  }, [project.connections, messages, setEdges]);
 
   const reportMoves = (_event: unknown, moved: FlowNode[]) =>
     onChange(
@@ -65,13 +72,29 @@ export function Canvas({ project, connectionType, onChange }: CanvasProps) {
           )
         }
         deleteKeyCode={["Delete", "Backspace"]}
+        ariaLabelConfig={toAriaLabels(messages.canvas)}
         fitView={fitViewOnOpen}
         fitViewOptions={{ maxZoom: 1 }}
       >
         <Background />
         <Controls />
-        <MiniMap pannable zoomable />
+        <MiniMap<FlowNode> pannable zoomable nodeColor={({ data }) => nodeColor(data.node.type)} />
       </ReactFlow>
     </main>
   );
+}
+
+/** Texts for React Flow's own buttons and for screen readers. */
+function toAriaLabels(messages: Messages["canvas"]): Partial<AriaLabelConfig> {
+  return {
+    "node.a11yDescription.default": messages.nodeHelp,
+    "edge.a11yDescription.default": messages.connectionHelp,
+    "controls.ariaLabel": messages.controls,
+    "controls.zoomIn.ariaLabel": messages.zoomIn,
+    "controls.zoomOut.ariaLabel": messages.zoomOut,
+    "controls.fitView.ariaLabel": messages.fitView,
+    "controls.interactive.ariaLabel": messages.toggleInteractivity,
+    "minimap.ariaLabel": messages.miniMap,
+    "handle.ariaLabel": messages.handle,
+  };
 }

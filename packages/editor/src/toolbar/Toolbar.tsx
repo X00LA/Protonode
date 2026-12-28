@@ -1,77 +1,96 @@
-import { CONNECTION_TYPES, createNode, NODE_TYPES, type ConnectionType, type NodeType } from "@protonode/core";
-import { useReactFlow } from "@xyflow/react";
-import { CONNECTION_TYPE_LABELS, NODE_TYPE_LABELS } from "../labels.ts";
+import { CONNECTION_TYPES, type ConnectionType, type Theme } from "@protonode/core";
+import { useMessages } from "../i18n/messages.tsx";
+import { useIsDark } from "../settings/useIsDark.ts";
 import type { ProjectEditor } from "../state/useProjectEditor.ts";
 
 export interface ToolbarProps {
   editor: ProjectEditor;
   connectionType: ConnectionType;
   onConnectionTypeChange(type: ConnectionType): void;
+  theme: Theme;
+  onThemeChange(theme: Theme): void;
+  onOpenSettings(): void;
 }
 
-export function Toolbar({ editor, connectionType, onConnectionTypeChange }: ToolbarProps) {
+export function Toolbar(props: ToolbarProps) {
+  const { editor, connectionType, onConnectionTypeChange, theme, onThemeChange, onOpenSettings } = props;
+  const messages = useMessages();
+
   return (
     <header className="pn-toolbar">
       <div className="pn-toolbar-group">
-        <button type="button" onClick={editor.create}>
-          New
+        <button type="button" aria-keyshortcuts="Control+N" onClick={editor.create}>
+          {messages.toolbar.new}
         </button>
-        <button type="button" onClick={editor.open}>
-          Open
+        <button type="button" aria-keyshortcuts="Control+O" onClick={editor.open}>
+          {messages.toolbar.open}
         </button>
-        <button type="button" onClick={editor.save}>
-          Save
+        <button type="button" aria-keyshortcuts="Control+S" onClick={editor.save}>
+          {messages.toolbar.save}
+          {editor.hasUnsavedChanges && (
+            <span
+              className="pn-unsaved"
+              role="img"
+              aria-label={messages.toolbar.unsavedChanges}
+              title={messages.toolbar.unsavedChanges}
+            />
+          )}
         </button>
       </div>
       <div className="pn-toolbar-group">
-        <button type="button" onClick={editor.undo} disabled={!editor.canUndo}>
-          Undo
+        <button type="button" aria-keyshortcuts="Control+Z" onClick={editor.undo} disabled={!editor.canUndo}>
+          {messages.toolbar.undo}
         </button>
-        <button type="button" onClick={editor.redo} disabled={!editor.canRedo}>
-          Redo
+        <button type="button" aria-keyshortcuts="Control+Y" onClick={editor.redo} disabled={!editor.canRedo}>
+          {messages.toolbar.redo}
         </button>
       </div>
-      <AddNodeButtons editor={editor} />
       <label className="pn-toolbar-group">
-        New connections:
+        {messages.toolbar.newConnections}
         <select
           value={connectionType}
           onChange={(event) => onConnectionTypeChange(event.target.value as ConnectionType)}
         >
           {CONNECTION_TYPES.map((type) => (
             <option key={type} value={type}>
-              {CONNECTION_TYPE_LABELS[type]}
+              {messages.connectionTypes[type]}
             </option>
           ))}
         </select>
       </label>
-      {editor.hasUnsavedChanges && <span className="pn-unsaved">Unsaved changes</span>}
+      <div className="pn-toolbar-group pn-toolbar-end">
+        <ThemeSwitch theme={theme} onChange={onThemeChange} />
+        <button type="button" onClick={onOpenSettings}>
+          {messages.toolbar.settings}
+        </button>
+      </div>
     </header>
   );
 }
 
-function AddNodeButtons({ editor }: { editor: ProjectEditor }) {
-  const { screenToFlowPosition } = useReactFlow();
-
-  const add = (type: NodeType) => {
-    const canvas = document.querySelector(".pn-canvas")?.getBoundingClientRect();
-    if (!canvas) return;
-    // Each new node is moved a little, so that it does not hide the one added before.
-    const offset = (editor.project.nodes.length % 8) * 24;
-    const position = screenToFlowPosition({
-      x: canvas.left + canvas.width / 3 + offset,
-      y: canvas.top + canvas.height / 3 + offset,
-    });
-    editor.change([{ kind: "addNode", node: createNode(type, `New ${NODE_TYPE_LABELS[type].toLowerCase()}`, position) }]);
-  };
+function ThemeSwitch({ theme, onChange }: { theme: Theme; onChange(theme: Theme): void }) {
+  const messages = useMessages().toolbar;
+  const isDark = useIsDark(theme);
+  const label = isDark ? messages.useLightTheme : messages.useDarkTheme;
 
   return (
-    <div className="pn-toolbar-group" role="group" aria-label="Add node">
-      {NODE_TYPES.map((type) => (
-        <button key={type} type="button" data-node-type={type} onClick={() => add(type)}>
-          + {NODE_TYPE_LABELS[type]}
-        </button>
-      ))}
-    </div>
+    <button
+      type="button"
+      className="pn-theme-switch"
+      aria-label={label}
+      title={label}
+      onClick={() => onChange(isDark ? "light" : "dark")}
+    >
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+        {isDark ? (
+          <g fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5" />
+          </g>
+        ) : (
+          <path fill="currentColor" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" />
+        )}
+      </svg>
+    </button>
   );
 }

@@ -20,6 +20,7 @@ The team server (Milestone 3) will be added as `apps/server`. It will reuse `cor
 
 ```
 packages/core/src/
+  appearance/    Available languages and themes
   model/         Project, nodes, connections and functions to create them
   operations/    All possible changes, and undo/redo
   format/        Reading and writing project files
@@ -29,8 +30,9 @@ packages/editor/src/
   state/         Open project, unsaved changes, shortcuts
   canvas/        Display of nodes and connections (React Flow)
   inspector/     Side panel to edit the selected node or connection
-  toolbar/       Toolbar
-  labels.ts      Display names of node and connection types
+  settings/      Settings dialog, themes and node colors
+  i18n/          Texts in all languages
+  toolbar/       Toolbar and bar with the node types
 apps/desktop/
   build/         Icon and start files for Linux
   scripts/       Last step of packaging, and a start test for the finished app
@@ -71,5 +73,15 @@ On Linux, `start.sh` adds Protonode to the application menu. If the system does 
 ## Example: adding a node type
 
 1. Add it to `NODE_TYPES` in `packages/core/src/model/project.ts`.
-2. Add its name in `packages/editor/src/labels.ts`. The type check fails until this is done.
-3. Add its color in `packages/editor/src/editor.css`.
+2. Add its names in every language in `packages/editor/src/i18n`.
+3. Add its colors in `packages/editor/src/settings/nodeColors.ts`.
+
+The type check fails until nothing is missing.
+
+## Example: adding a language
+
+1. Add its code to `LANGUAGES` in `packages/core/src/appearance/appearance.ts`.
+2. Copy `packages/editor/src/i18n/en.ts`, translate it and register it in `messages.tsx`.
+3. Add the texts of the system dialogs in `apps/desktop/src/main/messages.ts`.
+
+Here, too, the type check shows what is missing.

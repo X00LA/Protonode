@@ -10,6 +10,6 @@ if (!root) throw new Error("Missing #root element");
 
 createRoot(root).render(
   <StrictMode>
-    <Editor storage={storage} />
+    <Editor storage={storage} onAppearanceChange={window.desktopBridge.setAppearance} />
   </StrictMode>,
 );

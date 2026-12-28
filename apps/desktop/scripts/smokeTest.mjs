@@ -21,14 +21,13 @@ app.on("exit", (code, signal) => (exitCode = code ?? signal));
 try {
   const page = await waitFor("the window", findPage);
   const run = await connect(page.webSocketDebuggerUrl);
-  const clickButton = (text) =>
-    run(`[...document.querySelectorAll("button")].find((button) => button.textContent === "${text}").click()`);
+  const click = (selector) => run(`document.querySelector(${JSON.stringify(selector)}).click()`);
   const hasNodes = (count) => () => run(`document.querySelectorAll(".pn-node").length === ${count}`);
 
   await waitFor("the toolbar", () => run(`document.querySelector(".pn-toolbar") !== null`));
-  await clickButton("+ Character");
+  await click('.pn-palette [data-node-type="character"]');
   await waitFor("the new node", hasNodes(1));
-  await clickButton("Undo");
+  await click('.pn-toolbar [aria-keyshortcuts="Control+Z"]');
   await waitFor("undo", hasNodes(0));
   void run("window.close()");
   await waitFor("the app to close", () => exitCode !== null, true);

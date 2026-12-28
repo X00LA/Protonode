@@ -1,5 +1,6 @@
 import type { Operation, Project } from "@protonode/core";
 import { useEdges, useNodes } from "@xyflow/react";
+import { useMessages } from "../i18n/messages.tsx";
 import { ConnectionForm } from "./ConnectionForm.tsx";
 import { NodeForm } from "./NodeForm.tsx";
 
@@ -10,12 +11,14 @@ export interface InspectorProps {
 
 /** Side panel that shows and edits the selected node or connection. */
 export function Inspector(props: InspectorProps) {
+  const messages = useMessages().inspector;
   const selectedIds = [...useNodes(), ...useEdges()].filter(({ selected }) => selected).map(({ id }) => id);
 
   return (
-    <aside className="pn-inspector" aria-label="Details">
+    // "nokey" keeps React Flow from deleting nodes while a button in the panel has the focus.
+    <aside className="pn-inspector nokey" aria-label={messages.title}>
       {selectedIds.length > 1 ? (
-        <p className="pn-hint">{selectedIds.length} elements selected</p>
+        <p className="pn-hint">{messages.selected(selectedIds.length)}</p>
       ) : (
         <SelectedElement {...props} id={selectedIds[0]} />
       )}
@@ -24,6 +27,7 @@ export function Inspector(props: InspectorProps) {
 }
 
 function SelectedElement({ project, onChange, id }: InspectorProps & { id: string | undefined }) {
+  const messages = useMessages().inspector;
   const findNode = (nodeId: string | undefined) => project.nodes.find((node) => node.id === nodeId);
 
   const node = findNode(id);
@@ -50,5 +54,5 @@ function SelectedElement({ project, onChange, id }: InspectorProps & { id: strin
     );
   }
 
-  return <p className="pn-hint">Select a node or a connection to edit it.</p>;
+  return <p className="pn-hint">{messages.hint}</p>;
 }

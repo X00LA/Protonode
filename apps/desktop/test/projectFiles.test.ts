@@ -25,7 +25,6 @@ it("creates a missing folder", async () => {
   expect(await hasProjectFile(newFolder)).toBe(true);
 });
 
-it("explains when a folder contains no project", async () => {
+it("recognizes a folder without a project", async () => {
   expect(await hasProjectFile(folder)).toBe(false);
-  await expect(readProjectFile(folder)).rejects.toThrow("does not contain a Protonode project");
 });

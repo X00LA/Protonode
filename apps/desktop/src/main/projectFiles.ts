@@ -11,10 +11,7 @@ export async function hasProjectFile(folder: string): Promise<boolean> {
   }
 }
 
-export async function readProjectFile(folder: string): Promise<string> {
-  if (!(await hasProjectFile(folder))) {
-    throw new Error(`The folder does not contain a Protonode project (${PROJECT_FILE_NAME})`);
-  }
+export function readProjectFile(folder: string): Promise<string> {
   return readFile(join(folder, PROJECT_FILE_NAME), "utf8");
 }
 

@@ -1,5 +1,6 @@
 import { BrowserWindow, dialog, ipcMain, type IpcMainInvokeEvent, type OpenDialogOptions } from "electron";
 import { CHANNELS } from "../shared/desktopBridge.ts";
+import { messages } from "./appearance.ts";
 import { hasProjectFile, readProjectFile, writeProjectFile } from "./projectFiles.ts";
 
 /** Folders the user has chosen in a dialog. The window cannot write anywhere else. */
@@ -7,8 +8,9 @@ const allowedFolders = new Set<string>();
 
 export function registerProjectHandlers(): void {
   ipcMain.handle(CHANNELS.openProject, async (event) => {
-    const folder = await chooseFolder(event, { title: "Open project folder" });
+    const folder = await chooseFolder(event, { title: messages().openProject });
     if (folder === null) return null;
+    if (!(await hasProjectFile(folder))) throw new Error(messages().noProject);
     const content = await readProjectFile(folder);
     allowedFolders.add(folder);
     return { content, location: folder };
@@ -25,7 +27,10 @@ export function registerProjectHandlers(): void {
 }
 
 async function chooseNewFolder(event: IpcMainInvokeEvent): Promise<string | null> {
-  const folder = await chooseFolder(event, { title: "Choose a folder for the project", buttonLabel: "Save here" });
+  const folder = await chooseFolder(event, {
+    title: messages().chooseFolder,
+    buttonLabel: messages().saveHere,
+  });
   if (folder === null) return null;
   if ((await hasProjectFile(folder)) && !(await confirmReplace(event, folder))) return null;
   allowedFolders.add(folder);
@@ -43,9 +48,9 @@ async function chooseFolder(event: IpcMainInvokeEvent, options: OpenDialogOption
 async function confirmReplace(event: IpcMainInvokeEvent, folder: string): Promise<boolean> {
   const { response } = await dialog.showMessageBox(windowOf(event), {
     type: "warning",
-    message: "This folder already contains a Protonode project.",
+    message: messages().folderHasProject,
     detail: folder,
-    buttons: ["Replace project", "Cancel"],
+    buttons: [messages().replaceProject, messages().cancel],
     defaultId: 1,
     cancelId: 1,
   });

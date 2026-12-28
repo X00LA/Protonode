@@ -1,5 +1,5 @@
 import { NODE_TYPES, type NodeChanges, type ProjectNode } from "@protonode/core";
-import { NODE_TYPE_LABELS } from "../labels.ts";
+import { useMessages } from "../i18n/messages.tsx";
 import { AddField } from "./AddField.tsx";
 import { SelectField } from "./SelectField.tsx";
 import { TextField } from "./TextField.tsx";
@@ -10,18 +10,20 @@ export interface NodeFormProps {
 }
 
 export function NodeForm({ node, onChange }: NodeFormProps) {
+  const { nodeTypes, inspector: messages } = useMessages();
+
   return (
     <>
       <SelectField
-        label="Type"
+        label={messages.type}
         value={node.type}
         options={NODE_TYPES}
-        optionLabels={NODE_TYPE_LABELS}
+        optionLabels={nodeTypes}
         onChange={(type) => onChange({ type })}
       />
-      <TextField label="Name" value={node.name} onChange={(name, editKey) => onChange({ name }, editKey)} />
+      <TextField label={messages.name} value={node.name} onChange={(name, editKey) => onChange({ name }, editKey)} />
       <TextField
-        label="Description"
+        label={messages.description}
         multiline
         value={node.description}
         onChange={(description, editKey) => onChange({ description }, editKey)}
@@ -41,9 +43,11 @@ interface TagsProps {
 }
 
 function Tags({ tags, onChange }: TagsProps) {
+  const messages = useMessages().inspector;
+
   return (
     <fieldset className="pn-field">
-      <legend className="pn-field-label">Tags</legend>
+      <legend className="pn-field-label">{messages.tags}</legend>
       {tags.length > 0 && (
         <ul className="pn-tags">
           {tags.map((tag) => (
@@ -51,7 +55,7 @@ function Tags({ tags, onChange }: TagsProps) {
               {tag}
               <button
                 type="button"
-                aria-label={`Remove tag ${tag}`}
+                aria-label={messages.removeTag(tag)}
                 onClick={() => onChange(tags.filter((other) => other !== tag))}
               >
                 ×
@@ -60,7 +64,7 @@ function Tags({ tags, onChange }: TagsProps) {
           ))}
         </ul>
       )}
-      <AddField label="New tag" existing={tags} onAdd={(tag) => onChange([...tags, tag])} />
+      <AddField label={messages.newTag} existing={tags} onAdd={(tag) => onChange([...tags, tag])} />
     </fieldset>
   );
 }
@@ -71,6 +75,7 @@ interface PropertiesProps {
 }
 
 function Properties({ properties, onChange }: PropertiesProps) {
+  const messages = useMessages().inspector;
   const names = Object.keys(properties);
 
   const remove = (name: string) =>
@@ -78,7 +83,7 @@ function Properties({ properties, onChange }: PropertiesProps) {
 
   return (
     <fieldset className="pn-field">
-      <legend className="pn-field-label">Properties</legend>
+      <legend className="pn-field-label">{messages.properties}</legend>
       {names.map((name) => (
         <TextField
           key={name}
@@ -88,7 +93,11 @@ function Properties({ properties, onChange }: PropertiesProps) {
           onRemove={() => remove(name)}
         />
       ))}
-      <AddField label="New property" existing={names} onAdd={(name) => onChange({ ...properties, [name]: "" })} />
+      <AddField
+        label={messages.newProperty}
+        existing={names}
+        onAdd={(name) => onChange({ ...properties, [name]: "" })}
+      />
     </fieldset>
   );
 }
