@@ -35,9 +35,8 @@ Features and functionality may change frequently, and stability is not guarantee
 <br><br>
 <p><img src="https://img.shields.io/badge/SCREENSHOTS-%20-purple?logo=kedro&logoColor=white&logoSize=auto&labelColor=purple" alt="screenshots"></p>
 <p align="center">
-    <a href="docs/screenshots/screenshot_1.webp"><img style="width:320px; height:auto;" src="docs/screenshots/screenshot_1.webp" alt="Screenshot 1"></a>
-    <a href="docs/screenshots/screenshot_2.webp"><img style="width:320px; height:auto;" src="docs/screenshots/screenshot_2.webp" alt="Screenshot 2"></a>
-    <a href="docs/screenshots/screenshot_3.webp"><img style="width:320px; height:auto;" src="docs/screenshots/screenshot_3.webp" alt="Screenshot 3"></a>
+    <a href="docs/screenshots/screenshot_1.webp"><img style="width:500; height:auto;" src="docs/screenshots/screenshot_1.webp" alt="Screenshot 1"></a>
+    <a href="docs/screenshots/screenshot_2.webp"><img style="width:500; height:auto;" src="docs/screenshots/screenshot_2.webp" alt="Screenshot 2"></a>
 </p>
 <br><br>
 <p><img src="https://img.shields.io/badge/COMPATIBILITY-%20-green?logo=kedro&logoColor=white&logoSize=auto&labelColor=green" alt="compatibility"></p>
