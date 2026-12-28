@@ -5,6 +5,7 @@ export const ru: Messages = {
     new: "Создать",
     open: "Открыть",
     save: "Сохранить",
+    export: "Экспорт",
     undo: "Отменить",
     redo: "Повторить",
     addNode: "Добавить узел",
@@ -18,6 +19,9 @@ export const ru: Messages = {
     confirmDiscard: "Отменить несохранённые изменения в текущем проекте?",
     openFailed: (reason) => `Не удалось открыть проект. ${reason}`,
     saveFailed: (reason) => `Не удалось сохранить проект. ${reason}`,
+    imagesRejected:
+      "Некоторые изображения не удалось добавить. Protonode поддерживает файлы PNG, JPEG, GIF и WebP размером до 20 МБ.",
+    exportFailed: (reason) => `Не удалось экспортировать проект. ${reason}`,
     dismiss: "Закрыть",
   },
   nodeTypes: {
@@ -56,6 +60,12 @@ export const ru: Messages = {
     descriptionHint: "Текст можно оформить с помощью Markdown, например **жирный**.",
     edit: "Изменить",
     preview: "Просмотр",
+    images: "Изображения",
+    image: (number) => `Изображение ${number}`,
+    addImages: "Добавить изображения",
+    removeImage: (number) => `Удалить изображение ${number}`,
+    showOnNode: (number) => `Показать изображение ${number} на узле`,
+    imageMissing: "Файл изображения отсутствует",
     tags: "Теги",
     newTag: "Новый тег",
     removeTag: (tag) => `Удалить тег ${tag}`,
@@ -65,6 +75,17 @@ export const ru: Messages = {
     add: "Добавить",
     connectionType: "Тип связи",
     label: "Подпись",
+  },
+  export: {
+    title: "Экспорт в виде изображения",
+    format: "Формат",
+    formats: {
+      png: "Изображение фиксированного размера, например для чатов и документов",
+      svg: "Векторная графика, чёткая при любом размере",
+    },
+    transparentBackground: "Прозрачный фон",
+    start: "Экспортировать",
+    cancel: "Отмена",
   },
   settings: {
     title: "Настройки",

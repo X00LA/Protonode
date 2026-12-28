@@ -3,7 +3,13 @@ import { CHANNELS, type DesktopBridge } from "../shared/desktopBridge.ts";
 
 const bridge: DesktopBridge = {
   openProject: () => ipcRenderer.invoke(CHANNELS.openProject),
-  saveProject: (content, location) => ipcRenderer.invoke(CHANNELS.saveProject, content, location),
+  chooseProjectFolder: () => ipcRenderer.invoke(CHANNELS.chooseProjectFolder),
+  saveProject: (content, usedImages, location) =>
+    ipcRenderer.invoke(CHANNELS.saveProject, content, usedImages, location),
+  listImages: (location) => ipcRenderer.invoke(CHANNELS.listImages, location),
+  loadImage: (name, location) => ipcRenderer.invoke(CHANNELS.loadImage, name, location),
+  saveImage: (name, content, location) => ipcRenderer.invoke(CHANNELS.saveImage, name, content, location),
+  exportFile: (name, content) => ipcRenderer.invoke(CHANNELS.exportFile, name, content),
   setAppearance: (appearance) => ipcRenderer.invoke(CHANNELS.setAppearance, appearance),
 };
 

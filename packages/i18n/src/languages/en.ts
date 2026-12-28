@@ -4,6 +4,7 @@ export const en = {
     new: "New",
     open: "Open",
     save: "Save",
+    export: "Export",
     undo: "Undo",
     redo: "Redo",
     addNode: "Add node",
@@ -17,6 +18,9 @@ export const en = {
     confirmDiscard: "Discard the unsaved changes in the current project?",
     openFailed: (reason: string) => `The project could not be opened. ${reason}`,
     saveFailed: (reason: string) => `The project could not be saved. ${reason}`,
+    imagesRejected:
+      "Some images could not be added. Protonode supports PNG, JPEG, GIF and WebP files up to 20 MB.",
+    exportFailed: (reason: string) => `The project could not be exported. ${reason}`,
     dismiss: "Dismiss",
   },
   nodeTypes: {
@@ -59,6 +63,12 @@ export const en = {
     descriptionHint: "You can format the text with Markdown, for example **bold**.",
     edit: "Edit",
     preview: "Preview",
+    images: "Images",
+    image: (number: number) => `Image ${number}`,
+    addImages: "Add images",
+    removeImage: (number: number) => `Remove image ${number}`,
+    showOnNode: (number: number) => `Show image ${number} on the node`,
+    imageMissing: "Image file is missing",
     tags: "Tags",
     newTag: "New tag",
     removeTag: (tag: string) => `Remove tag ${tag}`,
@@ -68,6 +78,17 @@ export const en = {
     add: "Add",
     connectionType: "Connection type",
     label: "Label",
+  },
+  export: {
+    title: "Export as image",
+    format: "Format",
+    formats: {
+      png: "Image with fixed size, for example for chats and documents",
+      svg: "Vector graphic that stays sharp at any size",
+    },
+    transparentBackground: "Transparent background",
+    start: "Export",
+    cancel: "Cancel",
   },
   settings: {
     title: "Settings",

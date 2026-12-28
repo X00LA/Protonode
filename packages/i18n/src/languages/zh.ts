@@ -6,6 +6,7 @@ export const zh: Messages = {
     new: "新建",
     open: "打开",
     save: "保存",
+    export: "导出",
     undo: "撤销",
     redo: "重做",
     addNode: "添加节点",
@@ -19,6 +20,9 @@ export const zh: Messages = {
     confirmDiscard: "要放弃当前项目中未保存的更改吗？",
     openFailed: (reason) => `无法打开项目。${reason}`,
     saveFailed: (reason) => `无法保存项目。${reason}`,
+    imagesRejected:
+      "部分图片无法添加。Protonode 支持不超过 20 MB 的 PNG、JPEG、GIF 和 WebP 文件。",
+    exportFailed: (reason) => `无法导出项目。${reason}`,
     dismiss: "关闭",
   },
   nodeTypes: {
@@ -57,6 +61,12 @@ export const zh: Messages = {
     descriptionHint: "可以使用 Markdown 设置文本格式，例如 **粗体**。",
     edit: "编辑",
     preview: "预览",
+    images: "图片",
+    image: (number) => `图片 ${number}`,
+    addImages: "添加图片",
+    removeImage: (number) => `删除图片 ${number}`,
+    showOnNode: (number) => `在节点上显示图片 ${number}`,
+    imageMissing: "图片文件缺失",
     tags: "标签",
     newTag: "新标签",
     removeTag: (tag) => `删除标签“${tag}”`,
@@ -66,6 +76,17 @@ export const zh: Messages = {
     add: "添加",
     connectionType: "连接类型",
     label: "文字",
+  },
+  export: {
+    title: "导出为图片",
+    format: "格式",
+    formats: {
+      png: "固定尺寸的图片，例如用于聊天和文档",
+      svg: "矢量图，任何尺寸都保持清晰",
+    },
+    transparentBackground: "透明背景",
+    start: "导出",
+    cancel: "取消",
   },
   settings: {
     title: "设置",

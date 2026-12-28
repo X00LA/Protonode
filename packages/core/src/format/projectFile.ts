@@ -1,3 +1,4 @@
+import { isImageName } from "../model/images.ts";
 import {
   CONNECTION_TYPES,
   NODE_TYPES,
@@ -7,8 +8,11 @@ import {
   type ProjectNode,
 } from "../model/project.ts";
 
-/** Increase this when the format changes, and convert older versions in `parseProject`. */
-export const FORMAT_VERSION = 1;
+/**
+ * Increase this when the format changes, convert older versions in `convertOldVersion`,
+ * and describe the change in docs/FILE_FORMAT.md.
+ */
+export const FORMAT_VERSION = 2;
 
 /** Name of the main file inside a project folder. */
 export const PROJECT_FILE_NAME = "protonode.json";
@@ -30,7 +34,7 @@ export function parseProject(content: string): Project {
     throw new ProjectFormatError("The file is not valid JSON");
   }
 
-  const root = readObject(data, "project");
+  const root = convertOldVersion(readObject(data, "project"));
   if (root.formatVersion !== FORMAT_VERSION) {
     throw new ProjectFormatError(`Unsupported format version: ${String(root.formatVersion)}`);
   }
@@ -43,6 +47,13 @@ export function parseProject(content: string): Project {
   };
   checkReferences(project);
   return project;
+}
+
+function convertOldVersion(root: Record<string, unknown>): Record<string, unknown> {
+  if (root.formatVersion !== 1) return root;
+  // Version 2 added images.
+  const nodes = readArray(root.nodes, "nodes", (node, path) => ({ ...readObject(node, path), images: [] }));
+  return { ...root, formatVersion: 2, nodes };
 }
 
 function readNode(value: unknown, path: string): ProjectNode {
@@ -59,6 +70,7 @@ function readNode(value: unknown, path: string): ProjectNode {
         readString(entry, `${path}.properties.${key}`),
       ]),
     ),
+    images: readArray(node.images, `${path}.images`, readImageName),
     position: readPosition(node.position, `${path}.position`),
   };
 }
@@ -105,6 +117,12 @@ function readArray<T>(value: unknown, path: string, readItem: (item: unknown, pa
 function readString(value: unknown, path: string): string {
   if (typeof value !== "string") fail(path, "text");
   return value;
+}
+
+function readImageName(value: unknown, path: string): string {
+  const name = readString(value, path);
+  if (!isImageName(name)) fail(path, "the name of an image");
+  return name;
 }
 
 function readNumber(value: unknown, path: string): number {

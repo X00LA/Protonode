@@ -5,6 +5,7 @@ export const cs: Messages = {
     new: "Nový",
     open: "Otevřít",
     save: "Uložit",
+    export: "Exportovat",
     undo: "Zpět",
     redo: "Znovu",
     addNode: "Přidat uzel",
@@ -18,6 +19,9 @@ export const cs: Messages = {
     confirmDiscard: "Zahodit neuložené změny v aktuálním projektu?",
     openFailed: (reason) => `Projekt se nepodařilo otevřít. ${reason}`,
     saveFailed: (reason) => `Projekt se nepodařilo uložit. ${reason}`,
+    imagesRejected:
+      "Některé obrázky se nepodařilo přidat. Protonode podporuje soubory PNG, JPEG, GIF a WebP do 20 MB.",
+    exportFailed: (reason) => `Projekt se nepodařilo exportovat. ${reason}`,
     dismiss: "Zavřít",
   },
   nodeTypes: {
@@ -56,6 +60,12 @@ export const cs: Messages = {
     descriptionHint: "Text můžete formátovat pomocí Markdownu, například **tučně**.",
     edit: "Upravit",
     preview: "Náhled",
+    images: "Obrázky",
+    image: (number) => `Obrázek ${number}`,
+    addImages: "Přidat obrázky",
+    removeImage: (number) => `Odebrat obrázek ${number}`,
+    showOnNode: (number) => `Zobrazit obrázek ${number} na uzlu`,
+    imageMissing: "Soubor obrázku chybí",
     tags: "Štítky",
     newTag: "Nový štítek",
     removeTag: (tag) => `Odebrat štítek ${tag}`,
@@ -65,6 +75,17 @@ export const cs: Messages = {
     add: "Přidat",
     connectionType: "Typ spojení",
     label: "Popisek",
+  },
+  export: {
+    title: "Exportovat jako obrázek",
+    format: "Formát",
+    formats: {
+      png: "Obrázek s pevnou velikostí, například do chatů a dokumentů",
+      svg: "Vektorová grafika, ostrá v každé velikosti",
+    },
+    transparentBackground: "Průhledné pozadí",
+    start: "Exportovat",
+    cancel: "Zrušit",
   },
   settings: {
     title: "Nastavení",

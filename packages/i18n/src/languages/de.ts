@@ -5,6 +5,7 @@ export const de: Messages = {
     new: "Neu",
     open: "Öffnen",
     save: "Speichern",
+    export: "Exportieren",
     undo: "Rückgängig",
     redo: "Wiederholen",
     addNode: "Knoten hinzufügen",
@@ -18,6 +19,9 @@ export const de: Messages = {
     confirmDiscard: "Ungespeicherte Änderungen im aktuellen Projekt verwerfen?",
     openFailed: (reason) => `Das Projekt konnte nicht geöffnet werden. ${reason}`,
     saveFailed: (reason) => `Das Projekt konnte nicht gespeichert werden. ${reason}`,
+    imagesRejected:
+      "Einige Bilder konnten nicht hinzugefügt werden. Protonode unterstützt PNG-, JPEG-, GIF- und WebP-Dateien bis 20 MB.",
+    exportFailed: (reason) => `Das Projekt konnte nicht exportiert werden. ${reason}`,
     dismiss: "Schließen",
   },
   nodeTypes: {
@@ -60,6 +64,12 @@ export const de: Messages = {
     descriptionHint: "Du kannst den Text mit Markdown formatieren, zum Beispiel **fett**.",
     edit: "Bearbeiten",
     preview: "Vorschau",
+    images: "Bilder",
+    image: (number) => `Bild ${number}`,
+    addImages: "Bilder hinzufügen",
+    removeImage: (number) => `Bild ${number} entfernen`,
+    showOnNode: (number) => `Bild ${number} auf dem Knoten anzeigen`,
+    imageMissing: "Bilddatei fehlt",
     tags: "Tags",
     newTag: "Neuer Tag",
     removeTag: (tag) => `Tag ${tag} entfernen`,
@@ -69,6 +79,17 @@ export const de: Messages = {
     add: "Hinzufügen",
     connectionType: "Art der Verbindung",
     label: "Beschriftung",
+  },
+  export: {
+    title: "Als Bild exportieren",
+    format: "Format",
+    formats: {
+      png: "Bild mit fester Größe, zum Beispiel für Chats und Dokumente",
+      svg: "Vektorgrafik, die in jeder Größe scharf bleibt",
+    },
+    transparentBackground: "Durchsichtiger Hintergrund",
+    start: "Exportieren",
+    cancel: "Abbrechen",
   },
   settings: {
     title: "Einstellungen",

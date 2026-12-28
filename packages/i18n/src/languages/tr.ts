@@ -5,6 +5,7 @@ export const tr: Messages = {
     new: "Yeni",
     open: "Aç",
     save: "Kaydet",
+    export: "Dışa aktar",
     undo: "Geri al",
     redo: "Yinele",
     addNode: "Düğüm ekle",
@@ -18,6 +19,9 @@ export const tr: Messages = {
     confirmDiscard: "Geçerli projedeki kaydedilmemiş değişiklikler silinsin mi?",
     openFailed: (reason) => `Proje açılamadı. ${reason}`,
     saveFailed: (reason) => `Proje kaydedilemedi. ${reason}`,
+    imagesRejected:
+      "Bazı görseller eklenemedi. Protonode, 20 MB’a kadar PNG, JPEG, GIF ve WebP dosyalarını destekler.",
+    exportFailed: (reason) => `Proje dışa aktarılamadı. ${reason}`,
     dismiss: "Kapat",
   },
   nodeTypes: {
@@ -56,6 +60,12 @@ export const tr: Messages = {
     descriptionHint: "Metni Markdown ile biçimlendirebilirsiniz, örneğin **kalın**.",
     edit: "Düzenle",
     preview: "Önizleme",
+    images: "Görseller",
+    image: (number) => `Görsel ${number}`,
+    addImages: "Görsel ekle",
+    removeImage: (number) => `${number}. görseli kaldır`,
+    showOnNode: (number) => `${number}. görseli düğümde göster`,
+    imageMissing: "Görsel dosyası eksik",
     tags: "Etiketler",
     newTag: "Yeni etiket",
     removeTag: (tag) => `${tag} etiketini kaldır`,
@@ -65,6 +75,17 @@ export const tr: Messages = {
     add: "Ekle",
     connectionType: "Bağlantı türü",
     label: "Yazı",
+  },
+  export: {
+    title: "Görsel olarak dışa aktar",
+    format: "Biçim",
+    formats: {
+      png: "Sabit boyutlu görsel, örneğin sohbetler ve belgeler için",
+      svg: "Her boyutta net kalan vektör grafiği",
+    },
+    transparentBackground: "Saydam arka plan",
+    start: "Dışa aktar",
+    cancel: "İptal",
   },
   settings: {
     title: "Ayarlar",

@@ -6,6 +6,14 @@ export interface StoredProject {
   readonly location: string;
 }
 
+/** Gives the storage access to the images while a project is saved. */
+export interface ImagesToSave {
+  /** Images that undo or redo can still bring back are included. Stored images that are not listed can be deleted. */
+  readonly names: readonly string[];
+  /** Returns `null` for images that the editor has not loaded. They are already stored or missing. */
+  read(name: string): Promise<Uint8Array | null>;
+}
+
 /**
  * The editor loads and saves only through this interface.
  * The desktop app implements it with local files, the team server will implement it over the network.
@@ -14,9 +22,15 @@ export interface ProjectStorage {
   /** Lets the user choose a project. Returns `null` if they cancel. */
   open(): Promise<StoredProject | null>;
 
+  /** Loads an image of a stored project. */
+  loadImage(name: string, location: string): Promise<Uint8Array<ArrayBuffer>>;
+
   /**
    * Saves to `location`, or lets the user choose one if it is `null`.
    * Returns the location used, or `null` if the user cancels.
    */
-  save(project: Project, location: string | null): Promise<string | null>;
+  save(project: Project, location: string | null, images: ImagesToSave): Promise<string | null>;
+
+  /** Lets the user choose where to put an exported file. Does nothing if they cancel. */
+  exportFile(name: string, content: Uint8Array): Promise<void>;
 }

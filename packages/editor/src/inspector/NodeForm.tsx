@@ -2,15 +2,17 @@ import { NODE_TYPES, type NodeChanges, type ProjectNode } from "@protonode/core"
 import { useMessages } from "../i18n/messages.tsx";
 import { AddField } from "./AddField.tsx";
 import { DescriptionField } from "./DescriptionField.tsx";
+import { ImagesField } from "./ImagesField.tsx";
 import { SelectField } from "./SelectField.tsx";
 import { TextField } from "./TextField.tsx";
 
 export interface NodeFormProps {
   node: ProjectNode;
   onChange(changes: NodeChanges, editKey?: string): void;
+  onAddImages(files: readonly File[]): void;
 }
 
-export function NodeForm({ node, onChange }: NodeFormProps) {
+export function NodeForm({ node, onChange, onAddImages }: NodeFormProps) {
   const { nodeTypes, inspector: messages } = useMessages();
 
   return (
@@ -27,6 +29,7 @@ export function NodeForm({ node, onChange }: NodeFormProps) {
         value={node.description}
         onChange={(description, editKey) => onChange({ description }, editKey)}
       />
+      <ImagesField images={node.images} onAdd={onAddImages} onChange={(images) => onChange({ images })} />
       <Tags tags={node.tags} onChange={(tags) => onChange({ tags })} />
       <Properties
         properties={node.properties}

@@ -6,7 +6,7 @@ The milestones are in order, but have no fixed dates. Details may change as the 
 
 | Milestone | Status |
 |---|---|
-| 1: Usable editor | In progress |
+| 1: Usable editor | Done |
 | 2: Larger projects | Some parts finished early |
 | 3: Team server | Planned |
 | 4: AI assistance | Planned |
@@ -42,12 +42,12 @@ Goal: plan a small game concept from start to finish in Protonode.
 - [x] Connections with type, direction and label (e.g. "requires", "unlocks", "is located in")
 - [x] Node names in plain text, descriptions in plain text or Markdown
 - [x] Tags and custom properties on nodes
-- [ ] Images on nodes
+- [x] Images on nodes
 - [x] Undo and redo
 - [x] Search across nodes and connections
 - [x] Save and load projects in an open, text-based file format
-- [ ] Documentation of the file format
-- [ ] Export as PNG and SVG
+- [x] [Documentation of the file format](docs/FILE_FORMAT.md)
+- [x] Export as PNG and SVG
 - [x] Builds for Windows and Linux
 - [x] First release to download
 

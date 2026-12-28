@@ -5,6 +5,7 @@ export const pl: Messages = {
     new: "Nowy",
     open: "Otwórz",
     save: "Zapisz",
+    export: "Eksportuj",
     undo: "Cofnij",
     redo: "Ponów",
     addNode: "Dodaj węzeł",
@@ -18,6 +19,9 @@ export const pl: Messages = {
     confirmDiscard: "Odrzucić niezapisane zmiany w bieżącym projekcie?",
     openFailed: (reason) => `Nie udało się otworzyć projektu. ${reason}`,
     saveFailed: (reason) => `Nie udało się zapisać projektu. ${reason}`,
+    imagesRejected:
+      "Nie udało się dodać niektórych obrazów. Protonode obsługuje pliki PNG, JPEG, GIF i WebP do 20 MB.",
+    exportFailed: (reason) => `Nie udało się wyeksportować projektu. ${reason}`,
     dismiss: "Zamknij",
   },
   nodeTypes: {
@@ -56,6 +60,12 @@ export const pl: Messages = {
     descriptionHint: "Tekst można formatować za pomocą Markdown, na przykład **pogrubienie**.",
     edit: "Edytuj",
     preview: "Podgląd",
+    images: "Obrazy",
+    image: (number) => `Obraz ${number}`,
+    addImages: "Dodaj obrazy",
+    removeImage: (number) => `Usuń obraz ${number}`,
+    showOnNode: (number) => `Pokaż obraz ${number} na węźle`,
+    imageMissing: "Brak pliku obrazu",
     tags: "Tagi",
     newTag: "Nowy tag",
     removeTag: (tag) => `Usuń tag ${tag}`,
@@ -65,6 +75,17 @@ export const pl: Messages = {
     add: "Dodaj",
     connectionType: "Typ połączenia",
     label: "Etykieta",
+  },
+  export: {
+    title: "Eksportuj jako obraz",
+    format: "Format",
+    formats: {
+      png: "Obraz o stałym rozmiarze, na przykład do czatów i dokumentów",
+      svg: "Grafika wektorowa, ostra w każdym rozmiarze",
+    },
+    transparentBackground: "Przezroczyste tło",
+    start: "Eksportuj",
+    cancel: "Anuluj",
   },
   settings: {
     title: "Ustawienia",

@@ -27,13 +27,12 @@ Features and functionality may change frequently, and stability is not guarantee
 <ul>
     <li><b>Visual editor:</b> create, move and connect nodes by drag and drop, on a grid with optional snapping ✅</li>
     <li><b>Typed nodes and connections:</b> characters, locations, items, mechanics, levels and story elements, linked by relations such as "requires" or "unlocks" ✅</li>
-    <li><b>Rich content:</b> Markdown, tags and custom properties on every node ✅</li>
+    <li><b>Rich content:</b> Markdown, tags, custom properties and images on every node ✅</li>
     <li><b>Search:</b> find nodes and connections quickly ✅</li>
     <li><b>Undo and redo:</b> for every change to a project ✅</li>
     <li><b>Appearance:</b> light and dark theme, six color themes for nodes, adjustable thickness of connections ✅</li>
-    <li><b>Open file format:</b> projects are normal folders with a readable JSON file ✅</li>
-    <li><b>Images:</b> add pictures to nodes ✴️</li>
-    <li><b>Export:</b> save a project as PNG or SVG ✴️</li>
+    <li><b>Open file format:</b> projects are normal folders with a readable, <a href="docs/FILE_FORMAT.md">documented</a> JSON file ✅</li>
+    <li><b>Export:</b> save a project as PNG or SVG ✅</li>
     <li><b>Filters:</b> keep an overview of large projects ✴️</li>
     <li><b>Team server:</b> work on projects together in the browser over the local network ✴️</li>
     <li><b>Optional AI assistance:</b> local models or online providers ✴️</li>
@@ -102,7 +101,9 @@ Features and functionality may change frequently, and stability is not guarantee
     <li><b>Add nodes:</b> click a node type in the bar on the left.</li>
     <li><b>Connect nodes:</b> choose the type of the connection in the toolbar, then drag from the dot on the right side of a node to the dot on the left side of another one.</li>
     <li><b>Edit:</b> select a node or a connection and change it in the panel on the right.</li>
+    <li><b>Add images:</b> use the button in the panel, or drag image files onto a node. The first image is shown on the node.</li>
     <li><b>Save:</b> choose a folder for the project. Each project needs its own folder.</li>
+    <li><b>Export:</b> save the whole project as a PNG or SVG image.</li>
 </ol>
 <p>Language, theme, node colors, snapping and the thickness of connections can be changed in the settings.</p>
 <p><b>Keyboard shortcuts:</b></p>
@@ -120,7 +121,7 @@ Features and functionality may change frequently, and stability is not guarantee
 </table>
 <br><br>
 <p><img src="https://img.shields.io/badge/PROJECT--FILES-%20-sienna?logo=kedro&logoColor=white&logoSize=auto&labelColor=sienna" alt="project files"></p>
-<p>A project is a normal folder on your computer. It contains the file <code>protonode.json</code> with all nodes and connections as readable text.</p>
+<p>A project is a normal folder on your computer. It contains the file <code>protonode.json</code> with all nodes and connections as readable text, and the images in the folder <code>images</code>. The <a href="docs/FILE_FORMAT.md">file format</a> is documented.</p>
 <ul>
     <li><b>Share or back up:</b> copy the whole folder.</li>
     <li><b>Private:</b> Protonode works without an internet connection or an account, and your projects stay on your computer.</li>
@@ -129,7 +130,7 @@ Features and functionality may change frequently, and stability is not guarantee
 <p><img src="https://img.shields.io/badge/ROADMAP-%20-rebeccapurple?logo=kedro&logoColor=white&logoSize=auto&labelColor=rebeccapurple" alt="roadmap"></p>
 <p>These are the planned milestones. See the <a href="ROADMAP.md">full roadmap</a> for details.</p>
 <ul>
-    <li><b>Milestone 1:</b> Usable editor (in progress)</li>
+    <li><b>Milestone 1:</b> Usable editor (done)</li>
     <li><b>Milestone 2:</b> Larger projects</li>
     <li><b>Milestone 3:</b> Team server</li>
     <li><b>Milestone 4:</b> AI assistance</li>

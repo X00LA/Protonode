@@ -15,7 +15,24 @@ export function createDesktopStorage(bridge: DesktopBridge): ProjectStorage {
       const file = await bridge.openProject().catch(rethrowReadable);
       return file && { project: parseProject(file.content), location: file.location };
     },
-    save: (project, location) => bridge.saveProject(serializeProject(project), location).catch(rethrowReadable),
+    loadImage: (name, location) => bridge.loadImage(name, location),
+    async save(project, location, images) {
+      try {
+        const folder = location ?? (await bridge.chooseProjectFolder());
+        if (folder === null) return null;
+        // Images first: if one of them cannot be saved, the project file stays as it was.
+        const stored = new Set(await bridge.listImages(folder));
+        for (const name of new Set(project.nodes.flatMap((node) => node.images))) {
+          const content = stored.has(name) ? null : await images.read(name);
+          if (content) await bridge.saveImage(name, content, folder);
+        }
+        await bridge.saveProject(serializeProject(project), images.names, folder);
+        return folder;
+      } catch (error) {
+        rethrowReadable(error);
+      }
+    },
+    exportFile: (name, content) => bridge.exportFile(name, content).catch(rethrowReadable),
   };
 }
 

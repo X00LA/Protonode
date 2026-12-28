@@ -3,7 +3,9 @@ import { ReactFlowProvider } from "@xyflow/react";
 import { useEffect, useState } from "react";
 import { Canvas } from "./canvas/Canvas.tsx";
 import "./editor.css";
+import { ExportDialog } from "./export/ExportDialog.tsx";
 import { MessagesProvider, systemLanguage, useMessages } from "./i18n/messages.tsx";
+import { ImagesContext } from "./images/ProjectImage.tsx";
 import { Inspector } from "./inspector/Inspector.tsx";
 import { SettingsDialog } from "./settings/SettingsDialog.tsx";
 import { settingsStyle, useSettings, type Settings } from "./settings/useSettings.ts";
@@ -51,6 +53,7 @@ function Workspace({ storage, settings, onSettingsChange }: WorkspaceProps) {
   const messages = useMessages();
   const editor = useProjectEditor(storage);
   const [connectionType, setConnectionType] = useState<ConnectionType>("related");
+  const [isExportOpen, setIsExportOpen] = useState(false);
   const [areSettingsOpen, setAreSettingsOpen] = useState(false);
   useShortcuts(editor);
 
@@ -63,6 +66,7 @@ function Workspace({ storage, settings, onSettingsChange }: WorkspaceProps) {
         onConnectionTypeChange={setConnectionType}
         theme={settings.theme}
         onThemeChange={(theme) => onSettingsChange({ theme })}
+        onOpenExport={() => setIsExportOpen(true)}
         onOpenSettings={() => setAreSettingsOpen(true)}
       />
       {editor.error !== null && (
@@ -73,17 +77,21 @@ function Workspace({ storage, settings, onSettingsChange }: WorkspaceProps) {
           </button>
         </div>
       )}
-      <div className="pn-workspace">
-        <NodePalette project={editor.project} snapToGrid={settings.snapToGrid} onChange={editor.change} />
-        <Canvas
-          project={editor.project}
-          connectionType={connectionType}
-          connectionWidth={settings.connectionWidth}
-          snapToGrid={settings.snapToGrid}
-          onChange={editor.change}
-        />
-        <Inspector project={editor.project} onChange={editor.change} />
-      </div>
+      <ImagesContext value={editor.images}>
+        <div className="pn-workspace">
+          <NodePalette project={editor.project} snapToGrid={settings.snapToGrid} onChange={editor.change} />
+          <Canvas
+            project={editor.project}
+            connectionType={connectionType}
+            connectionWidth={settings.connectionWidth}
+            snapToGrid={settings.snapToGrid}
+            onChange={editor.change}
+            onAddImages={editor.addImages}
+          />
+          <Inspector project={editor.project} onChange={editor.change} onAddImages={editor.addImages} />
+        </div>
+      </ImagesContext>
+      {isExportOpen && <ExportDialog editor={editor} onClose={() => setIsExportOpen(false)} />}
       {areSettingsOpen && (
         <SettingsDialog
           settings={settings}

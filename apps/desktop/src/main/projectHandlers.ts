@@ -2,8 +2,9 @@ import { BrowserWindow, dialog, ipcMain, type IpcMainInvokeEvent, type OpenDialo
 import { CHANNELS } from "../shared/desktopBridge.ts";
 import { messages } from "./appearance.ts";
 import { hasProjectFile, readProjectFile, writeProjectFile } from "./projectFiles.ts";
+import { listImages, readImage, removeUnusedImages, writeImage } from "./projectImages.ts";
 
-/** Folders the user has chosen in a dialog. The window cannot write anywhere else. */
+/** Folders the user has chosen in a dialog. The window cannot read or write projects anywhere else. */
 const allowedFolders = new Set<string>();
 
 export function registerProjectHandlers(): void {
@@ -16,14 +17,30 @@ export function registerProjectHandlers(): void {
     return { content, location: folder };
   });
 
-  ipcMain.handle(CHANNELS.saveProject, async (event, content: unknown, location: unknown) => {
-    if (typeof content !== "string") throw new TypeError("Invalid project content");
-    const folder = location === null ? await chooseNewFolder(event) : location;
-    if (folder === null) return null;
-    if (typeof folder !== "string" || !allowedFolders.has(folder)) throw new Error("Unknown project folder");
+  ipcMain.handle(CHANNELS.chooseProjectFolder, (event) => chooseNewFolder(event));
+
+  ipcMain.handle(CHANNELS.saveProject, async (_event, content: unknown, usedImages: unknown, location: unknown) => {
+    const folder = allowedFolder(location);
+    if (typeof content !== "string" || !Array.isArray(usedImages)) throw new TypeError("Invalid project");
     await writeProjectFile(folder, content);
-    return folder;
+    await removeUnusedImages(folder, usedImages);
   });
+
+  ipcMain.handle(CHANNELS.listImages, (_event, location: unknown) => listImages(allowedFolder(location)));
+
+  ipcMain.handle(CHANNELS.loadImage, (_event, name: unknown, location: unknown) =>
+    readImage(allowedFolder(location), String(name)),
+  );
+
+  ipcMain.handle(CHANNELS.saveImage, async (_event, name: unknown, content: unknown, location: unknown) => {
+    if (!(content instanceof Uint8Array)) throw new TypeError("Invalid image");
+    await writeImage(allowedFolder(location), String(name), content);
+  });
+}
+
+function allowedFolder(location: unknown): string {
+  if (typeof location !== "string" || !allowedFolders.has(location)) throw new Error("Unknown project folder");
+  return location;
 }
 
 async function chooseNewFolder(event: IpcMainInvokeEvent): Promise<string | null> {

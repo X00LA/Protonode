@@ -5,6 +5,7 @@ export const es: Messages = {
     new: "Nuevo",
     open: "Abrir",
     save: "Guardar",
+    export: "Exportar",
     undo: "Deshacer",
     redo: "Rehacer",
     addNode: "Añadir nodo",
@@ -18,6 +19,9 @@ export const es: Messages = {
     confirmDiscard: "¿Descartar los cambios sin guardar del proyecto actual?",
     openFailed: (reason) => `No se pudo abrir el proyecto. ${reason}`,
     saveFailed: (reason) => `No se pudo guardar el proyecto. ${reason}`,
+    imagesRejected:
+      "No se pudieron añadir algunas imágenes. Protonode admite archivos PNG, JPEG, GIF y WebP de hasta 20 MB.",
+    exportFailed: (reason) => `No se pudo exportar el proyecto. ${reason}`,
     dismiss: "Cerrar",
   },
   nodeTypes: {
@@ -56,6 +60,12 @@ export const es: Messages = {
     descriptionHint: "Puedes dar formato al texto con Markdown, por ejemplo **negrita**.",
     edit: "Editar",
     preview: "Vista previa",
+    images: "Imágenes",
+    image: (number) => `Imagen ${number}`,
+    addImages: "Añadir imágenes",
+    removeImage: (number) => `Quitar la imagen ${number}`,
+    showOnNode: (number) => `Mostrar la imagen ${number} en el nodo`,
+    imageMissing: "Falta el archivo de imagen",
     tags: "Etiquetas",
     newTag: "Nueva etiqueta",
     removeTag: (tag) => `Quitar la etiqueta ${tag}`,
@@ -65,6 +75,17 @@ export const es: Messages = {
     add: "Añadir",
     connectionType: "Tipo de conexión",
     label: "Texto",
+  },
+  export: {
+    title: "Exportar como imagen",
+    format: "Formato",
+    formats: {
+      png: "Imagen de tamaño fijo, por ejemplo para chats y documentos",
+      svg: "Gráfico vectorial, nítido en cualquier tamaño",
+    },
+    transparentBackground: "Fondo transparente",
+    start: "Exportar",
+    cancel: "Cancelar",
   },
   settings: {
     title: "Ajustes",

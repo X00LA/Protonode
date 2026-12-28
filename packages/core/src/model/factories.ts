@@ -17,7 +17,7 @@ export function createProject(name: string): Project {
 }
 
 export function createNode(type: NodeType, name: string, position: Position): ProjectNode {
-  return { id: createId(), type, name, description: "", tags: [], properties: {}, position };
+  return { id: createId(), type, name, description: "", tags: [], properties: {}, images: [], position };
 }
 
 export function createConnection(type: ConnectionType, from: string, to: string): ProjectConnection {

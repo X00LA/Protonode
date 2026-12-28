@@ -7,6 +7,7 @@ import { NodeForm } from "./NodeForm.tsx";
 export interface InspectorProps {
   project: Project;
   onChange(operations: readonly Operation[], editKey?: string): void;
+  onAddImages(nodeId: string, files: readonly File[]): void;
 }
 
 /** Side panel that shows and edits the selected node or connection. */
@@ -26,7 +27,7 @@ export function Inspector(props: InspectorProps) {
   );
 }
 
-function SelectedElement({ project, onChange, id }: InspectorProps & { id: string | undefined }) {
+function SelectedElement({ project, onChange, onAddImages, id }: InspectorProps & { id: string | undefined }) {
   const messages = useMessages().inspector;
   const findNode = (nodeId: string | undefined) => project.nodes.find((node) => node.id === nodeId);
 
@@ -37,6 +38,7 @@ function SelectedElement({ project, onChange, id }: InspectorProps & { id: strin
         key={node.id}
         node={node}
         onChange={(changes, editKey) => onChange([{ kind: "updateNode", id: node.id, changes }], editKey)}
+        onAddImages={(files) => onAddImages(node.id, files)}
       />
     );
   }

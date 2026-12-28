@@ -5,6 +5,7 @@ export const ja: Messages = {
     new: "新規",
     open: "開く",
     save: "保存",
+    export: "エクスポート",
     undo: "元に戻す",
     redo: "やり直す",
     addNode: "ノードを追加",
@@ -18,6 +19,9 @@ export const ja: Messages = {
     confirmDiscard: "現在のプロジェクトの未保存の変更を破棄しますか？",
     openFailed: (reason) => `プロジェクトを開けませんでした。${reason}`,
     saveFailed: (reason) => `プロジェクトを保存できませんでした。${reason}`,
+    imagesRejected:
+      "一部の画像を追加できませんでした。Protonode は 20 MB までの PNG、JPEG、GIF、WebP ファイルに対応しています。",
+    exportFailed: (reason) => `プロジェクトをエクスポートできませんでした。${reason}`,
     dismiss: "閉じる",
   },
   nodeTypes: {
@@ -56,6 +60,12 @@ export const ja: Messages = {
     descriptionHint: "Markdown で書式を設定できます。例: **太字**",
     edit: "編集",
     preview: "プレビュー",
+    images: "画像",
+    image: (number) => `画像 ${number}`,
+    addImages: "画像を追加",
+    removeImage: (number) => `画像 ${number} を削除`,
+    showOnNode: (number) => `画像 ${number} をノードに表示`,
+    imageMissing: "画像ファイルがありません",
     tags: "タグ",
     newTag: "新しいタグ",
     removeTag: (tag) => `タグ「${tag}」を削除`,
@@ -65,6 +75,17 @@ export const ja: Messages = {
     add: "追加",
     connectionType: "接続の種類",
     label: "ラベル",
+  },
+  export: {
+    title: "画像としてエクスポート",
+    format: "形式",
+    formats: {
+      png: "固定サイズの画像。チャットや文書などに",
+      svg: "どのサイズでも鮮明なベクター画像",
+    },
+    transparentBackground: "背景を透明にする",
+    start: "エクスポート",
+    cancel: "キャンセル",
   },
   settings: {
     title: "設定",

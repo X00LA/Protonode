@@ -1,5 +1,6 @@
 import { app, BrowserWindow, Menu } from "electron";
 import { registerAppearanceHandler } from "./appearance.ts";
+import { registerExportHandler } from "./exportHandler.ts";
 import { registerProjectHandlers } from "./projectHandlers.ts";
 import { createWindow } from "./window.ts";
 
@@ -8,6 +9,7 @@ if (process.platform !== "darwin") Menu.setApplicationMenu(null);
 
 registerProjectHandlers();
 registerAppearanceHandler();
+registerExportHandler();
 
 app.on("window-all-closed", () => {
   if (process.platform !== "darwin") app.quit();

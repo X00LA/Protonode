@@ -1,6 +1,6 @@
 import { LANGUAGES, NODE_TYPES, THEMES } from "@protonode/core";
 import { LANGUAGE_NAMES } from "@protonode/i18n";
-import { useEffect, useRef } from "react";
+import { Dialog } from "../dialog/Dialog.tsx";
 import { systemLanguage, useMessages } from "../i18n/messages.tsx";
 import { NODE_COLOR_THEME_IDS, nodeColor, nodeColorVariables } from "./nodeColors.ts";
 import { CONNECTION_WIDTH, type Settings } from "./useSettings.ts";
@@ -14,17 +14,17 @@ export interface SettingsDialogProps {
 
 export function SettingsDialog({ settings, onChange, onClose }: SettingsDialogProps) {
   const messages = useMessages().settings;
-  const dialog = useRef<HTMLDialogElement>(null);
-
-  useEffect(() => {
-    dialog.current?.showModal();
-  }, []);
 
   return (
-    // "nokey" keeps React Flow from deleting nodes while the dialog has the focus.
-    <dialog ref={dialog} className="pn-settings nokey" aria-labelledby="pn-settings-title" onClose={onClose}>
-      <h2 id="pn-settings-title">{messages.title}</h2>
-
+    <Dialog
+      title={messages.title}
+      onClose={onClose}
+      actions={(close) => (
+        <button type="button" onClick={close}>
+          {messages.close}
+        </button>
+      )}
+    >
       <label className="pn-field">
         <span className="pn-field-label">{messages.language}</span>
         <select
@@ -110,10 +110,6 @@ export function SettingsDialog({ settings, onChange, onClose }: SettingsDialogPr
           </label>
         </div>
       </fieldset>
-
-      <button type="button" className="pn-settings-close" onClick={() => dialog.current?.close()}>
-        {messages.close}
-      </button>
-    </dialog>
+    </Dialog>
   );
 }

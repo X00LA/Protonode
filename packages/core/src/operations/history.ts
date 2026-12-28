@@ -82,6 +82,21 @@ export function redo(history: History): History {
   };
 }
 
+/** Images of all nodes, including those that undo or redo can still bring back. */
+export function imagesInHistory({ project, undoSteps, redoSteps }: History): string[] {
+  const operations = [...undoSteps, ...redoSteps].flatMap((step) => step.operations);
+  return [
+    ...new Set([
+      ...project.nodes.flatMap(({ images }) => images),
+      ...operations.flatMap((operation) => {
+        if (operation.kind === "addNode") return operation.node.images;
+        if (operation.kind === "updateNode") return operation.changes.images ?? [];
+        return [];
+      }),
+    ]),
+  ];
+}
+
 function run(start: Project, operations: readonly Operation[]): { project: Project; inverse: Operation[] } {
   let project = start;
   const inverse: Operation[] = [];

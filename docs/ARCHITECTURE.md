@@ -36,6 +36,9 @@ packages/editor/src/
   Editor.tsx     Puts the parts of the interface together
   state/         Open project, unsaved changes, shortcuts
   canvas/        Display of nodes and connections (React Flow)
+  images/        Images of the open project
+  export/        Export as PNG and SVG
+  dialog/        Frame for all dialogs
   inspector/     Side panel to edit the selected node or connection
   search/        Search field
   markdown/      Formatted display of Markdown
@@ -59,11 +62,14 @@ Tests are in the `test` folder of each part. On every push to GitHub, `.github/w
 - **Changes are operations.** A project is never changed directly, only through an `Operation`. Operations that belong together form one undo step, and so does typing in one text field. The version history and the team server will use the same operations.
 - **The editor does not know where projects are stored.** It only uses the `ProjectStorage` interface.
 - **The window has no direct access to the computer.** It can only call the functions in `desktopBridge.ts`, and can only save to folders the user has chosen.
+- **Images are never deleted while undo needs them.** The project only contains their names. Files that are no longer used are deleted when saving.
 - **Project files are checked when opened.** Invalid files are rejected with a message.
 
 ## Project files
 
-A project is a folder. It contains `protonode.json`, and later also the images as separate files. The `formatVersion` in the file is increased whenever the format changes, and `parseProject` then converts older versions.
+A project is a folder. It contains `protonode.json` and the images as separate files. All details are in [FILE_FORMAT.md](FILE_FORMAT.md).
+
+When the format changes, increase `FORMAT_VERSION`, convert older versions in `convertOldVersion` and describe the change in that document.
 
 ## Packages
 

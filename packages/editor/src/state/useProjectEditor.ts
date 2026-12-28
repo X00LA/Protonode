@@ -2,6 +2,7 @@ import {
   applyStep,
   createHistory,
   createProject,
+  imagesInHistory,
   redo,
   undo,
   type Operation,
@@ -10,20 +11,25 @@ import {
 } from "@protonode/core";
 import { useEffect, useRef, useState } from "react";
 import { useMessages } from "../i18n/messages.tsx";
+import { ImageStore } from "../images/ImageStore.ts";
 
 export interface ProjectEditor {
   project: Project;
+  images: ImageStore;
   hasUnsavedChanges: boolean;
   canUndo: boolean;
   canRedo: boolean;
   error: string | null;
   /** Applies operations as one step that can be undone. For `editKey`, see `applyStep` in the core. */
   change(operations: readonly Operation[], editKey?: string): void;
+  /** Adds image files to a node, and shows an error if some of them cannot be used. */
+  addImages(nodeId: string, files: readonly File[]): Promise<void>;
   undo(): void;
   redo(): void;
   create(): void;
   open(): Promise<void>;
   save(): Promise<void>;
+  exportFile(name: string, create: () => Promise<Uint8Array>): Promise<void>;
   dismissError(): void;
 }
 
@@ -39,6 +45,11 @@ export function useProjectEditor(storage: ProjectStorage): ProjectEditor {
   const [history, setHistory] = useState(() => createHistory(createProject("Untitled project")));
   const [saved, setSaved] = useState<SavedState>({ revision: history.revision, location: null });
   const [error, setError] = useState<string | null>(null);
+  const createImageStore = (location: string | null) =>
+    new ImageStore((name) =>
+      location === null ? Promise.reject(new Error("Not stored yet")) : storage.loadImage(name, location),
+    );
+  const [images, setImages] = useState(() => createImageStore(null));
   const isStorageBusy = useRef(false);
 
   const { project, revision } = history;
@@ -54,6 +65,8 @@ export function useProjectEditor(storage: ProjectStorage): ProjectEditor {
   const show = (next: Project, location: string | null) => {
     const newHistory = createHistory(next);
     setHistory(newHistory);
+    images.dispose();
+    setImages(createImageStore(location));
     setSaved({ revision: newHistory.revision, location });
     setError(null);
   };
@@ -76,11 +89,24 @@ export function useProjectEditor(storage: ProjectStorage): ProjectEditor {
 
   return {
     project,
+    images,
     hasUnsavedChanges,
     canUndo: history.undoSteps.length > 0,
     canRedo: history.redoSteps.length > 0,
     error,
     change: (operations, editKey) => setHistory((current) => applyStep(current, operations, editKey)),
+    addImages: async (nodeId, files) => {
+      const names = (await Promise.all(files.map((file) => images.add(file)))).filter((name) => name !== null);
+      setHistory((current) => {
+        const node = current.project.nodes.find(({ id }) => id === nodeId);
+        // The node might have been deleted in the meantime.
+        if (!node || names.length === 0) return current;
+        return applyStep(current, [
+          { kind: "updateNode", id: nodeId, changes: { images: [...node.images, ...names] } },
+        ]);
+      });
+      setError(names.length < files.length ? messages.imagesRejected : null);
+    },
     undo: () => setHistory(undo),
     redo: () => setHistory(redo),
     create: () => {
@@ -94,11 +120,16 @@ export function useProjectEditor(storage: ProjectStorage): ProjectEditor {
       }, messages.openFailed),
     save: () =>
       withStorage(async () => {
-        const location = await storage.save(project, saved.location);
+        const location = await storage.save(project, saved.location, {
+          names: imagesInHistory(history),
+          read: (name) => images.read(name),
+        });
         if (location === null) return;
         setSaved({ revision, location });
         setError(null);
       }, messages.saveFailed),
+    exportFile: (name, create) =>
+      withStorage(async () => storage.exportFile(name, await create()), messages.exportFailed),
     dismissError: () => setError(null),
   };
 }

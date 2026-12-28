@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- **Images:** add PNG, JPEG, GIF and WebP files to nodes with a button or by drag and drop, and show one of them on the node
+- **Export:** save the whole project as PNG or SVG, on request with a transparent background
+- **File format:** documentation for everybody who wants to use projects in other programs
+
+### Changed
+
+- Projects are saved in version 2 of the file format. Older projects are converted when they are saved. Protonode 0.1.0 cannot open the new version.
+
 ## [0.1.0] - 2026-12-28
 
 First release to download.

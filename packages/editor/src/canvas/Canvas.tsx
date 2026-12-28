@@ -22,6 +22,7 @@ import {
 import "@xyflow/react/style.css";
 import { useEffect, useState } from "react";
 import { useMessages } from "../i18n/messages.tsx";
+import { dropFiles } from "../images/dropFiles.ts";
 import { nodeColor } from "../settings/nodeColors.ts";
 import { GRID_SIZE, mergeFlowElements, toFlowEdge, toFlowNode, type FlowNode } from "./flowElements.ts";
 import { ProjectNodeView } from "./ProjectNodeView.tsx";
@@ -36,13 +37,15 @@ export interface CanvasProps {
   connectionWidth: number;
   snapToGrid: boolean;
   onChange(operations: readonly Operation[]): void;
+  /** Called when image files are dropped on a node. */
+  onAddImages(nodeId: string, files: readonly File[]): void;
 }
 
 /**
  * Shows the project with React Flow.
  * React Flow keeps its own copy for smooth dragging. Finished changes are reported as operations.
  */
-export function Canvas({ project, connectionType, connectionWidth, snapToGrid, onChange }: CanvasProps) {
+export function Canvas({ project, connectionType, connectionWidth, snapToGrid, onChange, onAddImages }: CanvasProps) {
   const messages = useMessages();
   const [nodes, setNodes, onNodesChange] = useNodesState(project.nodes.map(toFlowNode));
   const [edges, setEdges, onEdgesChange] = useEdgesState<Edge>([]);
@@ -66,7 +69,13 @@ export function Canvas({ project, connectionType, connectionWidth, snapToGrid, o
   };
 
   return (
-    <main className="pn-canvas">
+    <main
+      className="pn-canvas"
+      {...dropFiles(
+        (target) => nodeIdAt(target) !== undefined,
+        (files, target) => onAddImages(nodeIdAt(target) ?? "", files),
+      )}
+    >
       <ReactFlow
         nodes={nodes}
         edges={edges}
@@ -107,6 +116,10 @@ export function Canvas({ project, connectionType, connectionWidth, snapToGrid, o
       </ReactFlow>
     </main>
   );
+}
+
+function nodeIdAt(target: Element): string | undefined {
+  return target.closest<HTMLElement>(".react-flow__node")?.dataset.id;
 }
 
 /** Operations for nodes that were moved with the mouse or the arrow keys, but not for those still being dragged. */

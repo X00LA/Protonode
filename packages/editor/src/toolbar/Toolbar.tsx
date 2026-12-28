@@ -10,11 +10,12 @@ export interface ToolbarProps {
   onConnectionTypeChange(type: ConnectionType): void;
   theme: Theme;
   onThemeChange(theme: Theme): void;
+  onOpenExport(): void;
   onOpenSettings(): void;
 }
 
 export function Toolbar(props: ToolbarProps) {
-  const { editor, connectionType, onConnectionTypeChange, theme, onThemeChange, onOpenSettings } = props;
+  const { editor, connectionType, onConnectionTypeChange, theme, onThemeChange, onOpenExport, onOpenSettings } = props;
   const messages = useMessages();
 
   return (
@@ -36,6 +37,9 @@ export function Toolbar(props: ToolbarProps) {
               title={messages.toolbar.unsavedChanges}
             />
           )}
+        </button>
+        <button type="button" onClick={onOpenExport} disabled={editor.project.nodes.length === 0}>
+          {messages.toolbar.export}
         </button>
       </div>
       <div className="pn-toolbar-group">

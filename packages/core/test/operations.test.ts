@@ -4,8 +4,10 @@ import {
   applyStep,
   createConnection,
   createHistory,
+  createImageName,
   createNode,
   createProject,
+  imagesInHistory,
   OperationError,
   redo,
   removalOperations,
@@ -105,6 +107,21 @@ describe("history", () => {
     expect(undo(changed).revision).toBe(saved.revision);
     expect(redo(undo(changed)).revision).toBe(changed.revision);
     expect(applyStep(undo(changed), rename("C")).revision).not.toBe(changed.revision);
+  });
+
+  it("knows the images that undo and redo can bring back", () => {
+    const [first, second, third] = [1, 2, 3].map(() => createImageName("image/png")) as [string, string, string];
+    const setImages = (images: string[]) => [{ kind: "updateNode", id: hero.id, changes: { images } } as const];
+    let history = applyStep(createHistory(project), setImages([first, second]));
+    history = applyStep(history, setImages([second]));
+    expect(new Set(imagesInHistory(history))).toEqual(new Set([first, second]));
+
+    history = applyStep(history, removalOperations(history.project, [hero.id]));
+    expect(new Set(imagesInHistory(history))).toEqual(new Set([first, second]));
+
+    history = undo(applyStep(undo(history), setImages([third])));
+    expect(new Set(imagesInHistory(history))).toEqual(new Set([first, second, third]));
+    expect(imagesInHistory(createHistory(history.project))).toEqual([second]);
   });
 
   it("does nothing when there is nothing to undo or redo", () => {

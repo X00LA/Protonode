@@ -5,6 +5,7 @@ export const nl: Messages = {
     new: "Nieuw",
     open: "Openen",
     save: "Opslaan",
+    export: "Exporteren",
     undo: "Ongedaan maken",
     redo: "Opnieuw",
     addNode: "Knooppunt toevoegen",
@@ -18,6 +19,9 @@ export const nl: Messages = {
     confirmDiscard: "Niet-opgeslagen wijzigingen in het huidige project verwijderen?",
     openFailed: (reason) => `Het project kon niet worden geopend. ${reason}`,
     saveFailed: (reason) => `Het project kon niet worden opgeslagen. ${reason}`,
+    imagesRejected:
+      "Sommige afbeeldingen konden niet worden toegevoegd. Protonode ondersteunt PNG-, JPEG-, GIF- en WebP-bestanden tot 20 MB.",
+    exportFailed: (reason) => `Het project kon niet worden geëxporteerd. ${reason}`,
     dismiss: "Sluiten",
   },
   nodeTypes: {
@@ -56,6 +60,12 @@ export const nl: Messages = {
     descriptionHint: "Je kunt de tekst opmaken met Markdown, bijvoorbeeld **vet**.",
     edit: "Bewerken",
     preview: "Voorbeeld",
+    images: "Afbeeldingen",
+    image: (number) => `Afbeelding ${number}`,
+    addImages: "Afbeeldingen toevoegen",
+    removeImage: (number) => `Afbeelding ${number} verwijderen`,
+    showOnNode: (number) => `Afbeelding ${number} op het knooppunt tonen`,
+    imageMissing: "Afbeeldingsbestand ontbreekt",
     tags: "Tags",
     newTag: "Nieuwe tag",
     removeTag: (tag) => `Tag ${tag} verwijderen`,
@@ -65,6 +75,17 @@ export const nl: Messages = {
     add: "Toevoegen",
     connectionType: "Soort verbinding",
     label: "Label",
+  },
+  export: {
+    title: "Als afbeelding exporteren",
+    format: "Formaat",
+    formats: {
+      png: "Afbeelding met vaste grootte, bijvoorbeeld voor chats en documenten",
+      svg: "Vectorafbeelding, scherp op elk formaat",
+    },
+    transparentBackground: "Transparante achtergrond",
+    start: "Exporteren",
+    cancel: "Annuleren",
   },
   settings: {
     title: "Instellingen",

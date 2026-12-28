@@ -5,6 +5,7 @@ export const ko: Messages = {
     new: "새로 만들기",
     open: "열기",
     save: "저장",
+    export: "내보내기",
     undo: "실행 취소",
     redo: "다시 실행",
     addNode: "노드 추가",
@@ -18,6 +19,9 @@ export const ko: Messages = {
     confirmDiscard: "현재 프로젝트의 저장되지 않은 변경 사항을 버릴까요?",
     openFailed: (reason) => `프로젝트를 열 수 없습니다. ${reason}`,
     saveFailed: (reason) => `프로젝트를 저장할 수 없습니다. ${reason}`,
+    imagesRejected:
+      "일부 이미지를 추가할 수 없습니다. Protonode는 20MB 이하의 PNG, JPEG, GIF, WebP 파일을 지원합니다.",
+    exportFailed: (reason) => `프로젝트를 내보낼 수 없습니다. ${reason}`,
     dismiss: "닫기",
   },
   nodeTypes: {
@@ -56,6 +60,12 @@ export const ko: Messages = {
     descriptionHint: "Markdown으로 서식을 지정할 수 있습니다. 예: **굵게**",
     edit: "편집",
     preview: "미리 보기",
+    images: "이미지",
+    image: (number) => `이미지 ${number}`,
+    addImages: "이미지 추가",
+    removeImage: (number) => `이미지 ${number} 제거`,
+    showOnNode: (number) => `노드에 이미지 ${number} 표시`,
+    imageMissing: "이미지 파일이 없음",
     tags: "태그",
     newTag: "새 태그",
     removeTag: (tag) => `태그 ${tag} 제거`,
@@ -65,6 +75,17 @@ export const ko: Messages = {
     add: "추가",
     connectionType: "연결 유형",
     label: "레이블",
+  },
+  export: {
+    title: "이미지로 내보내기",
+    format: "형식",
+    formats: {
+      png: "고정 크기 이미지, 예: 채팅 및 문서용",
+      svg: "어떤 크기에서도 선명한 벡터 그래픽",
+    },
+    transparentBackground: "투명한 배경",
+    start: "내보내기",
+    cancel: "취소",
   },
   settings: {
     title: "설정",

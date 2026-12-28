@@ -27,6 +27,8 @@ export interface ProjectNode {
   readonly description: string;
   readonly tags: readonly string[];
   readonly properties: Readonly<Record<string, string>>;
+  /** Names of image files that belong to the project. The first one is shown on the canvas. */
+  readonly images: readonly string[];
   readonly position: Position;
 }
 

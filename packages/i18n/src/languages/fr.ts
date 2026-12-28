@@ -5,6 +5,7 @@ export const fr: Messages = {
     new: "Nouveau",
     open: "Ouvrir",
     save: "Enregistrer",
+    export: "Exporter",
     undo: "Annuler",
     redo: "Rétablir",
     addNode: "Ajouter un nœud",
@@ -18,6 +19,9 @@ export const fr: Messages = {
     confirmDiscard: "Abandonner les modifications non enregistrées du projet actuel ?",
     openFailed: (reason) => `Impossible d’ouvrir le projet. ${reason}`,
     saveFailed: (reason) => `Impossible d’enregistrer le projet. ${reason}`,
+    imagesRejected:
+      "Certaines images n’ont pas pu être ajoutées. Protonode prend en charge les fichiers PNG, JPEG, GIF et WebP jusqu’à 20 Mo.",
+    exportFailed: (reason) => `Impossible d’exporter le projet. ${reason}`,
     dismiss: "Fermer",
   },
   nodeTypes: {
@@ -56,6 +60,12 @@ export const fr: Messages = {
     descriptionHint: "Vous pouvez mettre le texte en forme avec Markdown, par exemple **gras**.",
     edit: "Modifier",
     preview: "Aperçu",
+    images: "Images",
+    image: (number) => `Image ${number}`,
+    addImages: "Ajouter des images",
+    removeImage: (number) => `Supprimer l’image ${number}`,
+    showOnNode: (number) => `Afficher l’image ${number} sur le nœud`,
+    imageMissing: "Fichier image introuvable",
     tags: "Étiquettes",
     newTag: "Nouvelle étiquette",
     removeTag: (tag) => `Supprimer l’étiquette ${tag}`,
@@ -65,6 +75,17 @@ export const fr: Messages = {
     add: "Ajouter",
     connectionType: "Type de liaison",
     label: "Libellé",
+  },
+  export: {
+    title: "Exporter en image",
+    format: "Format",
+    formats: {
+      png: "Image de taille fixe, par exemple pour les messageries et les documents",
+      svg: "Image vectorielle, nette à toutes les tailles",
+    },
+    transparentBackground: "Arrière-plan transparent",
+    start: "Exporter",
+    cancel: "Annuler",
   },
   settings: {
     title: "Paramètres",
