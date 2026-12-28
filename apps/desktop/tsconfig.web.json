@@ -1,0 +1,10 @@
+{
+  // Window content. It runs like a web page and has no Node.js access.
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "types": ["vite/client"],
+    "jsx": "react-jsx"
+  },
+  "include": ["src/renderer", "src/shared"]
+}

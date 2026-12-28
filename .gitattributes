@@ -1,0 +1,5 @@
+* text=auto
+
+# Linux cannot run scripts with Windows line endings.
+*.sh text eol=lf
+*.desktop text eol=lf

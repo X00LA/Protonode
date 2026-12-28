@@ -1,0 +1,29 @@
+{
+  "name": "protonode",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Local, open tool for planning games and fictional worlds with nodes and typed connections",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "npm run dev --workspace @protonode/desktop",
+    "build": "npm run build --workspace @protonode/desktop",
+    "start": "npm run start --workspace @protonode/desktop",
+    "package:win": "npm run package:win --workspace @protonode/desktop",
+    "package:linux": "npm run package:linux --workspace @protonode/desktop",
+    "typecheck": "npm run typecheck --workspaces",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

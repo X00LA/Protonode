@@ -1,0 +1,6 @@
+{
+  // Only the plain language library: no browser and no Node.js types.
+  // This keeps the core usable in the desktop app, the browser and the server.
+  "extends": "../../tsconfig.base.json",
+  "include": ["src"]
+}

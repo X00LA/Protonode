@@ -1,0 +1,112 @@
+.pn-editor {
+  --pn-surface: light-dark(#ffffff, #1e1f24);
+  --pn-border: light-dark(#d4d6dc, #3a3c44);
+  --pn-text: light-dark(#1d1f24, #eceef2);
+  --pn-muted: light-dark(#5c606b, #a4a8b3);
+  --pn-type-color: light-dark(#6b7080, #9aa0b0);
+
+  color-scheme: light dark;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  color: var(--pn-text);
+  background: var(--pn-surface);
+  font: 14px/1.4 system-ui, sans-serif;
+}
+
+/* One color per node type, used by nodes and by the buttons that add them. */
+.pn-editor [data-node-type="character"] { --pn-type-color: light-dark(#2f6fde, #6ea0ff); }
+.pn-editor [data-node-type="location"] { --pn-type-color: light-dark(#2b8a4b, #5cc983); }
+.pn-editor [data-node-type="item"] { --pn-type-color: light-dark(#b07400, #e6b450); }
+.pn-editor [data-node-type="mechanic"] { --pn-type-color: light-dark(#8a46c9, #be8cf0); }
+.pn-editor [data-node-type="level"] { --pn-type-color: light-dark(#0f8a8f, #4fc6cb); }
+.pn-editor [data-node-type="story"] { --pn-type-color: light-dark(#c8402f, #f58a7b); }
+
+.pn-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--pn-border);
+}
+
+.pn-toolbar-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.pn-editor :is(.pn-toolbar, .pn-error) :is(button, select) {
+  padding: 4px 10px;
+  color: inherit;
+  background: var(--pn-surface);
+  border: 1px solid var(--pn-border);
+  border-radius: 6px;
+  font: inherit;
+}
+
+.pn-toolbar button[data-node-type] {
+  border-left: 4px solid var(--pn-type-color);
+}
+
+.pn-editor :is(.pn-toolbar, .pn-error) :is(button, select):hover:enabled {
+  border-color: var(--pn-muted);
+}
+
+.pn-toolbar button:disabled {
+  opacity: 0.45;
+}
+
+.pn-unsaved {
+  margin-left: auto;
+  color: var(--pn-muted);
+}
+
+.pn-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+  color: light-dark(#8c1d12, #ffb4a9);
+  background: light-dark(#fdecea, #3b1f1c);
+}
+
+.pn-canvas {
+  flex: 1;
+  min-height: 0;
+}
+
+.pn-canvas .react-flow {
+  --xy-edge-stroke: light-dark(#8a8f9c, #7d8290);
+  --xy-edge-stroke-width: 1.5;
+  --xy-edge-stroke-selected: var(--pn-text);
+}
+
+.pn-node {
+  min-width: 140px;
+  max-width: 280px;
+  padding: 8px 14px;
+  color: var(--pn-text);
+  background: var(--pn-surface);
+  border: 1px solid var(--pn-border);
+  border-left: 4px solid var(--pn-type-color);
+  border-radius: 8px;
+}
+
+.selected > .pn-node {
+  outline: 2px solid var(--pn-type-color);
+}
+
+.pn-node-type {
+  color: var(--pn-type-color);
+  font-size: 11px;
+}
+
+.pn-node-name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,26 @@
+import type { ProjectConnection, ProjectNode } from "@protonode/core";
+import { MarkerType, type Edge, type Node } from "@xyflow/react";
+import { CONNECTION_TYPE_LABELS } from "../labels.ts";
+
+/** React Flow's view of a project node. */
+export type FlowNode = Node<{ node: ProjectNode }, "project">;
+
+export function toFlowNode(node: ProjectNode): FlowNode {
+  return { id: node.id, type: "project", position: { ...node.position }, data: { node } };
+}
+
+export function toFlowEdge(connection: ProjectConnection): Edge {
+  return {
+    id: connection.id,
+    source: connection.from,
+    target: connection.to,
+    label: connection.label || CONNECTION_TYPE_LABELS[connection.type],
+    markerEnd: { type: MarkerType.ArrowClosed },
+  };
+}
+
+/** Takes over new project data, but keeps view state such as selection and measured size. */
+export function mergeFlowElements<T extends { id: string }>(current: readonly T[], next: readonly T[]): T[] {
+  const currentById = new Map(current.map((element) => [element.id, element]));
+  return next.map((element) => ({ ...currentById.get(element.id), ...element }));
+}

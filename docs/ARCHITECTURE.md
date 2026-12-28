@@ -1,0 +1,72 @@
+# Architecture
+
+Protonode is split into parts with one job each. Dependencies only point in one direction:
+
+```
+apps/desktop  ──►  packages/editor  ──►  packages/core
+```
+
+| Part | Job | Must not use |
+|---|---|---|
+| `packages/core` | Data model, operations, undo history, file format, storage interface | Browser, Node.js, React |
+| `packages/editor` | User interface: canvas, toolbar, shortcuts | Node.js, Electron |
+| `apps/desktop` | Window, dialogs, local files | – |
+
+The TypeScript settings of each part enforce this: a file access in the editor, for example, does not compile.
+
+The team server (Milestone 3) will be added as `apps/server`. It will reuse `core` and show the same `editor` in the browser.
+
+## Where to find what
+
+```
+packages/core/src/
+  model/         Project, nodes, connections and functions to create them
+  operations/    All possible changes, and undo/redo
+  format/        Reading and writing project files
+  storage/       Interface for loading and saving
+packages/editor/src/
+  Editor.tsx     Puts the parts of the interface together
+  state/         Open project, unsaved changes, shortcuts
+  canvas/        Display of nodes and connections (React Flow)
+  toolbar/       Toolbar
+  labels.ts      Display names of node and connection types
+apps/desktop/
+  build/         Icon and start files for Linux
+  scripts/       Last step of packaging
+apps/desktop/src/
+  main/          Electron main process: window, dialogs, files
+  preload/       Passes the allowed functions to the window
+  shared/        Definition of these functions
+  renderer/      Starts the editor and connects it to local files
+```
+
+Tests are in the `test` folder of each part.
+
+## Rules
+
+- **Changes are operations.** A project is never changed directly, only through an `Operation`. Operations that belong together form one undo step. The version history and the team server will use the same operations.
+- **The editor does not know where projects are stored.** It only uses the `ProjectStorage` interface.
+- **The window has no direct access to the computer.** It can only call the functions in `desktopBridge.ts`, and can only save to folders the user has chosen.
+- **Project files are checked when opened.** Invalid files are rejected with a message.
+
+## Project files
+
+A project is a folder. It contains `protonode.json`, and later also the images as separate files. The `formatVersion` in the file is increased whenever the format changes, and `parseProject` then converts older versions.
+
+## Packages
+
+`npm run package:win` and `npm run package:linux` create the finished app in `release`:
+
+1. `electron-vite` bundles the code.
+2. `electron-builder` adds Electron. Its settings are in `apps/desktop/electron-builder.yml`.
+3. `scripts/finishPackage.mjs` creates the final folder or archive.
+
+Both packages can be built on Windows. The script therefore sets the Linux file permissions itself.
+
+On Linux, `start.sh` adds Protonode to the application menu. If the system does not allow the Chromium sandbox, it starts the app with `--no-sandbox`.
+
+## Example: adding a node type
+
+1. Add it to `NODE_TYPES` in `packages/core/src/model/project.ts`.
+2. Add its name in `packages/editor/src/labels.ts`. The type check fails until this is done.
+3. Add its color in `packages/editor/src/editor.css`.

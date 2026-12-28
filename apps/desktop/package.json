@@ -1,0 +1,35 @@
+{
+  "name": "@protonode/desktop",
+  "productName": "Protonode",
+  "desktopName": "protonode.desktop",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Desktop app of Protonode",
+  "author": "Markus Petautschnig",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "main": "./out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "start": "electron-vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json",
+    "package:win": "electron-vite build && electron-builder --win --publish never && node scripts/finishPackage.mjs win",
+    "package:linux": "electron-vite build && electron-builder --linux --publish never && node scripts/finishPackage.mjs linux"
+  },
+  "devDependencies": {
+    "@protonode/core": "^0.0.0",
+    "@protonode/editor": "^0.0.0",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "electron": "45.8.2",
+    "electron-builder": "^26.18.0",
+    "electron-vite": "^6.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tar": "^7.5.24",
+    "vite": "^8.4.6"
+  }
+}

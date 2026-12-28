@@ -1,0 +1,9 @@
+{
+  // Browser types only, no Node.js: the same editor has to run in the desktop app and on a web page.
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "jsx": "react-jsx"
+  },
+  "include": ["src"]
+}

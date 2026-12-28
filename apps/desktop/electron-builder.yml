@@ -1,0 +1,28 @@
+# Builds the finished app. See "Packages" in docs/ARCHITECTURE.md.
+appId: io.github.x00la.protonode
+productName: Protonode
+copyright: Copyright © 2026 Markus Petautschnig, AGPL-3.0
+
+directories:
+  buildResources: build
+  output: ../../release/unpacked
+
+# All code is already bundled in "out", so no packages have to be included.
+files:
+  - out/**
+  - package.json
+npmRebuild: false
+
+extraFiles:
+  - from: ../../LICENSE.md
+    to: LICENSE.md
+
+# A folder instead of a single EXE: a single file unpacks itself on every start, which takes several seconds.
+win:
+  target: dir
+  icon: build/icon.png
+
+linux:
+  target: dir
+  executableName: protonode
+  category: Development

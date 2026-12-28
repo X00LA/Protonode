@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Protonode
+Comment=Plan games and fictional worlds with nodes and connections
+# Runs start.sh from the folder this file is in, so keep both files together.
+Exec=sh -c "exec sh \\"\\$(dirname \\"\\$1\\")/start.sh\\"" protonode %k
+Terminal=false
+Categories=Development;
+StartupWMClass=protonode

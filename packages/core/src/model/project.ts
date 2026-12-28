@@ -1,0 +1,48 @@
+export const NODE_TYPES = [
+  "generic",
+  "character",
+  "location",
+  "item",
+  "mechanic",
+  "level",
+  "story",
+] as const;
+
+export type NodeType = (typeof NODE_TYPES)[number];
+
+export const CONNECTION_TYPES = ["related", "requires", "unlocks", "located-in"] as const;
+
+export type ConnectionType = (typeof CONNECTION_TYPES)[number];
+
+export interface Position {
+  readonly x: number;
+  readonly y: number;
+}
+
+export interface ProjectNode {
+  readonly id: string;
+  readonly type: NodeType;
+  readonly name: string;
+  /** Markdown */
+  readonly description: string;
+  readonly tags: readonly string[];
+  readonly properties: Readonly<Record<string, string>>;
+  readonly position: Position;
+}
+
+/** A directed connection between two nodes. */
+export interface ProjectConnection {
+  readonly id: string;
+  readonly type: ConnectionType;
+  readonly label: string;
+  readonly from: string;
+  readonly to: string;
+}
+
+/** Projects are never changed in place. Changes go through operations. */
+export interface Project {
+  readonly id: string;
+  readonly name: string;
+  readonly nodes: readonly ProjectNode[];
+  readonly connections: readonly ProjectConnection[];
+}
