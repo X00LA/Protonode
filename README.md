@@ -9,15 +9,17 @@
     <a href="https://github.com/X00LA/Protonode/issues"><img src="https://img.shields.io/badge/-report_bug-red?logo=openbugbounty&logoColor=white&logoSize=auto&labelColor=gray" alt="report bug"></a>
 </p>
 
-
-
 <p style="color: red; font-weight: bold;">🚨 CAUTION 🚨</p>
 <p>This project is still under active development. Use at your own risk and report any issues you encounter.
 Features and functionality may change frequently, and stability is not guaranteed.</p>  
 <br><br>
+
+
+<p><img src="https://img.shields.io/badge/DESCRIPTION-%20-royalblue?logo=kedro&logoColor=white&logoSize=auto&labelColor=royalblue" alt="description"></p>
+<p><b>Protonode Description:</b> Protonode is designed to help game developers and world-builders visually organize and manage their projects with ease, offering a flexible and extensible environment for planning complex narratives and mechanics.</p>
+<br><br>
 <p><img src="https://img.shields.io/badge/CONTRIBUTE-%20-orange?logo=kedro&logoColor=white&logoSize=auto&labelColor=orange" alt="contribute"></p>
 <p>You can contribute to this project by testing the software, providing feedback, submitting pull requests, reporting issues, or suggesting new features.</p>
-<br>
 <p>Thanks to all people that have contributed to this project, whether through code, testing, feedback, or suggestions. Your support is greatly appreciated.</p>
 <br><br>
 <p><img src="https://img.shields.io/badge/FEATURES-%20-blue?logo=kedro&logoColor=white&logoSize=auto&labelColor=blue" alt="features"></p>
@@ -33,10 +35,43 @@ Features and functionality may change frequently, and stability is not guarantee
     <li><b>Plugins:</b> extend Protonode with your own node types, formats and tools</li>
 </ul>
 <br><br>
+<p><img src="https://img.shields.io/badge/MULTI--LANGUAGE--SUPPORT-%20-darkturquoise?logo=kedro&logoColor=white&logoSize=auto&labelColor=darkturquoise" alt="languages"></p>
+<p>Protonode aims to support multiple languages for a wider user base.</p>
+<ul>
+    <li><b>Bulgarian</b> ✴️</li>
+    <li><b>Belarusian</b> ✴️</li>
+    <li><b>Chinese (Simplified)</b> ✅</li>
+    <li><b>Czech</b> ✅</li>
+    <li><b>Dutch</b> ✅</li>
+    <li><b>English</b> ✅</li>
+    <li><b>French</b> ✅</li>
+    <li><b>German</b> ✅</li>
+    <li><b>Greek</b> ✴️</li>
+    <li><b>Hungarian</b> ✴️</li>
+    <li><b>Italian</b> ✅</li>
+    <li><b>Japanese</b> ✅</li>
+    <li><b>Korean</b> ✅</li>
+    <li><b>Lithuanian</b> ✴️</li>
+    <li><b>Macedonian</b> ✴️</li>
+    <li><b>Polish</b> ✅</li>
+    <li><b>Portuguese (Brazilian)</b> ✅</li>
+    <li><b>Portuguese (European)</b> ✴️</li>
+    <li><b>Romanian</b> ✴️</li>
+    <li><b>Russian</b> ✅</li>
+    <li><b>Serbo-Croatian</b> ✴️</li>
+    <li><b>Slovene</b> ✴️</li>
+    <li><b>Spanish</b> ✅</li>
+    <li><b>Swedish</b> ✴️</li>
+    <li><b>Turkish</b> ✅</li>
+    <li><b>Ukrainian</b> ✅</li>
+</ul>
+<p><b>Legend:</b> ✅ supported, ✴️ planned</p>
+<p>If you want your language to be supported, feel free to contribute translations or open a ticket with your request.</p>
+<br><br>
 <p><img src="https://img.shields.io/badge/SCREENSHOTS-%20-purple?logo=kedro&logoColor=white&logoSize=auto&labelColor=purple" alt="screenshots"></p>
 <p align="center">
-    <a href="docs/screenshots/screenshot_1.webp"><img style="width:500; height:auto;" src="docs/screenshots/screenshot_1.webp" alt="Screenshot 1"></a>
-    <a href="docs/screenshots/screenshot_2.webp"><img style="width:500; height:auto;" src="docs/screenshots/screenshot_2.webp" alt="Screenshot 2"></a>
+    <a href="docs/screenshots/screenshot_1.webp"><img style="width:450; height:auto;" src="docs/screenshots/screenshot_1.webp" alt="Screenshot 1"></a>
+    <a href="docs/screenshots/screenshot_2.webp"><img style="width:450; height:auto;" src="docs/screenshots/screenshot_2.webp" alt="Screenshot 2"></a>
 </p>
 <br><br>
 <p><img src="https://img.shields.io/badge/COMPATIBILITY-%20-green?logo=kedro&logoColor=white&logoSize=auto&labelColor=green" alt="compatibility"></p>
