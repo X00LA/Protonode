@@ -442,6 +442,7 @@
   border-left: 1px solid var(--pn-border);
 }
 
+.pn-version-name input,
 :is(.pn-inspector, .pn-filter, .pn-type, .pn-save-template) :is(input, textarea, select) {
   box-sizing: border-box;
   width: 100%;
@@ -638,6 +639,10 @@
   border-radius: 12px;
 }
 
+.pn-dialog-wide {
+  width: min(900px, calc(100vw - 32px));
+}
+
 .pn-dialog[open] {
   display: flex;
   flex-direction: column;
@@ -693,6 +698,59 @@
 
 .pn-save-template button {
   align-self: flex-start;
+}
+
+.pn-versions {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 20px;
+  height: min(440px, 55vh);
+}
+
+.pn-version-list,
+.pn-version-details {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.pn-version-list {
+  gap: 6px;
+}
+
+.pn-version {
+  overflow-wrap: anywhere;
+}
+
+.pn-version-latest {
+  color: var(--pn-muted);
+}
+
+.pn-version-details {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pn-version-details > * {
+  flex: none;
+}
+
+.pn-version-name {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.pn-version-name > .pn-field {
+  flex: 1;
+}
+
+.pn-version-text {
+  margin: 0;
+}
+
+.pn-version-node {
+  padding: 2px 10px;
 }
 
 .pn-type {

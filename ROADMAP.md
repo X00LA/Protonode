@@ -78,7 +78,7 @@ Goal: keep a concept with hundreds of nodes manageable.
 - [x] Filter by type, status, tag and property
 - [x] Groups of nodes that can be moved together and collapsed
 - [x] Nested diagrams
-- [ ] Version history with restore
+- [x] Version history with restore
 - [ ] Share a project as a single file
 - [ ] Import and export of further formats (e.g. JSON Canvas, Mermaid, Markdown)
 - [x] Light and dark theme, color themes for nodes

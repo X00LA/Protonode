@@ -9,6 +9,7 @@ import {
   type Operation,
   type Project,
   type ProjectStorage,
+  type ProjectVersion,
   type StoredProject,
 } from "@protonode/core";
 import { useEffect, useRef, useState } from "react";
@@ -40,6 +41,12 @@ export interface ProjectEditor {
     list(): Promise<StoredProject[]>;
     save(project: Project): Promise<void>;
     remove(location: string): Promise<void>;
+  };
+  /** Earlier states of the project, newest first. Errors are passed on to the caller. */
+  versions: {
+    list(): Promise<ProjectVersion[]>;
+    load(id: string): Promise<Project>;
+    rename(id: string, name: string): Promise<void>;
   };
 }
 
@@ -79,6 +86,11 @@ export function useProjectEditor(storage: ProjectStorage): ProjectEditor {
     setImages(nextImages);
     setSaved({ revision: newHistory.revision, location });
     setError(null);
+  };
+
+  const storedLocation = () => {
+    if (saved.location === null) throw new Error("Not stored yet");
+    return saved.location;
   };
 
   const mayDiscardChanges = () =>
@@ -161,6 +173,11 @@ export function useProjectEditor(storage: ProjectStorage): ProjectEditor {
         return storage.saveTemplate(template, { names, read });
       },
       remove: (location) => storage.removeTemplate(location),
+    },
+    versions: {
+      list: async () => (saved.location === null ? [] : storage.listVersions(saved.location)),
+      load: (id) => storage.loadVersion(id, storedLocation()),
+      rename: (id, name) => storage.renameVersion(id, name, storedLocation()),
     },
   };
 }

@@ -36,6 +36,7 @@ Features and functionality may change frequently, and stability is not guarantee
     <li><b>Search:</b> find nodes and connections quickly ✅</li>
     <li><b>Filter:</b> show only nodes with certain types, statuses, tags or properties ✅</li>
     <li><b>Undo and redo:</b> for every change to a project ✅</li>
+    <li><b>Version history:</b> go back to earlier versions of a project at any time ✅</li>
     <li><b>Appearance:</b> light and dark theme, six color themes for nodes, adjustable thickness of connections ✅</li>
     <li><b>Open file format:</b> projects are normal folders with a readable, <a href="docs/FILE_FORMAT.md">documented</a> JSON file ✅</li>
     <li><b>Export:</b> save a project as PNG or SVG ✅</li>
@@ -117,6 +118,7 @@ Features and functionality may change frequently, and stability is not guarantee
     <li><b>Add images:</b> use the button in the panel, or drag image files onto a node. The first image is shown on the node.</li>
     <li><b>Filter:</b> open the filter in the top right corner of the canvas and tick what you want to see. Other nodes are faded, or hidden on request. Export contains them all the same.</li>
     <li><b>Save:</b> choose a folder for the project. Each project needs its own folder.</li>
+    <li><b>Go back to an earlier version:</b> click "Versions". Protonode keeps one every time you save. Older ones are gradually deleted, but never those with a name. If you share the project folder and do not want to share its earlier versions, delete the folder <code>versions</code> in your copy first.</li>
     <li><b>Export:</b> save the open diagram as a PNG or SVG image. Collapsed groups stay collapsed.</li>
 </ol>
 <p>Language, theme, node colors, snapping and the thickness of connections can be changed in the settings.</p>

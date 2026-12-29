@@ -27,7 +27,11 @@ export type Operation =
   | { readonly kind: "removeNodeType"; readonly id: string }
   | { readonly kind: "addConnectionType"; readonly connectionType: ConnectionType }
   | { readonly kind: "updateConnectionType"; readonly id: string; readonly changes: ConnectionTypeChanges }
-  | { readonly kind: "removeConnectionType"; readonly id: string };
+  | { readonly kind: "removeConnectionType"; readonly id: string }
+  /** Restores an earlier version. The project keeps its ID. */
+  | { readonly kind: "replaceContents"; readonly contents: ProjectContents };
+
+export type ProjectContents = Omit<Project, "id">;
 
 export type NodeChanges = Partial<Omit<ProjectNode, "id">>;
 
@@ -135,6 +139,9 @@ export function applyOperation(project: Project, operation: Operation): Project 
         throw new OperationError(`Type ${operation.id} still has connections`);
       }
       return { ...project, connectionTypes: project.connectionTypes.filter(({ id }) => id !== operation.id) };
+
+    case "replaceContents":
+      return { ...operation.contents, id: project.id };
   }
 }
 
@@ -195,6 +202,11 @@ export function invertOperation(project: Project, operation: Operation): Operati
 
     case "removeConnectionType":
       return { kind: "addConnectionType", connectionType: find(project.connectionTypes, operation.id) };
+
+    case "replaceContents": {
+      const { id: _id, ...contents } = project;
+      return { kind: "replaceContents", contents };
+    }
   }
 }
 

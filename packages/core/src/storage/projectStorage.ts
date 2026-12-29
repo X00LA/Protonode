@@ -1,4 +1,5 @@
 import type { Project } from "../model/project.ts";
+import type { ProjectVersion } from "../versions/versions.ts";
 
 export interface StoredProject {
   readonly project: Project;
@@ -26,10 +27,19 @@ export interface ProjectStorage {
   loadImage(name: string, location: string): Promise<Uint8Array<ArrayBuffer>>;
 
   /**
-   * Saves to `location`, or lets the user choose one if it is `null`.
+   * Saves to `location`, or lets the user choose one if it is `null`. The saved state is also kept as a version.
    * Returns the location used, or `null` if the user cancels.
    */
   save(project: Project, location: string | null, images: ImagesToSave): Promise<string | null>;
+
+  /** Versions of a stored project, newest first. The first one is usually the last saved state. */
+  listVersions(location: string): Promise<ProjectVersion[]>;
+
+  /** `loadImage` also loads the images of versions. */
+  loadVersion(id: string, location: string): Promise<Project>;
+
+  /** Versions with a name are never deleted automatically. An empty name removes the name. */
+  renameVersion(id: string, name: string, location: string): Promise<void>;
 
   /** Lets the user choose where to put an exported file. Does nothing if they cancel. */
   exportFile(name: string, content: Uint8Array): Promise<void>;

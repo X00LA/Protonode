@@ -3,6 +3,7 @@ import { CHANNELS } from "../shared/desktopBridge.ts";
 import { messages } from "./appearance.ts";
 import { hasProjectFile, readProjectFile, writeProjectFile } from "./projectFiles.ts";
 import { listImages, readImage, removeUnusedImages, writeImage } from "./projectImages.ts";
+import { addVersion, keepFormerProject, listVersions, readVersion, renameVersion } from "./projectVersions.ts";
 
 /**
  * Folders the user has chosen in a dialog, and those of templates.
@@ -29,8 +30,26 @@ export function registerProjectHandlers(): void {
   ipcMain.handle(CHANNELS.saveProject, async (_event, content: unknown, usedImages: unknown, location: unknown) => {
     const folder = allowedFolder(location);
     if (typeof content !== "string" || !Array.isArray(usedImages)) throw new TypeError("Invalid project");
+    await keepFormerProject(folder, content);
     await writeProjectFile(folder, content);
+    await addVersion(folder, content);
     await removeUnusedImages(folder, usedImages);
+  });
+
+  ipcMain.handle(CHANNELS.saveTemplate, async (_event, content: unknown, location: unknown) => {
+    if (typeof content !== "string") throw new TypeError("Invalid template");
+    await writeProjectFile(allowedFolder(location), content);
+  });
+
+  ipcMain.handle(CHANNELS.listVersions, (_event, location: unknown) => listVersions(allowedFolder(location)));
+
+  ipcMain.handle(CHANNELS.loadVersion, (_event, id: unknown, location: unknown) =>
+    readVersion(allowedFolder(location), String(id)),
+  );
+
+  ipcMain.handle(CHANNELS.renameVersion, async (_event, id: unknown, name: unknown, location: unknown) => {
+    if (typeof name !== "string") throw new TypeError("Invalid name");
+    await renameVersion(allowedFolder(location), String(id), name);
   });
 
   ipcMain.handle(CHANNELS.listImages, (_event, location: unknown) => listImages(allowedFolder(location)));

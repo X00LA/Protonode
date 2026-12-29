@@ -31,6 +31,7 @@ packages/core/src/
   search/        Search in nodes, groups and connections, filter for nodes
   format/        Reading and writing project files
   storage/       Interface for loading and saving
+  versions/      Which versions are kept, and what is different between two of them
 packages/i18n/src/
   index.ts       List of the languages and their names
   languages/     One file per language with all texts
@@ -49,6 +50,7 @@ packages/editor/src/
   filter/        Filter panel, and which nodes are faded or hidden
   status/        Colors and icons for the status of nodes
   types/         All types of the open project, and the dialog to edit them
+  versions/      Dialog with the version history
   markdown/      Formatted display of Markdown
   settings/      Settings dialog, themes and node colors
   i18n/          Passes the texts of the chosen language to the interface
@@ -67,16 +69,18 @@ Tests are in the `test` folder of each part. On every push to GitHub, `.github/w
 
 ## Rules
 
-- **Changes are operations.** A project is never changed directly, only through an `Operation`. Operations that belong together form one undo step, and so does typing in one text field. The version history and the team server will use the same operations.
+- **Changes are operations.** A project is never changed directly, only through an `Operation`. Operations that belong together form one undo step, and so does typing in one text field. The team server will use the same operations.
 - **The editor does not know where projects are stored.** It only uses the `ProjectStorage` interface.
 - **The window has no direct access to the computer.** It can only call the functions in `desktopBridge.ts`, and can only save to folders the user has chosen.
 - **What lies in the frame of a group belongs to it.** The center of a node decides. The project stores the membership, so moving a group is a single operation. Only the functions in `packages/core/src/groups` change it.
-- **Images are never deleted while undo needs them.** The project only contains their names. Files that are no longer used are deleted when saving.
+- **Images are never deleted while undo or a version needs them.** The project only contains their names. Files that are no longer used are deleted when saving.
 - **Project files are checked when opened.** Invalid files are rejected with a message.
 
 ## Project files
 
-A project is a folder. It contains `protonode.json` and the images as separate files. All details are in [FILE_FORMAT.md](FILE_FORMAT.md).
+A project is a folder. It contains `protonode.json`, the images as separate files and earlier versions of the project. All details are in [FILE_FORMAT.md](FILE_FORMAT.md).
+
+A version is a complete copy of the project file. This needs more space than storing only the changes, but every version can be opened on its own, even if others are damaged. `versionsToRemove` decides which ones are deleted. Restoring a version is the operation `replaceContents`, so it can be undone.
 
 Templates that users save are project folders as well. The desktop app keeps them in the folder `templates` of its data folder. The built-in templates are in `packages/editor/src/templates/builtInTemplates.ts`, and their texts in `packages/i18n`.
 

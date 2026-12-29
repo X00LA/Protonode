@@ -1,6 +1,8 @@
 import { isImageName } from "@protonode/core";
-import { mkdir, readdir, readFile, rename, rm, writeFile } from "node:fs/promises";
+import { readdir, readFile, rm } from "node:fs/promises";
 import { join } from "node:path";
+import { imagesInVersions } from "./projectVersions.ts";
+import { writeSafely } from "./writeSafely.ts";
 
 const IMAGE_FOLDER_NAME = "images";
 
@@ -17,17 +19,15 @@ export function readImage(folder: string, name: string): Promise<Uint8Array> {
   return readFile(imagePath(folder, name));
 }
 
-/** Writes to a temporary file first, so that a crash cannot leave half an image. */
 export async function writeImage(folder: string, name: string, content: Uint8Array): Promise<void> {
-  const file = imagePath(folder, name);
-  await mkdir(join(folder, IMAGE_FOLDER_NAME), { recursive: true });
-  await writeFile(`${file}.tmp`, content);
-  await rename(`${file}.tmp`, file);
+  await writeSafely(imagePath(folder, name), content);
 }
 
-/** Deletes images that are not in `used`. Files that Protonode did not create itself are kept. */
+/** Deletes images that are neither in `used` nor in a version of the project. Files that Protonode did not create itself are kept. */
 export async function removeUnusedImages(folder: string, used: readonly string[]): Promise<void> {
-  const unused = (await listImages(folder)).filter((name) => !used.includes(name));
+  const candidates = (await listImages(folder)).filter((name) => !used.includes(name));
+  const inVersions = await imagesInVersions(folder, candidates);
+  const unused = candidates.filter((name) => !inVersions.includes(name));
   // The project is already saved. An image that cannot be deleted now is deleted with the next save.
   await Promise.allSettled(unused.map((name) => rm(imagePath(folder, name))));
 }

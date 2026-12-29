@@ -27,6 +27,7 @@ import { NodePalette } from "./toolbar/NodePalette.tsx";
 import { Toolbar } from "./toolbar/Toolbar.tsx";
 import { TypesProvider, useTypes } from "./types/projectTypes.tsx";
 import { TypesDialog } from "./types/TypesDialog.tsx";
+import { VersionsDialog } from "./versions/VersionsDialog.tsx";
 
 export interface EditorProps {
   storage: ProjectStorage;
@@ -108,6 +109,7 @@ function ProjectView({ editor: projectEditor, settings, onSettingsChange }: Proj
   const connectionType = connectionTypes.has(chosenConnectionType) ? chosenConnectionType : "related";
   const [isNewOpen, setIsNewOpen] = useState(false);
   const [areTypesOpen, setAreTypesOpen] = useState(false);
+  const [areVersionsOpen, setAreVersionsOpen] = useState(false);
   const [isExportOpen, setIsExportOpen] = useState(false);
   const [areSettingsOpen, setAreSettingsOpen] = useState(false);
   const { getNodes } = useReactFlow();
@@ -129,6 +131,7 @@ function ProjectView({ editor: projectEditor, settings, onSettingsChange }: Proj
         canExport={contents.nodes.length + contents.groups.length > 0}
         onReveal={reveal}
         onNew={openNew}
+        onOpenVersions={() => setAreVersionsOpen(true)}
         onOpenExport={() => setIsExportOpen(true)}
         onOpenSettings={() => setAreSettingsOpen(true)}
       />
@@ -176,6 +179,7 @@ function ProjectView({ editor: projectEditor, settings, onSettingsChange }: Proj
       {areTypesOpen && (
         <TypesDialog project={editor.project} onChange={editor.change} onClose={() => setAreTypesOpen(false)} />
       )}
+      {areVersionsOpen && <VersionsDialog editor={projectEditor} onClose={() => setAreVersionsOpen(false)} />}
       {isExportOpen && <ExportDialog
           editor={editor}
           name={diagramPath(project, diagram).at(-1)?.name || project.name}

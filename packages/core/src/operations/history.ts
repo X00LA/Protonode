@@ -90,6 +90,7 @@ export function imagesInHistory({ project, undoSteps, redoSteps }: History): str
       ...project.nodes.flatMap(({ images }) => images),
       ...operations.flatMap((operation) => {
         if (operation.kind === "addNode") return operation.node.images;
+        if (operation.kind === "replaceContents") return operation.contents.nodes.flatMap(({ images }) => images);
         if (operation.kind === "updateNode") return operation.changes.images ?? [];
         return [];
       }),

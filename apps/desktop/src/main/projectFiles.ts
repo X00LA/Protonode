@@ -1,6 +1,7 @@
 import { PROJECT_FILE_NAME } from "@protonode/core";
-import { access, mkdir, readdir, readFile, rename, writeFile } from "node:fs/promises";
+import { access, readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { writeSafely } from "./writeSafely.ts";
 
 export async function hasProjectFile(folder: string): Promise<boolean> {
   try {
@@ -26,11 +27,6 @@ export function readProjectFile(folder: string): Promise<string> {
   return readFile(join(folder, PROJECT_FILE_NAME), "utf8");
 }
 
-/** Writes to a temporary file first, so that a crash while saving cannot damage the existing project. */
-export async function writeProjectFile(folder: string, content: string): Promise<void> {
-  const file = join(folder, PROJECT_FILE_NAME);
-  const temporaryFile = `${file}.tmp`;
-  await mkdir(folder, { recursive: true });
-  await writeFile(temporaryFile, content, "utf8");
-  await rename(temporaryFile, file);
+export function writeProjectFile(folder: string, content: string): Promise<void> {
+  return writeSafely(join(folder, PROJECT_FILE_NAME), content);
 }

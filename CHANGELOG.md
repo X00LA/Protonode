@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- **Version history:** every time a project is saved, Protonode keeps a version of it. Look at the differences to the open project, give important versions a name and restore any of them. Restoring can be undone
+
+### Changed
+
+- Images of deleted nodes stay in the project folder as long as a version needs them
+
 ## [0.3.0] - 2026-12-29
 
 ### Added

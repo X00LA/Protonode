@@ -15,13 +15,14 @@ export interface ToolbarProps {
   canExport: boolean;
   onReveal(result: SearchResult): void;
   onNew(): void;
+  onOpenVersions(): void;
   onOpenExport(): void;
   onOpenSettings(): void;
 }
 
 export function Toolbar(props: ToolbarProps) {
   const { editor, connectionType, onConnectionTypeChange, theme, onThemeChange } = props;
-  const { canExport, onReveal, onNew, onOpenExport, onOpenSettings } = props;
+  const { canExport, onReveal, onNew, onOpenVersions, onOpenExport, onOpenSettings } = props;
   const messages = useMessages();
   const { connectionTypeNames } = useTypes();
 
@@ -44,6 +45,9 @@ export function Toolbar(props: ToolbarProps) {
               title={messages.toolbar.unsavedChanges}
             />
           )}
+        </button>
+        <button type="button" onClick={onOpenVersions}>
+          {messages.versions.title}
         </button>
         <button type="button" onClick={onOpenExport} disabled={!canExport}>
           {messages.toolbar.export}

@@ -10,6 +10,7 @@ This page describes how Protonode stores projects, for everybody who wants to re
 my-game/
   protonode.json    The project
   images/           Images of the nodes, only if there are any
+  versions/         Earlier versions of the project
 ```
 
 `protonode.json` is a JSON file in UTF-8.
@@ -187,10 +188,21 @@ Protonode creates IDs from 32 random characters (`0` to `9` and `a` to `f`). Oth
 ## Images
 
 - The file name consists of 32 characters from `0` to `9` and `a` to `f`, and the extension `.png`, `.jpg`, `.gif` or `.webp`. Protonode rejects projects with other names.
-- Each image belongs to one entry in `protonode.json`. When Protonode saves a project, it deletes files with such a name that the project no longer uses. Images that undo can still bring back are deleted later, when the project has been opened and saved again. All other files in the folder are kept.
+- Each image belongs to one entry in `protonode.json`. When Protonode saves a project, it deletes files with such a name that neither the project nor one of its earlier versions uses. Images that undo can still bring back are deleted later, when the project has been opened and saved again. All other files in the folder are kept.
 - If an image file is missing, the project can still be opened.
 
-## Versions
+## Earlier versions of a project
+
+Since version 0.4.0, Protonode keeps the project in the folder `versions` every time it is saved with changes. Other programs can ignore this folder.
+
+- `2026-12-29T13-05-07-123Z.json` is a complete project file. The name is the time of saving in UTC.
+- `2026-12-29T13-05-07-123Z.txt` contains the name of this version as text in UTF-8, only if it has one.
+
+Protonode always keeps versions with a name and the latest 20. Of the others, it keeps the last one of every hour for one day, the last one of every day for 30 days, and the last one of every month. When another project replaces the one in the folder, the versions of the former project are deleted.
+
+To go back to a version without Protonode, copy its file over `protonode.json`. The folder can be deleted at any time, for example before you share a project.
+
+## Versions of the format
 
 Protonode opens projects of all older versions and saves them in the current one. It rejects projects of newer versions.
 

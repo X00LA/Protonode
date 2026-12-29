@@ -17,14 +17,13 @@ declare global {
 
 /** Stores projects as folders on this computer. */
 export function createDesktopStorage(bridge: DesktopBridge): ProjectStorage {
-  const saveTo = async (folder: string, project: Project, images: ImagesToSave) => {
-    // Images first: if one of them cannot be saved, the project file stays as it was.
+  /** Has to be done first: if one of the images cannot be saved, the project file stays as it was. */
+  const saveImages = async (folder: string, project: Project, images: ImagesToSave) => {
     const stored = new Set(await bridge.listImages(folder));
     for (const name of new Set(project.nodes.flatMap((node) => node.images))) {
       const content = stored.has(name) ? null : await images.read(name);
       if (content) await bridge.saveImage(name, content, folder);
     }
-    await bridge.saveProject(serializeProject(project), images.names, folder);
   };
 
   return {
@@ -37,12 +36,16 @@ export function createDesktopStorage(bridge: DesktopBridge): ProjectStorage {
       try {
         const folder = location ?? (await bridge.chooseProjectFolder());
         if (folder === null) return null;
-        await saveTo(folder, project, images);
+        await saveImages(folder, project, images);
+        await bridge.saveProject(serializeProject(project), images.names, folder);
         return folder;
       } catch (error) {
         rethrowReadable(error);
       }
     },
+    listVersions: (location) => bridge.listVersions(location).catch(rethrowReadable),
+    loadVersion: async (id, location) => parseProject(await bridge.loadVersion(id, location).catch(rethrowReadable)),
+    renameVersion: (id, name, location) => bridge.renameVersion(id, name, location).catch(rethrowReadable),
     exportFile: (name, content) => bridge.exportFile(name, content).catch(rethrowReadable),
     async listTemplates() {
       const files = await bridge.listTemplates().catch(rethrowReadable);
@@ -50,7 +53,9 @@ export function createDesktopStorage(bridge: DesktopBridge): ProjectStorage {
     },
     async saveTemplate(project, images) {
       try {
-        await saveTo(await bridge.createTemplateFolder(), project, images);
+        const folder = await bridge.createTemplateFolder();
+        await saveImages(folder, project, images);
+        await bridge.saveTemplate(serializeProject(project), folder);
       } catch (error) {
         rethrowReadable(error);
       }

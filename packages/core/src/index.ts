@@ -12,3 +12,5 @@ export * from "./operations/operations.ts";
 export * from "./search/filterNodes.ts";
 export * from "./search/searchProject.ts";
 export * from "./storage/projectStorage.ts";
+export * from "./versions/compareProjects.ts";
+export * from "./versions/versions.ts";
