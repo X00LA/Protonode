@@ -6,5 +6,6 @@ export * from "./model/project.ts";
 export * from "./model/status.ts";
 export * from "./operations/history.ts";
 export * from "./operations/operations.ts";
+export * from "./search/filterNodes.ts";
 export * from "./search/searchProject.ts";
 export * from "./storage/projectStorage.ts";

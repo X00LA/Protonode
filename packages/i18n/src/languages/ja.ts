@@ -60,6 +60,15 @@ export const ja: Messages = {
     "located-in": "所在地",
   },
   search: { label: "検索", results: "検索結果", noResults: "見つかりませんでした" },
+  filter: {
+    title: "フィルター",
+    matches: (count, total) => `${total}件中${count}件`,
+    property: "プロパティ",
+    any: "すべて",
+    valueContains: "値に含まれる文字",
+    hideOthers: "他のノードを非表示",
+    clear: "フィルターを解除",
+  },
   inspector: {
     title: "詳細",
     hint: "編集するノードまたは接続を選択してください。",

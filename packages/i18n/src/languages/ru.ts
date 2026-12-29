@@ -60,6 +60,15 @@ export const ru: Messages = {
     "located-in": "находится в",
   },
   search: { label: "Поиск", results: "Результаты поиска", noResults: "Ничего не найдено" },
+  filter: {
+    title: "Фильтр",
+    matches: (count, total) => `${count} из ${total}`,
+    property: "Свойство",
+    any: "Любое",
+    valueContains: "Значение содержит",
+    hideOthers: "Скрыть остальные узлы",
+    clear: "Сбросить фильтр",
+  },
   inspector: {
     title: "Подробности",
     hint: "Выберите узел или связь, чтобы изменить их.",

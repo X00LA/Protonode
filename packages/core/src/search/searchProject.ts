@@ -1,5 +1,6 @@
 import type { ConnectionType, NodeType, Project, ProjectConnection, ProjectNode } from "../model/project.ts";
 import { statusesOf, type NodeStatus } from "../model/status.ts";
+import { normalize } from "./normalize.ts";
 
 export type SearchResult =
   | { readonly kind: "node"; readonly node: ProjectNode }
@@ -43,8 +44,4 @@ export function searchProject(project: Project, query: string, names: Searchable
   ]
     .map((node): SearchResult => ({ kind: "node", node }))
     .concat(connections.map((connection) => ({ kind: "connection", connection })));
-}
-
-function normalize(text: string): string {
-  return text.normalize("NFC").toLowerCase();
 }

@@ -60,6 +60,15 @@ export const uk: Messages = {
     "located-in": "розташовано в",
   },
   search: { label: "Пошук", results: "Результати пошуку", noResults: "Нічого не знайдено" },
+  filter: {
+    title: "Фільтр",
+    matches: (count, total) => `${count} з ${total}`,
+    property: "Властивість",
+    any: "Будь-яка",
+    valueContains: "Значення містить",
+    hideOthers: "Приховати інші вузли",
+    clear: "Скинути фільтр",
+  },
   inspector: {
     title: "Подробиці",
     hint: "Виберіть вузол або зв’язок, щоб змінити їх.",

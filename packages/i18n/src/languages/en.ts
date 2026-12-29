@@ -63,6 +63,15 @@ export const en = {
     results: "Search results",
     noResults: "Nothing found",
   },
+  filter: {
+    title: "Filter",
+    matches: (count: number, total: number) => `${count} of ${total}`,
+    property: "Property",
+    any: "Any",
+    valueContains: "Value contains",
+    hideOthers: "Hide other nodes",
+    clear: "Clear filter",
+  },
   inspector: {
     title: "Details",
     hint: "Select a node or a connection to edit it.",

@@ -60,6 +60,15 @@ export const nl: Messages = {
     "located-in": "bevindt zich in",
   },
   search: { label: "Zoeken", results: "Zoekresultaten", noResults: "Niets gevonden" },
+  filter: {
+    title: "Filter",
+    matches: (count, total) => `${count} van ${total}`,
+    property: "Eigenschap",
+    any: "Alle",
+    valueContains: "Waarde bevat",
+    hideOthers: "Andere knooppunten verbergen",
+    clear: "Filter wissen",
+  },
   inspector: {
     title: "Details",
     hint: "Selecteer een knooppunt of verbinding om te bewerken.",

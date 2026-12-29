@@ -40,7 +40,7 @@
   gap: 6px;
 }
 
-.pn-editor :is(.pn-toolbar, .pn-palette, .pn-error, .pn-inspector, .pn-dialog) :is(button, select, input, textarea) {
+.pn-editor :is(.pn-toolbar, .pn-palette, .pn-error, .pn-inspector, .pn-dialog, .pn-filter) :is(button, select, input, textarea) {
   padding: 4px 10px;
   color: inherit;
   background: var(--pn-surface);
@@ -63,7 +63,7 @@
   text-align: left;
 }
 
-.pn-editor :is(.pn-toolbar, .pn-palette, .pn-error, .pn-inspector, .pn-dialog) :is(button, select, input, textarea):hover:enabled {
+.pn-editor :is(.pn-toolbar, .pn-palette, .pn-error, .pn-inspector, .pn-dialog, .pn-filter) :is(button, select, input, textarea):hover:enabled {
   border-color: var(--pn-muted);
 }
 
@@ -271,7 +271,7 @@
   border-left: 1px solid var(--pn-border);
 }
 
-.pn-inspector :is(input, textarea, select) {
+:is(.pn-inspector, .pn-filter) :is(input, textarea, select) {
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
@@ -313,14 +313,14 @@
 }
 
 /* Two columns, but long words get a line of their own. */
-.pn-statuses {
+.pn-checks {
   display: flex;
   flex-wrap: wrap;
   gap: 6px 10px;
   margin-top: 4px;
 }
 
-.pn-status {
+.pn-check {
   display: flex;
   align-items: center;
   flex: 1 0 calc(50% - 5px);
@@ -331,10 +331,74 @@
   line-height: 1.25;
 }
 
-.pn-inspector .pn-status input {
+.pn-editor .pn-check input {
   flex: none;
   width: auto;
   margin: 0;
+}
+
+/* Tags can have any length. */
+.pn-checks-tags .pn-check {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.pn-filter {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  max-height: calc(100% - 30px);
+}
+
+.pn-filter-bar {
+  display: flex;
+  gap: 6px;
+}
+
+.pn-filter-bar button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pn-editor .pn-filter-bar button[data-active="true"] {
+  border-color: var(--pn-text);
+}
+
+.pn-filter-bar button span {
+  color: var(--pn-muted);
+}
+
+.pn-filter-options {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-sizing: border-box;
+  width: 320px;
+  padding: 14px;
+  overflow-y: auto;
+  background: var(--pn-surface);
+  border: 1px solid var(--pn-border);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 25%);
+}
+
+.pn-filter-hide {
+  flex: none;
+  padding-top: 12px;
+  border-top: 1px solid var(--pn-border);
+}
+
+.pn-faded {
+  opacity: 0.2;
+}
+
+/* React Flow sets the visibility of nodes and labels itself. */
+.pn-hidden,
+.pn-hidden * {
+  visibility: hidden !important;
 }
 
 .pn-tags {

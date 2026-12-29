@@ -30,11 +30,11 @@ Features and functionality may change frequently, and stability is not guarantee
     <li><b>Rich content:</b> Markdown, tags, custom properties and images on every node ✅</li>
     <li><b>Status:</b> mark nodes as idea, planned, approved, finished, bugged and more, with colors and icons that stand out ✅</li>
     <li><b>Search:</b> find nodes and connections quickly ✅</li>
+    <li><b>Filter:</b> show only nodes with certain types, statuses, tags or properties ✅</li>
     <li><b>Undo and redo:</b> for every change to a project ✅</li>
     <li><b>Appearance:</b> light and dark theme, six color themes for nodes, adjustable thickness of connections ✅</li>
     <li><b>Open file format:</b> projects are normal folders with a readable, <a href="docs/FILE_FORMAT.md">documented</a> JSON file ✅</li>
     <li><b>Export:</b> save a project as PNG or SVG ✅</li>
-    <li><b>Filters:</b> keep an overview of large projects ✴️</li>
     <li><b>Tables and files:</b> keep tables, XML, Lua and other files directly in the nodes ✴️</li>
     <li><b>Formulas:</b> write mathematical formulas and calculate with the values of nodes ✴️</li>
     <li><b>Team server:</b> work on projects together in the browser over the local network ✴️</li>
@@ -107,6 +107,7 @@ Features and functionality may change frequently, and stability is not guarantee
     <li><b>Edit:</b> select a node or a connection and change it in the panel on the right.</li>
     <li><b>Set a status:</b> tick it in the panel. This also works for several selected nodes. The status is added as a tag, so you can search for it.</li>
     <li><b>Add images:</b> use the button in the panel, or drag image files onto a node. The first image is shown on the node.</li>
+    <li><b>Filter:</b> open the filter in the top right corner of the canvas and tick what you want to see. Other nodes are faded, or hidden on request. Export always contains the whole project.</li>
     <li><b>Save:</b> choose a folder for the project. Each project needs its own folder.</li>
     <li><b>Export:</b> save the whole project as a PNG or SVG image.</li>
 </ol>

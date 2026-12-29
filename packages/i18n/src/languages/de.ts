@@ -64,6 +64,15 @@ export const de: Messages = {
     results: "Suchergebnisse",
     noResults: "Nichts gefunden",
   },
+  filter: {
+    title: "Filter",
+    matches: (count, total) => `${count} von ${total}`,
+    property: "Eigenschaft",
+    any: "Beliebig",
+    valueContains: "Wert enthält",
+    hideOthers: "Andere Knoten ausblenden",
+    clear: "Filter zurücksetzen",
+  },
   inspector: {
     title: "Details",
     hint: "Wähle einen Knoten oder eine Verbindung aus, um sie zu bearbeiten.",

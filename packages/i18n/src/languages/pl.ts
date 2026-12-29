@@ -60,6 +60,15 @@ export const pl: Messages = {
     "located-in": "znajduje się w",
   },
   search: { label: "Szukaj", results: "Wyniki wyszukiwania", noResults: "Nic nie znaleziono" },
+  filter: {
+    title: "Filtr",
+    matches: (count, total) => `${count} z ${total}`,
+    property: "Właściwość",
+    any: "Dowolna",
+    valueContains: "Wartość zawiera",
+    hideOthers: "Ukryj pozostałe węzły",
+    clear: "Wyczyść filtr",
+  },
   inspector: {
     title: "Szczegóły",
     hint: "Wybierz węzeł lub połączenie, aby je edytować.",

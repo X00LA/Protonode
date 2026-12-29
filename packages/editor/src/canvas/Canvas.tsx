@@ -21,6 +21,8 @@ import {
 } from "@xyflow/react";
 import "@xyflow/react/style.css";
 import { useEffect, useState } from "react";
+import { FilterPanel } from "../filter/FilterPanel.tsx";
+import { useNodeFilter } from "../filter/useNodeFilter.ts";
 import { useMessages } from "../i18n/messages.tsx";
 import { dropFiles } from "../images/dropFiles.ts";
 import { nodeColor } from "../settings/nodeColors.ts";
@@ -49,6 +51,8 @@ export function Canvas({ project, connectionType, connectionWidth, snapToGrid, o
   const messages = useMessages();
   const [nodes, setNodes, onNodesChange] = useNodesState(project.nodes.map(toFlowNode));
   const [edges, setEdges, onEdgesChange] = useEdgesState<Edge>([]);
+  const filter = useNodeFilter(project);
+  const shown = filter.apply(nodes, edges);
   // In an empty project, React Flow would wait and make the view jump when the first node is added.
   const [fitViewOnOpen] = useState(project.nodes.length > 0);
 
@@ -77,8 +81,8 @@ export function Canvas({ project, connectionType, connectionWidth, snapToGrid, o
       )}
     >
       <ReactFlow
-        nodes={nodes}
-        edges={edges}
+        nodes={shown.nodes}
+        edges={shown.edges}
         nodeTypes={nodeTypes}
         onNodesChange={handleNodesChange}
         onEdgesChange={onEdgesChange}
@@ -112,7 +116,13 @@ export function Canvas({ project, connectionType, connectionWidth, snapToGrid, o
           bgColor="transparent"
         />
         <Controls />
-        <MiniMap<FlowNode> pannable zoomable nodeColor={({ data }) => nodeColor(data.node.type)} />
+        <MiniMap<FlowNode>
+          pannable
+          zoomable
+          nodeColor={({ data }) => nodeColor(data.node.type)}
+          nodeClassName={({ className }) => className ?? ""}
+        />
+        <FilterPanel project={project} state={filter} />
       </ReactFlow>
     </main>
   );

@@ -60,6 +60,15 @@ export const es: Messages = {
     "located-in": "se encuentra en",
   },
   search: { label: "Buscar", results: "Resultados de la búsqueda", noResults: "Sin resultados" },
+  filter: {
+    title: "Filtro",
+    matches: (count, total) => `${count} de ${total}`,
+    property: "Propiedad",
+    any: "Cualquiera",
+    valueContains: "El valor contiene",
+    hideOthers: "Ocultar los demás nodos",
+    clear: "Quitar el filtro",
+  },
   inspector: {
     title: "Detalles",
     hint: "Selecciona un nodo o una conexión para editarlo.",

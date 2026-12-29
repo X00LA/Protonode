@@ -26,7 +26,7 @@ packages/core/src/
   appearance/    Available languages and themes
   model/         Project, nodes, their status, connections and functions to create them
   operations/    All possible changes, and undo/redo
-  search/        Search in nodes and connections
+  search/        Search in nodes and connections, filter for nodes
   format/        Reading and writing project files
   storage/       Interface for loading and saving
 packages/i18n/src/
@@ -41,6 +41,7 @@ packages/editor/src/
   dialog/        Frame for all dialogs
   inspector/     Side panel to edit the selected node or connection
   search/        Search field
+  filter/        Filter panel, and which nodes are faded or hidden
   status/        Colors and icons for the status of nodes
   markdown/      Formatted display of Markdown
   settings/      Settings dialog, themes and node colors

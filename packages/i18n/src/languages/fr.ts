@@ -60,6 +60,15 @@ export const fr: Messages = {
     "located-in": "se trouve dans",
   },
   search: { label: "Rechercher", results: "Résultats de la recherche", noResults: "Aucun résultat" },
+  filter: {
+    title: "Filtre",
+    matches: (count, total) => `${count} sur ${total}`,
+    property: "Propriété",
+    any: "Toutes",
+    valueContains: "La valeur contient",
+    hideOthers: "Masquer les autres nœuds",
+    clear: "Effacer le filtre",
+  },
   inspector: {
     title: "Détails",
     hint: "Sélectionnez un nœud ou une liaison pour le modifier.",

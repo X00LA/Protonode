@@ -61,6 +61,15 @@ export const zh: Messages = {
     "located-in": "位于",
   },
   search: { label: "搜索", results: "搜索结果", noResults: "未找到结果" },
+  filter: {
+    title: "筛选",
+    matches: (count, total) => `${count} / ${total}`,
+    property: "属性",
+    any: "任意",
+    valueContains: "值包含",
+    hideOthers: "隐藏其他节点",
+    clear: "清除筛选",
+  },
   inspector: {
     title: "详细信息",
     hint: "选择一个节点或连接进行编辑。",

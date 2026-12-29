@@ -60,6 +60,15 @@ export const ko: Messages = {
     "located-in": "위치함",
   },
   search: { label: "검색", results: "검색 결과", noResults: "결과 없음" },
+  filter: {
+    title: "필터",
+    matches: (count, total) => `${total}개 중 ${count}개`,
+    property: "속성",
+    any: "모두",
+    valueContains: "값에 포함된 텍스트",
+    hideOthers: "다른 노드 숨기기",
+    clear: "필터 지우기",
+  },
   inspector: {
     title: "세부 정보",
     hint: "편집할 노드나 연결을 선택하세요.",

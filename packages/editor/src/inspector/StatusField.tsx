@@ -23,7 +23,7 @@ export function StatusField({ nodes, onChange }: StatusFieldProps) {
   const checkbox = (status: NodeStatus) => {
     const count = nodes.filter((node) => statusesOf(node).includes(status)).length;
     return (
-      <label key={status} className="pn-status">
+      <label key={status} className="pn-check">
         <input
           type="checkbox"
           name={status}
@@ -54,11 +54,11 @@ export function StatusField({ nodes, onChange }: StatusFieldProps) {
     <>
       <fieldset className="pn-field">
         <legend className="pn-field-label">{messages.stage}</legend>
-        <div className="pn-statuses">{NODE_STAGES.map(checkbox)}</div>
+        <div className="pn-checks">{NODE_STAGES.map(checkbox)}</div>
       </fieldset>
       <fieldset className="pn-field">
         <legend className="pn-field-label">{messages.flags}</legend>
-        <div className="pn-statuses">{NODE_FLAGS.map(checkbox)}</div>
+        <div className="pn-checks">{NODE_FLAGS.map(checkbox)}</div>
       </fieldset>
     </>
   );

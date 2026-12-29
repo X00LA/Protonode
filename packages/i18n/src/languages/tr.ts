@@ -60,6 +60,15 @@ export const tr: Messages = {
     "located-in": "içinde bulunur",
   },
   search: { label: "Ara", results: "Arama sonuçları", noResults: "Sonuç bulunamadı" },
+  filter: {
+    title: "Filtre",
+    matches: (count, total) => `${count} / ${total}`,
+    property: "Özellik",
+    any: "Herhangi biri",
+    valueContains: "Değer şunu içerir",
+    hideOthers: "Diğer düğümleri gizle",
+    clear: "Filtreyi temizle",
+  },
   inspector: {
     title: "Ayrıntılar",
     hint: "Düzenlemek için bir düğüm veya bağlantı seçin.",

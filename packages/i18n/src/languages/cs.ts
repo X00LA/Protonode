@@ -60,6 +60,15 @@ export const cs: Messages = {
     "located-in": "nachází se v",
   },
   search: { label: "Hledat", results: "Výsledky hledání", noResults: "Nic nenalezeno" },
+  filter: {
+    title: "Filtr",
+    matches: (count, total) => `${count} z ${total}`,
+    property: "Vlastnost",
+    any: "Libovolná",
+    valueContains: "Hodnota obsahuje",
+    hideOthers: "Skrýt ostatní uzly",
+    clear: "Zrušit filtr",
+  },
   inspector: {
     title: "Podrobnosti",
     hint: "Vyberte uzel nebo spojení, které chcete upravit.",
