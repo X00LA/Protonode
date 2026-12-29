@@ -4,8 +4,10 @@ import {
   createId,
   createProject,
   imagesInHistory,
+  packProject,
   redo,
   undo,
+  unpackProject,
   type Operation,
   type Project,
   type ProjectStorage,
@@ -33,7 +35,11 @@ export interface ProjectEditor {
   /** Shows a new project. The images of a template are loaded from `templateLocation`. */
   create(project: Project, templateLocation?: string): Promise<void>;
   open(): Promise<void>;
+  /** Shows a project from a single file. It has to be saved to a folder before it can be saved again. */
+  importFile(file: Blob): Promise<void>;
   save(): Promise<void>;
+  /** The whole project with its images in a single file */
+  pack(): Promise<Uint8Array>;
   exportFile(name: string, create: () => Promise<Uint8Array>): Promise<void>;
   dismissError(): void;
   /** Templates of the user. Errors are passed on to the caller. */
@@ -109,6 +115,23 @@ export function useProjectEditor(storage: ProjectStorage): ProjectEditor {
     }
   };
 
+  const showFile = (content: Uint8Array) => {
+    const unpacked = unpackProject(content);
+    const nextImages = createImageStore(null);
+    for (const [name, image] of unpacked.images) nextImages.put(name, image);
+    show(unpacked.project, null, nextImages);
+  };
+
+  useEffect(() => {
+    void withStorage(async () => {
+      const content = await storage.startFile();
+      if (content) showFile(content);
+    }, messages.openFailed);
+  }, []);
+
+  /** Loads images that have not been shown yet. Missing ones are `null`. */
+  const loadContent = (name: string) => images.load(name).then(() => images.read(name), () => null);
+
   return {
     project,
     images,
@@ -151,6 +174,18 @@ export function useProjectEditor(storage: ProjectStorage): ProjectEditor {
         const stored = await storage.open();
         if (stored) show(stored.project, stored.location);
       }, messages.openFailed),
+    importFile: (file) =>
+      withStorage(async () => {
+        if (mayDiscardChanges()) showFile(new Uint8Array(await file.arrayBuffer()));
+      }, messages.openFailed),
+    pack: async () => {
+      const contents = new Map<string, Uint8Array>();
+      for (const name of new Set(project.nodes.flatMap((node) => node.images))) {
+        const content = await loadContent(name);
+        if (content) contents.set(name, content);
+      }
+      return packProject(project, contents);
+    },
     save: () =>
       withStorage(async () => {
         const location = await storage.save(project, saved.location, {
@@ -168,9 +203,7 @@ export function useProjectEditor(storage: ProjectStorage): ProjectEditor {
       list: () => storage.listTemplates(),
       save: (template) => {
         const names = template.nodes.flatMap((node) => node.images);
-        // Loads images that have not been shown yet. Missing ones are left out.
-        const read = (name: string) => images.load(name).then(() => images.read(name), () => null);
-        return storage.saveTemplate(template, { names, read });
+        return storage.saveTemplate(template, { names, read: loadContent });
       },
       remove: (location) => storage.removeTemplate(location),
     },

@@ -1,3 +1,4 @@
+import { ARCHIVE_EXTENSION } from "@protonode/core";
 import { useReactFlow } from "@xyflow/react";
 import { useState } from "react";
 import type { FlowEdge, FlowElement } from "../canvas/flowElements.ts";
@@ -7,23 +8,26 @@ import type { ProjectEditor } from "../state/useProjectEditor.ts";
 import { createPng } from "./createPng.ts";
 import { createSvg } from "./createSvg.ts";
 
-const FORMATS = ["png", "svg"] as const;
+const IMAGE_FORMATS = ["png", "svg"] as const;
+type Format = (typeof IMAGE_FORMATS)[number] | "project";
 
 export interface ExportDialogProps {
   editor: ProjectEditor;
-  /** Name of the file without extension */
-  name: string;
+  /** Name for images, without extension */
+  diagramName: string;
+  /** Then there is nothing to show in an image. */
+  isDiagramEmpty: boolean;
   onClose(): void;
 }
 
-/** Saves the open diagram as an image. */
-export function ExportDialog({ editor, name, onClose }: ExportDialogProps) {
+/** Saves the open diagram as an image, or the whole project in one file. */
+export function ExportDialog({ editor, diagramName, isDiagramEmpty, onClose }: ExportDialogProps) {
   const messages = useMessages().export;
   const { getNodes, getEdges } = useReactFlow<FlowElement, FlowEdge>();
-  const [format, setFormat] = useState<(typeof FORMATS)[number]>("png");
+  const [format, setFormat] = useState<Format>(isDiagramEmpty ? "project" : "png");
   const [isTransparent, setIsTransparent] = useState(false);
 
-  const createFile = async () => {
+  const createImage = async () => {
     const canvas = document.querySelector(".pn-canvas");
     if (!canvas) throw new Error("Missing canvas");
     const svg = await createSvg({
@@ -50,7 +54,11 @@ export function ExportDialog({ editor, name, onClose }: ExportDialogProps) {
             type="button"
             className="pn-primary"
             onClick={() => {
-              void editor.exportFile(`${name}.${format}`, createFile);
+              if (format === "project") {
+                void editor.exportFile(`${editor.project.name}${ARCHIVE_EXTENSION}`, editor.pack);
+              } else {
+                void editor.exportFile(`${diagramName}.${format}`, createImage);
+              }
               close();
             }}
           >
@@ -62,17 +70,18 @@ export function ExportDialog({ editor, name, onClose }: ExportDialogProps) {
       <fieldset className="pn-field">
         <legend className="pn-field-label">{messages.format}</legend>
         <div className="pn-choices">
-          {FORMATS.map((option) => (
-            <label key={option} className="pn-choice">
+          {[...IMAGE_FORMATS, "project" as const].map((option) => (
+            <label key={option} className={`pn-choice ${option === "project" ? "pn-choice-row" : ""}`}>
               <input
                 type="radio"
                 name="format"
                 value={option}
                 checked={format === option}
+                disabled={isDiagramEmpty && option !== "project"}
                 onChange={() => setFormat(option)}
               />
               <span>
-                <strong>{option.toUpperCase()}</strong>
+                <strong>{option === "project" ? messages.project : option.toUpperCase()}</strong>
                 <br />
                 {messages.formats[option]}
               </span>
@@ -80,15 +89,17 @@ export function ExportDialog({ editor, name, onClose }: ExportDialogProps) {
           ))}
         </div>
       </fieldset>
-      <label className="pn-choice">
-        <input
-          type="checkbox"
-          name="transparent"
-          checked={isTransparent}
-          onChange={(event) => setIsTransparent(event.target.checked)}
-        />
-        {messages.transparentBackground}
-      </label>
+      {format !== "project" && (
+        <label className="pn-choice">
+          <input
+            type="checkbox"
+            name="transparent"
+            checked={isTransparent}
+            onChange={(event) => setIsTransparent(event.target.checked)}
+          />
+          {messages.transparentBackground}
+        </label>
+      )}
     </Dialog>
   );
 }

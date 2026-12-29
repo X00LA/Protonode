@@ -5,6 +5,7 @@ export const nl: Messages = {
     new: "Nieuw",
     open: "Openen",
     save: "Opslaan",
+    import: "Importeren",
     export: "Exporteren",
     undo: "Ongedaan maken",
     redo: "Opnieuw",
@@ -251,11 +252,14 @@ export const nl: Messages = {
     label: "Label",
   },
   export: {
-    title: "Als afbeelding exporteren",
+    title: "Exporteren",
+    project: "Project (.protonode)",
     format: "Formaat",
     formats: {
       png: "Afbeelding met vaste grootte, bijvoorbeeld voor chats en documenten",
       svg: "Vectorafbeelding, scherp op elk formaat",
+      project:
+        "Het hele project met de afbeeldingen in één bestand, om te delen of als reservekopie. Eerdere versies zijn niet inbegrepen.",
     },
     transparentBackground: "Transparante achtergrond",
     start: "Exporteren",

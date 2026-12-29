@@ -5,6 +5,7 @@ export const ko: Messages = {
     new: "새로 만들기",
     open: "열기",
     save: "저장",
+    import: "가져오기",
     export: "내보내기",
     undo: "실행 취소",
     redo: "다시 실행",
@@ -250,11 +251,14 @@ export const ko: Messages = {
     label: "레이블",
   },
   export: {
-    title: "이미지로 내보내기",
+    title: "내보내기",
+    project: "프로젝트 (.protonode)",
     format: "형식",
     formats: {
       png: "고정 크기 이미지, 예: 채팅 및 문서용",
       svg: "어떤 크기에서도 선명한 벡터 그래픽",
+      project:
+        "이미지를 포함한 전체 프로젝트를 한 파일로 저장합니다. 공유하거나 백업할 때 사용하세요. 이전 버전은 포함되지 않습니다.",
     },
     transparentBackground: "투명한 배경",
     start: "내보내기",

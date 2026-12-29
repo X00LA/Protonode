@@ -31,6 +31,7 @@ export function createDesktopStorage(bridge: DesktopBridge): ProjectStorage {
       const file = await bridge.openProject().catch(rethrowReadable);
       return file && { project: parseProject(file.content), location: file.location };
     },
+    startFile: () => bridge.startFile().catch(rethrowReadable),
     loadImage: (name, location) => bridge.loadImage(name, location),
     async save(project, location, images) {
       try {

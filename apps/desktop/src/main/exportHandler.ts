@@ -1,9 +1,14 @@
+import { ARCHIVE_EXTENSION } from "@protonode/core";
 import { BrowserWindow, dialog, ipcMain } from "electron";
 import { writeFile } from "node:fs/promises";
 import { extname } from "node:path";
 import { CHANNELS } from "../shared/desktopBridge.ts";
 
-const EXPORT_FORMATS: Readonly<Record<string, string>> = { ".png": "PNG", ".svg": "SVG" };
+const EXPORT_FORMATS: Readonly<Record<string, string>> = {
+  ".png": "PNG",
+  ".svg": "SVG",
+  [ARCHIVE_EXTENSION]: "Protonode",
+};
 
 export function registerExportHandler(): void {
   ipcMain.handle(CHANNELS.exportFile, async (event, name: unknown, content: unknown) => {

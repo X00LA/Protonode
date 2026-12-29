@@ -5,6 +5,7 @@ export const cs: Messages = {
     new: "Nový",
     open: "Otevřít",
     save: "Uložit",
+    import: "Importovat",
     export: "Exportovat",
     undo: "Zpět",
     redo: "Znovu",
@@ -250,11 +251,14 @@ export const cs: Messages = {
     label: "Popisek",
   },
   export: {
-    title: "Exportovat jako obrázek",
+    title: "Exportovat",
+    project: "Projekt (.protonode)",
     format: "Formát",
     formats: {
       png: "Obrázek s pevnou velikostí, například do chatů a dokumentů",
       svg: "Vektorová grafika, ostrá v každé velikosti",
+      project:
+        "Celý projekt s obrázky v jednom souboru, ke sdílení nebo jako záloha. Dřívější verze nejsou zahrnuty.",
     },
     transparentBackground: "Průhledné pozadí",
     start: "Exportovat",

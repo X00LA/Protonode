@@ -1,5 +1,6 @@
 export * from "./appearance/appearance.ts";
 export * from "./diagrams/diagrams.ts";
+export * from "./format/projectArchive.ts";
 export * from "./format/projectFile.ts";
 export * from "./groups/groups.ts";
 export * from "./model/factories.ts";

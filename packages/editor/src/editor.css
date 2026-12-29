@@ -100,7 +100,7 @@
   min-width: min-content;
 }
 
-.pn-theme-switch svg {
+.pn-icon-button svg {
   display: block;
 }
 
@@ -803,6 +803,10 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
   gap: 6px;
+}
+
+.pn-choice-row {
+  grid-column: 1 / -1;
 }
 
 .pn-choices-short {

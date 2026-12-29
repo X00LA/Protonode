@@ -79,7 +79,7 @@ Goal: keep a concept with hundreds of nodes manageable.
 - [x] Groups of nodes that can be moved together and collapsed
 - [x] Nested diagrams
 - [x] Version history with restore
-- [ ] Share a project as a single file
+- [x] Share a project as a single file
 - [ ] Import and export of further formats (e.g. JSON Canvas, Mermaid, Markdown)
 - [x] Light and dark theme, color themes for nodes
 - [x] Adjustable thickness of connections

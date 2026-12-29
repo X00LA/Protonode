@@ -1,6 +1,7 @@
 import type { SearchResult, Theme } from "@protonode/core";
 import { useMessages } from "../i18n/messages.tsx";
 import { SearchBox } from "../search/SearchBox.tsx";
+import { ImportButton } from "../import/ImportButton.tsx";
 import { useIsDark } from "../settings/useIsDark.ts";
 import { useTypes } from "../types/projectTypes.tsx";
 import type { ProjectEditor } from "../state/useProjectEditor.ts";
@@ -11,7 +12,7 @@ export interface ToolbarProps {
   onConnectionTypeChange(type: string): void;
   theme: Theme;
   onThemeChange(theme: Theme): void;
-  /** The open diagram contains something that can be exported. */
+  /** The project contains something that can be exported. */
   canExport: boolean;
   onReveal(result: SearchResult): void;
   onNew(): void;
@@ -49,16 +50,33 @@ export function Toolbar(props: ToolbarProps) {
         <button type="button" onClick={onOpenVersions}>
           {messages.versions.title}
         </button>
+        <ImportButton onImport={editor.importFile} />
         <button type="button" onClick={onOpenExport} disabled={!canExport}>
           {messages.toolbar.export}
         </button>
       </div>
       <div className="pn-toolbar-group">
-        <button type="button" aria-keyshortcuts="Control+Z" onClick={editor.undo} disabled={!editor.canUndo}>
-          {messages.toolbar.undo}
+        <button
+          type="button"
+          className="pn-icon-button"
+          aria-keyshortcuts="Control+Z"
+          aria-label={messages.toolbar.undo}
+          title={messages.toolbar.undo}
+          onClick={editor.undo}
+          disabled={!editor.canUndo}
+        >
+          <ToolbarIcon path="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3" />
         </button>
-        <button type="button" aria-keyshortcuts="Control+Y" onClick={editor.redo} disabled={!editor.canRedo}>
-          {messages.toolbar.redo}
+        <button
+          type="button"
+          className="pn-icon-button"
+          aria-keyshortcuts="Control+Y"
+          aria-label={messages.toolbar.redo}
+          title={messages.toolbar.redo}
+          onClick={editor.redo}
+          disabled={!editor.canRedo}
+        >
+          <ToolbarIcon path="M15 14l5-5-5-5M20 9H10a6 6 0 0 0 0 12h3" />
         </button>
       </div>
       <label className="pn-toolbar-group">
@@ -85,6 +103,14 @@ export function Toolbar(props: ToolbarProps) {
   );
 }
 
+function ToolbarIcon({ path }: { path: string }) {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+      <path d={path} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 function ThemeSwitch({ theme, onChange }: { theme: Theme; onChange(theme: Theme): void }) {
   const messages = useMessages().toolbar;
   const isDark = useIsDark(theme);
@@ -93,7 +119,7 @@ function ThemeSwitch({ theme, onChange }: { theme: Theme; onChange(theme: Theme)
   return (
     <button
       type="button"
-      className="pn-theme-switch"
+      className="pn-icon-button"
       aria-label={label}
       title={label}
       onClick={() => onChange(isDark ? "light" : "dark")}

@@ -5,6 +5,7 @@ export const ja: Messages = {
     new: "新規",
     open: "開く",
     save: "保存",
+    import: "インポート",
     export: "エクスポート",
     undo: "元に戻す",
     redo: "やり直す",
@@ -250,11 +251,14 @@ export const ja: Messages = {
     label: "ラベル",
   },
   export: {
-    title: "画像としてエクスポート",
+    title: "エクスポート",
+    project: "プロジェクト (.protonode)",
     format: "形式",
     formats: {
       png: "固定サイズの画像。チャットや文書などに",
       svg: "どのサイズでも鮮明なベクター画像",
+      project:
+        "画像を含むプロジェクト全体を 1 つのファイルにまとめます。共有やバックアップに使えます。以前のバージョンは含まれません。",
     },
     transparentBackground: "背景を透明にする",
     start: "エクスポート",

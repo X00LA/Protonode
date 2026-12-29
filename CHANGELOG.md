@@ -9,9 +9,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Added
 
 - **Version history:** every time a project is saved, Protonode keeps a version of it. Look at the differences to the open project, give important versions a name and restore any of them. Restoring can be undone
+- **Projects in a single file:** export a whole project with its images as a `.protonode` file to share it or as a backup. Import such files with the new button or by dropping them into the window, or open them directly with Protonode. Zipped project folders can be imported as well
 
 ### Changed
 
+- Undo and redo are symbols in the toolbar, so that it needs less space
 - Images of deleted nodes stay in the project folder as long as a version needs them
 
 ## [0.3.0] - 2026-12-29

@@ -4,6 +4,7 @@ export const en = {
     new: "New",
     open: "Open",
     save: "Save",
+    import: "Import",
     export: "Export",
     undo: "Undo",
     redo: "Redo",
@@ -255,11 +256,14 @@ export const en = {
     label: "Label",
   },
   export: {
-    title: "Export as image",
+    title: "Export",
+    project: "Project (.protonode)",
     format: "Format",
     formats: {
       png: "Image with fixed size, for example for chats and documents",
       svg: "Vector graphic that stays sharp at any size",
+      project:
+        "The whole project with its images in one file, to share it or as a backup. Earlier versions are not included.",
     },
     transparentBackground: "Transparent background",
     start: "Export",

@@ -6,6 +6,7 @@ export const zh: Messages = {
     new: "新建",
     open: "打开",
     save: "保存",
+    import: "导入",
     export: "导出",
     undo: "撤销",
     redo: "重做",
@@ -251,11 +252,14 @@ export const zh: Messages = {
     label: "文字",
   },
   export: {
-    title: "导出为图片",
+    title: "导出",
+    project: "项目 (.protonode)",
     format: "格式",
     formats: {
       png: "固定尺寸的图片，例如用于聊天和文档",
       svg: "矢量图，任何尺寸都保持清晰",
+      project:
+        "将整个项目及其图片保存为一个文件，用于分享或备份。不包含以前的版本。",
     },
     transparentBackground: "透明背景",
     start: "导出",

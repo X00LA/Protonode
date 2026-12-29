@@ -23,6 +23,9 @@ export interface ProjectStorage {
   /** Lets the user choose a project. Returns `null` if they cancel. */
   open(): Promise<StoredProject | null>;
 
+  /** Content of the project file (`.protonode`) that the app was opened with, if any. It is only returned once. */
+  startFile(): Promise<Uint8Array | null>;
+
   /** Loads an image of a stored project. */
   loadImage(name: string, location: string): Promise<Uint8Array<ArrayBuffer>>;
 

@@ -5,6 +5,7 @@ export const pl: Messages = {
     new: "Nowy",
     open: "Otwórz",
     save: "Zapisz",
+    import: "Importuj",
     export: "Eksportuj",
     undo: "Cofnij",
     redo: "Ponów",
@@ -250,11 +251,14 @@ export const pl: Messages = {
     label: "Etykieta",
   },
   export: {
-    title: "Eksportuj jako obraz",
+    title: "Eksportuj",
+    project: "Projekt (.protonode)",
     format: "Format",
     formats: {
       png: "Obraz o stałym rozmiarze, na przykład do czatów i dokumentów",
       svg: "Grafika wektorowa, ostra w każdym rozmiarze",
+      project:
+        "Cały projekt z obrazami w jednym pliku, do udostępnienia lub jako kopia zapasowa. Wcześniejsze wersje nie są dołączone.",
     },
     transparentBackground: "Przezroczyste tło",
     start: "Eksportuj",

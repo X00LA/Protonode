@@ -4,6 +4,8 @@ import type { Appearance, ProjectVersion } from "@protonode/core";
 export interface DesktopBridge {
   /** Lets the user choose a project folder. Returns `null` if they cancel. */
   openProject(): Promise<{ content: string; location: string } | null>;
+  /** Content of the project file (`.protonode`) that the app was opened with, if any. It is only returned once. */
+  startFile(): Promise<Uint8Array | null>;
   /** Lets the user choose a folder for a new project. Returns `null` if they cancel. */
   chooseProjectFolder(): Promise<string | null>;
   /**
@@ -34,6 +36,7 @@ export interface DesktopBridge {
 
 export const CHANNELS = {
   openProject: "project:open",
+  startFile: "project:start-file",
   chooseProjectFolder: "project:choose-folder",
   saveProject: "project:save",
   listVersions: "project:list-versions",

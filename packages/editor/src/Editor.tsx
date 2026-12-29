@@ -17,6 +17,7 @@ import { useNodeFilter } from "./filter/useNodeFilter.ts";
 import { useGrouping } from "./groups/useGrouping.ts";
 import { MessagesProvider, systemLanguage, useMessages } from "./i18n/messages.tsx";
 import { ImagesContext } from "./images/ProjectImage.tsx";
+import { useProjectDrop } from "./import/useProjectDrop.ts";
 import { Inspector } from "./inspector/Inspector.tsx";
 import { SettingsDialog } from "./settings/SettingsDialog.tsx";
 import { settingsStyle, useSettings, type Settings } from "./settings/useSettings.ts";
@@ -114,6 +115,7 @@ function ProjectView({ editor: projectEditor, settings, onSettingsChange }: Proj
   const [areSettingsOpen, setAreSettingsOpen] = useState(false);
   const { getNodes } = useReactFlow();
   const { addGroup, groupNodes } = useGrouping(contents, diagram, editor.change);
+  useProjectDrop(editor.importFile);
   const openNew = () => setIsNewOpen(true);
   useShortcuts(editor, {
     onNew: openNew,
@@ -128,7 +130,9 @@ function ProjectView({ editor: projectEditor, settings, onSettingsChange }: Proj
         onConnectionTypeChange={setConnectionType}
         theme={settings.theme}
         onThemeChange={(theme) => onSettingsChange({ theme })}
-        canExport={contents.nodes.length + contents.groups.length > 0}
+        canExport={[project.nodes, project.groups, project.nodeTypes, project.connectionTypes].some(
+          (list) => list.length > 0,
+        )}
         onReveal={reveal}
         onNew={openNew}
         onOpenVersions={() => setAreVersionsOpen(true)}
@@ -180,10 +184,14 @@ function ProjectView({ editor: projectEditor, settings, onSettingsChange }: Proj
         <TypesDialog project={editor.project} onChange={editor.change} onClose={() => setAreTypesOpen(false)} />
       )}
       {areVersionsOpen && <VersionsDialog editor={projectEditor} onClose={() => setAreVersionsOpen(false)} />}
-      {isExportOpen && <ExportDialog
+      {isExportOpen && (
+        <ExportDialog
           editor={editor}
-          name={diagramPath(project, diagram).at(-1)?.name || project.name}
-          onClose={() => setIsExportOpen(false)} />}
+          diagramName={diagramPath(project, diagram).at(-1)?.name || project.name}
+          isDiagramEmpty={contents.nodes.length + contents.groups.length === 0}
+          onClose={() => setIsExportOpen(false)}
+        />
+      )}
       {areSettingsOpen && (
         <SettingsDialog
           settings={settings}

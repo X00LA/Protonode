@@ -29,7 +29,7 @@ packages/core/src/
   groups/        Which nodes belong to a group when something is moved or resized
   operations/    All possible changes, and undo/redo
   search/        Search in nodes, groups and connections, filter for nodes
-  format/        Reading and writing project files
+  format/        Reading and writing project files, also as a single file
   storage/       Interface for loading and saving
   versions/      Which versions are kept, and what is different between two of them
 packages/i18n/src/
@@ -42,7 +42,8 @@ packages/editor/src/
   diagrams/      Opening diagrams, and the path to the open one
   groups/        Display of groups, and functions to create them
   images/        Images of the open project
-  export/        Export as PNG and SVG
+  export/        Dialog for the export, and export as PNG and SVG
+  import/        Import of project files with a button or by drag and drop
   dialog/        Frame for all dialogs
   inspector/     Side panel to edit the selected node, group or connection
   templates/     Built-in templates, and the dialog for new projects
@@ -79,6 +80,8 @@ Tests are in the `test` folder of each part. On every push to GitHub, `.github/w
 ## Project files
 
 A project is a folder. It contains `protonode.json`, the images as separate files and earlier versions of the project. All details are in [FILE_FORMAT.md](FILE_FORMAT.md).
+
+For sharing, `packages/core/src/format/projectArchive.ts` packs the contents of such a folder into a single file without earlier versions. The editor treats an imported file like a new project: it has no folder until it is saved.
 
 A version is a complete copy of the project file. This needs more space than storing only the changes, but every version can be opened on its own, even if others are damaged. `versionsToRemove` decides which ones are deleted. Restoring a version is the operation `replaceContents`, so it can be undone.
 

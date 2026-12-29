@@ -16,12 +16,29 @@ add_to_menu() {
 Type=Application
 Name=Protonode
 Comment=Plan games and fictional worlds with nodes and connections
-Exec=sh "$folder/start.sh"
+Exec=sh "$folder/start.sh" %f
 Icon=$folder/app/icon.png
 Terminal=false
 Categories=Development;
 StartupWMClass=protonode
+MimeType=application/x-protonode;
 ENTRY
+
+  # Tells the desktop that Protonode opens files with the extension .protonode.
+  types=${XDG_DATA_HOME:-$HOME/.local/share}/mime
+  mkdir -p "$types/packages" &&
+    cat > "$types/packages/protonode.xml" <<TYPE
+<?xml version="1.0" encoding="UTF-8"?>
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/x-protonode">
+    <comment>Protonode project</comment>
+    <sub-class-of type="application/zip"/>
+    <glob pattern="*.protonode"/>
+  </mime-type>
+</mime-info>
+TYPE
+  update-mime-database "$types" > /dev/null 2>&1
+  update-desktop-database "$menu" > /dev/null 2>&1
 }
 add_to_menu
 

@@ -5,6 +5,7 @@ export const tr: Messages = {
     new: "Yeni",
     open: "Aç",
     save: "Kaydet",
+    import: "İçe aktar",
     export: "Dışa aktar",
     undo: "Geri al",
     redo: "Yinele",
@@ -251,11 +252,14 @@ export const tr: Messages = {
     label: "Yazı",
   },
   export: {
-    title: "Görsel olarak dışa aktar",
+    title: "Dışa aktar",
+    project: "Proje (.protonode)",
     format: "Biçim",
     formats: {
       png: "Sabit boyutlu görsel, örneğin sohbetler ve belgeler için",
       svg: "Her boyutta net kalan vektör grafiği",
+      project:
+        "Görselleriyle birlikte tüm proje tek dosyada; paylaşmak veya yedeklemek için. Önceki sürümler dahil değildir.",
     },
     transparentBackground: "Saydam arka plan",
     start: "Dışa aktar",

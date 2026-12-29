@@ -5,6 +5,7 @@ export const it: Messages = {
     new: "Nuovo",
     open: "Apri",
     save: "Salva",
+    import: "Importa",
     export: "Esporta",
     undo: "Annulla",
     redo: "Ripeti",
@@ -251,11 +252,14 @@ export const it: Messages = {
     label: "Testo",
   },
   export: {
-    title: "Esporta come immagine",
+    title: "Esporta",
+    project: "Progetto (.protonode)",
     format: "Formato",
     formats: {
       png: "Immagine di dimensione fissa, ad esempio per chat e documenti",
       svg: "Grafica vettoriale, nitida a qualsiasi dimensione",
+      project:
+        "L’intero progetto con le sue immagini in un unico file, da condividere o come copia di sicurezza. Le versioni precedenti non sono incluse.",
     },
     transparentBackground: "Sfondo trasparente",
     start: "Esporta",

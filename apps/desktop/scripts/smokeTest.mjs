@@ -1,8 +1,9 @@
-// Starts the finished app, adds a node, undoes that and closes the app again.
+// Opens a project file with the finished app, adds a node, undoes that and closes the app again.
 // Usage: node scripts/smokeTest.mjs <command to start the app> [arguments]
 
+import { strToU8, zipSync } from "fflate";
 import { spawn } from "node:child_process";
-import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
@@ -13,8 +14,14 @@ const [command, ...args] = process.argv.slice(2);
 if (!command) throw new Error("Usage: node scripts/smokeTest.mjs <command> [arguments]");
 
 const userData = await mkdtemp(join(tmpdir(), "protonode-smoke-"));
+const projectFile = join(userData, "my game.protonode");
+await writeFile(projectFile, zipSync({ "protonode.json": strToU8(JSON.stringify(createProject())) }));
 // With port 0, the app chooses a free port and writes it to a file in its data folder.
-const app = spawn(command, [...args, "--remote-debugging-port=0", `--user-data-dir=${userData}`], { stdio: "inherit" });
+const app = spawn(
+  command,
+  [...args, "--remote-debugging-port=0", `--user-data-dir=${userData}`, projectFile],
+  { stdio: "inherit" },
+);
 let exitCode = null;
 app.on("exit", (code, signal) => (exitCode = code ?? signal));
 
@@ -25,10 +32,11 @@ try {
   const hasNodes = (count) => () => run(`document.querySelectorAll(".pn-node").length === ${count}`);
 
   await waitFor("the toolbar", () => run(`document.querySelector(".pn-toolbar") !== null`));
+  await waitFor("the project file", hasNodes(1));
   await click('.pn-palette [data-node-type="character"]');
-  await waitFor("the new node", hasNodes(1));
+  await waitFor("the new node", hasNodes(2));
   await click('.pn-toolbar [aria-keyshortcuts="Control+Z"]');
-  await waitFor("undo", hasNodes(0));
+  await waitFor("undo", hasNodes(1));
   void run("window.close()");
   await waitFor("the app to close", () => exitCode !== null, true);
   if (exitCode !== 0) throw new Error(`The app ended with ${exitCode}`);
@@ -42,6 +50,20 @@ try {
 await sleep(500);
 await rm(userData, { recursive: true, force: true, maxRetries: 5 });
 process.exit();
+
+function createProject() {
+  const hero = {
+    id: "hero",
+    type: "character",
+    name: "Hero",
+    description: "",
+    tags: [],
+    properties: {},
+    images: [],
+    position: { x: 0, y: 0 },
+  };
+  return { formatVersion: 3, id: "test", name: "Test", nodeTypes: [], connectionTypes: [], nodes: [hero], connections: [] };
+}
 
 async function findPage() {
   const [port] = (await readFile(join(userData, "DevToolsActivePort"), "utf8")).split("\n");

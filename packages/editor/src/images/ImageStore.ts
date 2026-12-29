@@ -25,6 +25,11 @@ export class ImageStore {
     return name;
   }
 
+  /** Adds an image of a project that was not opened from the storage. */
+  put(name: string, content: Uint8Array<ArrayBuffer>): void {
+    this.#images.set(name, Promise.resolve(new Blob([content], { type: imageTypeOf(name) })));
+  }
+
   /** Fails if the image is missing in the stored project. */
   load(name: string): Promise<Blob> {
     let image = this.#images.get(name);

@@ -15,6 +15,12 @@ my-game/
 
 `protonode.json` is a JSON file in UTF-8.
 
+## Project in a single file
+
+To share a project, Protonode exports it as a file with the extension `.protonode` (since version 0.4.0). This is a normal ZIP archive with `protonode.json` and the folder `images`. Unpack it with any program to get a project folder.
+
+Protonode also imports ZIP archives in which these files are inside a single folder. It ignores all other files in the archive. Images can have up to 20 MB, and all files together up to 1 GB when unpacked.
+
 ## Example
 
 ```json
