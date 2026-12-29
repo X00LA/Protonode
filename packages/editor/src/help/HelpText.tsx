@@ -1,7 +1,7 @@
 import type { Messages } from "@protonode/i18n";
 import { Fragment } from "react";
 import { useMessages } from "../i18n/messages.tsx";
-import { splitHelpText, type HelpTextPart } from "./helpText.ts";
+import { splitHelpText, type HelpTextPart } from "./splitHelpText.ts";
 
 /** A text of the help. Names of buttons and fields always are as they appear in the interface. */
 export function HelpText({ text }: { text: string }) {

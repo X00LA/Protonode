@@ -1,7 +1,7 @@
 import { applyOperation, createConnection, createNode, type Operation } from "@protonode/core";
 import { MESSAGES } from "@protonode/i18n";
 import { describe, expect, it } from "vitest";
-import { splitHelpText } from "../src/help/helpText.ts";
+import { splitHelpText } from "../src/help/splitHelpText.ts";
 import { TOUR_STEPS, type TourSituation } from "../src/help/tourSteps.ts";
 import { createSampleProject } from "../src/templates/sampleProject.ts";
 
