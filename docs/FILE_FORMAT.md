@@ -21,6 +21,18 @@ To share a project, Protonode exports it as a file with the extension `.protonod
 
 Protonode also imports ZIP archives in which these files are inside a single folder. It ignores all other files in the archive. Images can have up to 20 MB, and all files together up to 1 GB when unpacked.
 
+## Other formats
+
+Only a Protonode file contains everything. These formats are for working with other programs, so do not use them as a backup.
+
+| Format | Export | Import |
+|---|---|---|
+| [JSON Canvas](https://jsoncanvas.org) (`.canvas`) | The open diagram with positions, groups, connections and all texts | Texts, files and links become nodes. The first line of a text is the name, and files are only mentioned by their path |
+| [Mermaid](https://mermaid.js.org) (`.mmd`) | The open diagram with names, groups and connections | Flowcharts. A node belongs to the innermost subgraph around it |
+| Markdown (`.md`) | The whole project. Nodes inside of other nodes have lower headings | Every heading becomes a node, and headings below it are in its diagram. A single main heading is the name of the project |
+
+Imported nodes have the general type, and connections are of the type "is related to" with their text as label. Protonode shows how many elements it had to leave out, for example connections to groups.
+
 ## Example
 
 ```json

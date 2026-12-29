@@ -802,10 +802,6 @@
   gap: 6px;
 }
 
-.pn-choice-row {
-  grid-column: 1 / -1;
-}
-
 .pn-choices-short {
   grid-template-columns: repeat(3, 1fr);
 }

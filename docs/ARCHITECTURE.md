@@ -30,6 +30,7 @@ packages/core/src/
   operations/    All possible changes, and undo/redo
   search/        Search in nodes, groups and connections, filter for nodes
   format/        Reading and writing project files, also as a single file
+  exchange/      Import and export of other formats, and the arrangement of imported nodes
   storage/       Interface for loading and saving
   versions/      Which versions are kept, and what is different between two of them
 packages/i18n/src/

@@ -193,6 +193,7 @@ function ProjectView({ editor: projectEditor, settings, onSettingsChange }: Proj
         <ExportDialog
           editor={editor}
           projectName={projectName}
+          diagram={diagram}
           diagramName={diagramPath(project, diagram).at(-1)?.name || projectName}
           isDiagramEmpty={contents.nodes.length + contents.groups.length === 0}
           onClose={() => setIsExportOpen(false)}

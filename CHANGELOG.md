@@ -10,6 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - **Version history:** every time a project is saved, Protonode keeps a version of it. Look at the differences to the open project, give important versions a name and restore any of them. Restoring can be undone
 - **Project name:** choose it for a new project, or change it in the side panel while nothing is selected. It is shown in the title of the window and used for exported files
+- **Other formats:** export a diagram as JSON Canvas (for example for Obsidian) or Mermaid, and the whole project as a Markdown document. Files in these formats can be imported as new projects. Nodes without positions are arranged automatically
 - **Projects in a single file:** export a whole project with its images as a `.protonode` file to share it or as a backup. Import such files with the new button or by dropping them into the window, or open them directly with Protonode. Zipped project folders can be imported as well
 
 ### Changed

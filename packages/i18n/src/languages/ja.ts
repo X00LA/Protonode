@@ -24,6 +24,8 @@ export const ja: Messages = {
     saveFailed: (reason) => `プロジェクトを保存できませんでした。${reason}`,
     imagesRejected:
       "一部の画像を追加できませんでした。Protonode は 20 MB までの PNG、JPEG、GIF、WebP ファイルに対応しています。",
+    importIncomplete: (count) =>
+      `ファイルの一部は Protonode で表示できません。省略された要素: ${count}`,
     exportFailed: (reason) => `プロジェクトをエクスポートできませんでした。${reason}`,
     dismiss: "閉じる",
   },
@@ -259,6 +261,9 @@ export const ja: Messages = {
     formats: {
       png: "固定サイズの画像。チャットや文書などに",
       svg: "どのサイズでも鮮明なベクター画像",
+      canvas: "開いているダイアグラム。Obsidian などのプログラム用、画像なし",
+      mermaid: "開いているダイアグラムのテキスト形式。GitHub や Wiki などに",
+      markdown: "プロジェクト全体を読むための文書。画像なし",
       project:
         "画像を含むプロジェクト全体を 1 つのファイルにまとめます。共有やバックアップに使えます。以前のバージョンは含まれません。",
     },

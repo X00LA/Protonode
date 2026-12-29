@@ -7,6 +7,9 @@ import { CHANNELS } from "../shared/desktopBridge.ts";
 const EXPORT_FORMATS: Readonly<Record<string, string>> = {
   ".png": "PNG",
   ".svg": "SVG",
+  ".canvas": "JSON Canvas",
+  ".mmd": "Mermaid",
+  ".md": "Markdown",
   [ARCHIVE_EXTENSION]: "Protonode",
 };
 

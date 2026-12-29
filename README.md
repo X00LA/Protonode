@@ -37,6 +37,7 @@ Features and functionality may change frequently, and stability is not guarantee
     <li><b>Filter:</b> show only nodes with certain types, statuses, tags or properties ✅</li>
     <li><b>Undo and redo:</b> for every change to a project ✅</li>
     <li><b>Sharing:</b> pass on a whole project with its images as a single file ✅</li>
+    <li><b>Import and export:</b> PNG, SVG, JSON Canvas (for example for Obsidian), Mermaid and Markdown ✅</li>
     <li><b>Version history:</b> go back to earlier versions of a project at any time ✅</li>
     <li><b>Appearance:</b> light and dark theme, six color themes for nodes, adjustable thickness of connections ✅</li>
     <li><b>Open file format:</b> projects are normal folders with a readable, <a href="docs/FILE_FORMAT.md">documented</a> JSON file ✅</li>
@@ -122,6 +123,7 @@ Features and functionality may change frequently, and stability is not guarantee
     <li><b>Go back to an earlier version:</b> click "Versions". Protonode keeps one every time you save. Older ones are gradually deleted, but never those with a name.</li>
     <li><b>Share a project:</b> click "Export" and choose "Project". The <code>.protonode</code> file contains everything except earlier versions. To open one, click "Import" or drop it into the window, then save it to a folder of its own. On Windows you can also double-click such files after choosing <code>Protonode.exe</code> once with "Open with". On Linux this works after the first start.</li>
     <li><b>Export an image:</b> save the open diagram as PNG or SVG. Collapsed groups stay collapsed.</li>
+    <li><b>Work with other programs:</b> "Export" also offers JSON Canvas, Mermaid and Markdown, and "Import" opens such files as a new project. <a href="docs/FILE_FORMAT.md#other-formats">What is kept</a> depends on the format.</li>
 </ol>
 <p>Language, theme, node colors, snapping and the thickness of connections can be changed in the settings.</p>
 <p><b>Keyboard shortcuts:</b></p>

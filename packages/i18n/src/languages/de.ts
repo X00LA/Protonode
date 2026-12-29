@@ -24,6 +24,8 @@ export const de: Messages = {
     saveFailed: (reason) => `Das Projekt konnte nicht gespeichert werden. ${reason}`,
     imagesRejected:
       "Einige Bilder konnten nicht hinzugefügt werden. Protonode unterstützt PNG-, JPEG-, GIF- und WebP-Dateien bis 20 MB.",
+    importIncomplete: (count) =>
+      `Nicht alles in der Datei lässt sich in Protonode darstellen. Ausgelassene Elemente: ${count}`,
     exportFailed: (reason) => `Das Projekt konnte nicht exportiert werden. ${reason}`,
     dismiss: "Schließen",
   },
@@ -264,6 +266,9 @@ export const de: Messages = {
     formats: {
       png: "Bild mit fester Größe, zum Beispiel für Chats und Dokumente",
       svg: "Vektorgrafik, die in jeder Größe scharf bleibt",
+      canvas: "Das geöffnete Diagramm für Obsidian und andere Programme, ohne Bilder",
+      mermaid: "Das geöffnete Diagramm als Text, zum Beispiel für GitHub und Wikis",
+      markdown: "Das ganze Projekt als Dokument zum Lesen, ohne Bilder",
       project:
         "Das ganze Projekt mit seinen Bildern in einer Datei, zum Weitergeben oder als Sicherung. Frühere Versionen sind nicht enthalten.",
     },

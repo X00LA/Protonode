@@ -24,6 +24,8 @@ export const ko: Messages = {
     saveFailed: (reason) => `프로젝트를 저장할 수 없습니다. ${reason}`,
     imagesRejected:
       "일부 이미지를 추가할 수 없습니다. Protonode는 20MB 이하의 PNG, JPEG, GIF, WebP 파일을 지원합니다.",
+    importIncomplete: (count) =>
+      `파일의 일부 내용은 Protonode에서 표시할 수 없습니다. 제외된 요소: ${count}`,
     exportFailed: (reason) => `프로젝트를 내보낼 수 없습니다. ${reason}`,
     dismiss: "닫기",
   },
@@ -259,6 +261,9 @@ export const ko: Messages = {
     formats: {
       png: "고정 크기 이미지, 예: 채팅 및 문서용",
       svg: "어떤 크기에서도 선명한 벡터 그래픽",
+      canvas: "Obsidian 및 기타 프로그램용 열린 다이어그램, 이미지 제외",
+      mermaid: "텍스트로 된 열린 다이어그램, 예: GitHub 및 위키용",
+      markdown: "읽기용 문서로 된 전체 프로젝트, 이미지 제외",
       project:
         "이미지를 포함한 전체 프로젝트를 한 파일로 저장합니다. 공유하거나 백업할 때 사용하세요. 이전 버전은 포함되지 않습니다.",
     },

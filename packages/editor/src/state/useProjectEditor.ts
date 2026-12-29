@@ -4,6 +4,7 @@ import {
   createId,
   createProject,
   imagesInHistory,
+  importProject,
   packProject,
   redo,
   undo,
@@ -13,6 +14,7 @@ import {
   type ProjectStorage,
   type ProjectVersion,
   type StoredProject,
+  type UnpackedProject,
 } from "@protonode/core";
 import { useEffect, useRef, useState } from "react";
 import { useMessages } from "../i18n/messages.tsx";
@@ -35,8 +37,8 @@ export interface ProjectEditor {
   /** Shows a new project. The images of a template are loaded from `templateLocation`. */
   create(project: Project, templateLocation?: string): Promise<void>;
   open(): Promise<void>;
-  /** Shows a project from a single file. It has to be saved to a folder before it can be saved again. */
-  importFile(file: Blob): Promise<void>;
+  /** Shows a project from a single file, also of another program. It has no folder until it is saved. */
+  importFile(file: File): Promise<void>;
   save(): Promise<void>;
   /** The whole project with its images in a single file */
   pack(): Promise<Uint8Array>;
@@ -115,8 +117,7 @@ export function useProjectEditor(storage: ProjectStorage): ProjectEditor {
     }
   };
 
-  const showFile = (content: Uint8Array) => {
-    const unpacked = unpackProject(content);
+  const showUnpacked = (unpacked: UnpackedProject) => {
     const nextImages = createImageStore(null);
     for (const [name, image] of unpacked.images) nextImages.put(name, image);
     show(unpacked.project, null, nextImages);
@@ -125,7 +126,7 @@ export function useProjectEditor(storage: ProjectStorage): ProjectEditor {
   useEffect(() => {
     void withStorage(async () => {
       const content = await storage.startFile();
-      if (content) showFile(content);
+      if (content) showUnpacked(unpackProject(content));
     }, messages.openFailed);
   }, []);
 
@@ -176,7 +177,10 @@ export function useProjectEditor(storage: ProjectStorage): ProjectEditor {
       }, messages.openFailed),
     importFile: (file) =>
       withStorage(async () => {
-        if (mayDiscardChanges()) showFile(new Uint8Array(await file.arrayBuffer()));
+        const imported = importProject(file.name, new Uint8Array(await file.arrayBuffer()));
+        if (!mayDiscardChanges()) return;
+        showUnpacked(imported);
+        if (imported.skipped > 0) setError(messages.importIncomplete(imported.skipped));
       }, messages.openFailed),
     pack: async () => {
       const contents = new Map<string, Uint8Array>();

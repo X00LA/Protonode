@@ -1,5 +1,10 @@
 export * from "./appearance/appearance.ts";
 export * from "./diagrams/diagrams.ts";
+export type { ExportTexts } from "./exchange/exportTexts.ts";
+export * from "./exchange/importProject.ts";
+export { exportJsonCanvas } from "./exchange/jsonCanvas.ts";
+export { exportMarkdown } from "./exchange/markdown.ts";
+export { exportMermaid } from "./exchange/mermaid.ts";
 export * from "./format/projectArchive.ts";
 export * from "./format/projectFile.ts";
 export * from "./groups/groups.ts";

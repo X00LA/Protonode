@@ -24,6 +24,8 @@ export const tr: Messages = {
     saveFailed: (reason) => `Proje kaydedilemedi. ${reason}`,
     imagesRejected:
       "Bazı görseller eklenemedi. Protonode, 20 MB’a kadar PNG, JPEG, GIF ve WebP dosyalarını destekler.",
+    importIncomplete: (count) =>
+      `Dosyadaki her şey Protonode’da gösterilemez. Atlanan öğeler: ${count}`,
     exportFailed: (reason) => `Proje dışa aktarılamadı. ${reason}`,
     dismiss: "Kapat",
   },
@@ -260,6 +262,9 @@ export const tr: Messages = {
     formats: {
       png: "Sabit boyutlu görsel, örneğin sohbetler ve belgeler için",
       svg: "Her boyutta net kalan vektör grafiği",
+      canvas: "Obsidian ve diğer programlar için açık diyagram, görseller olmadan",
+      mermaid: "Metin olarak açık diyagram, örneğin GitHub ve vikiler için",
+      markdown: "Okunacak belge olarak tüm proje, görseller olmadan",
       project:
         "Görselleriyle birlikte tüm proje tek dosyada; paylaşmak veya yedeklemek için. Önceki sürümler dahil değildir.",
     },

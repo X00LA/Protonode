@@ -25,6 +25,8 @@ export const zh: Messages = {
     saveFailed: (reason) => `无法保存项目。${reason}`,
     imagesRejected:
       "部分图片无法添加。Protonode 支持不超过 20 MB 的 PNG、JPEG、GIF 和 WebP 文件。",
+    importIncomplete: (count) =>
+      `文件中的部分内容无法在 Protonode 中显示。已忽略的元素：${count}`,
     exportFailed: (reason) => `无法导出项目。${reason}`,
     dismiss: "关闭",
   },
@@ -260,6 +262,9 @@ export const zh: Messages = {
     formats: {
       png: "固定尺寸的图片，例如用于聊天和文档",
       svg: "矢量图，任何尺寸都保持清晰",
+      canvas: "打开的图表，用于 Obsidian 和其他程序，不含图片",
+      mermaid: "以文本形式表示的打开的图表，例如用于 GitHub 和维基",
+      markdown: "整个项目的阅读文档，不含图片",
       project:
         "将整个项目及其图片保存为一个文件，用于分享或备份。不包含以前的版本。",
     },

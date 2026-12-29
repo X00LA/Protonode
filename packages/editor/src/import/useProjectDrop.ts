@@ -1,7 +1,7 @@
-import { ARCHIVE_EXTENSION } from "@protonode/core";
+import { IMPORT_EXTENSIONS } from "@protonode/core";
 import { useEffect, useRef } from "react";
 
-/** Opens project files that are dropped anywhere in the window. Images are handled by the canvas. */
+/** Imports files that are dropped anywhere in the window. Images are handled by the canvas. */
 export function useProjectDrop(onImport: (file: File) => void): void {
   const latest = useRef(onImport);
   useEffect(() => {
@@ -11,7 +11,7 @@ export function useProjectDrop(onImport: (file: File) => void): void {
   useEffect(() => {
     const allow = (event: DragEvent) => {
       const items = [...(event.dataTransfer?.items ?? [])];
-      // The name is only known after dropping. The computer does not know a type for project files.
+      // The name is only known after dropping. The computer does not know the types of all files.
       const mayBeProject = items.length === 1 && items[0]!.kind === "file" && !items[0]!.type.startsWith("image/");
       if (!mayBeProject) return;
       event.preventDefault();
@@ -20,7 +20,7 @@ export function useProjectDrop(onImport: (file: File) => void): void {
     };
     const drop = (event: DragEvent) => {
       const files = [...(event.dataTransfer?.files ?? [])];
-      const file = files.find(({ name }) => [ARCHIVE_EXTENSION, ".zip"].some((end) => name.toLowerCase().endsWith(end)));
+      const file = files.find(({ name }) => IMPORT_EXTENSIONS.some((end) => name.toLowerCase().endsWith(end)));
       if (!file) return;
       event.preventDefault();
       event.stopPropagation();

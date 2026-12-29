@@ -24,6 +24,8 @@ export const nl: Messages = {
     saveFailed: (reason) => `Het project kon niet worden opgeslagen. ${reason}`,
     imagesRejected:
       "Sommige afbeeldingen konden niet worden toegevoegd. Protonode ondersteunt PNG-, JPEG-, GIF- en WebP-bestanden tot 20 MB.",
+    importIncomplete: (count) =>
+      `Niet alles in het bestand kan in Protonode worden getoond. Weggelaten elementen: ${count}`,
     exportFailed: (reason) => `Het project kon niet worden geëxporteerd. ${reason}`,
     dismiss: "Sluiten",
   },
@@ -260,6 +262,9 @@ export const nl: Messages = {
     formats: {
       png: "Afbeelding met vaste grootte, bijvoorbeeld voor chats en documenten",
       svg: "Vectorafbeelding, scherp op elk formaat",
+      canvas: "Het geopende diagram voor Obsidian en andere programma’s, zonder afbeeldingen",
+      mermaid: "Het geopende diagram als tekst, bijvoorbeeld voor GitHub en wiki’s",
+      markdown: "Het hele project als document om te lezen, zonder afbeeldingen",
       project:
         "Het hele project met de afbeeldingen in één bestand, om te delen of als reservekopie. Eerdere versies zijn niet inbegrepen.",
     },

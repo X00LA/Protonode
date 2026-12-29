@@ -80,7 +80,9 @@ Goal: keep a concept with hundreds of nodes manageable.
 - [x] Nested diagrams
 - [x] Version history with restore
 - [x] Share a project as a single file
-- [ ] Import and export of further formats (e.g. JSON Canvas, Mermaid, Markdown)
+- [x] Name for projects, shown in the title of the window
+- [x] Import and export of JSON Canvas, Mermaid flowcharts and Markdown
+- [ ] Import into the open project
 - [x] Light and dark theme, color themes for nodes
 - [x] Adjustable thickness of connections
 - [ ] More options for the appearance of nodes

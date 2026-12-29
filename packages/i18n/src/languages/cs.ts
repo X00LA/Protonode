@@ -24,6 +24,8 @@ export const cs: Messages = {
     saveFailed: (reason) => `Projekt se nepodařilo uložit. ${reason}`,
     imagesRejected:
       "Některé obrázky se nepodařilo přidat. Protonode podporuje soubory PNG, JPEG, GIF a WebP do 20 MB.",
+    importIncomplete: (count) =>
+      `Ne vše v souboru lze v Protonode zobrazit. Vynechané prvky: ${count}`,
     exportFailed: (reason) => `Projekt se nepodařilo exportovat. ${reason}`,
     dismiss: "Zavřít",
   },
@@ -259,6 +261,9 @@ export const cs: Messages = {
     formats: {
       png: "Obrázek s pevnou velikostí, například do chatů a dokumentů",
       svg: "Vektorová grafika, ostrá v každé velikosti",
+      canvas: "Otevřený diagram pro Obsidian a další programy, bez obrázků",
+      mermaid: "Otevřený diagram jako text, například pro GitHub a wiki",
+      markdown: "Celý projekt jako dokument ke čtení, bez obrázků",
       project:
         "Celý projekt s obrázky v jednom souboru, ke sdílení nebo jako záloha. Dřívější verze nejsou zahrnuty.",
     },
