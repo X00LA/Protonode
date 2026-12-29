@@ -1,4 +1,5 @@
-import type { Project, ProjectConnection, ProjectNode } from "../model/project.ts";
+import { absolutePosition } from "../groups/groups.ts";
+import type { Project, ProjectConnection, ProjectGroup, ProjectNode } from "../model/project.ts";
 import {
   isBuiltInConnectionType,
   isBuiltInNodeType,
@@ -14,6 +15,9 @@ export type Operation =
   | { readonly kind: "addNode"; readonly node: ProjectNode }
   | { readonly kind: "updateNode"; readonly id: string; readonly changes: NodeChanges }
   | { readonly kind: "removeNode"; readonly id: string }
+  | { readonly kind: "addGroup"; readonly group: ProjectGroup }
+  | { readonly kind: "updateGroup"; readonly id: string; readonly changes: GroupChanges }
+  | { readonly kind: "removeGroup"; readonly id: string }
   | { readonly kind: "addConnection"; readonly connection: ProjectConnection }
   | { readonly kind: "updateConnection"; readonly id: string; readonly changes: ConnectionChanges }
   | { readonly kind: "removeConnection"; readonly id: string }
@@ -25,6 +29,8 @@ export type Operation =
   | { readonly kind: "removeConnectionType"; readonly id: string };
 
 export type NodeChanges = Partial<Omit<ProjectNode, "id">>;
+
+export type GroupChanges = Partial<Omit<ProjectGroup, "id">>;
 
 export type ConnectionChanges = Partial<Pick<ProjectConnection, "type" | "label">>;
 
@@ -39,12 +45,14 @@ export class OperationError extends Error {
 export function applyOperation(project: Project, operation: Operation): Project {
   switch (operation.kind) {
     case "addNode":
-      assertUnused(project.nodes, operation.node.id);
+      assertUnused([...project.nodes, ...project.groups], operation.node.id);
       assertNodeType(project, operation.node.type);
+      if (operation.node.group !== null) find(project.groups, operation.node.group);
       return { ...project, nodes: [...project.nodes, operation.node] };
 
     case "updateNode":
       if (operation.changes.type !== undefined) assertNodeType(project, operation.changes.type);
+      if (operation.changes.group) find(project.groups, operation.changes.group);
       return { ...project, nodes: update<ProjectNode>(project.nodes, operation.id, operation.changes) };
 
     case "removeNode":
@@ -53,6 +61,20 @@ export function applyOperation(project: Project, operation: Operation): Project 
         throw new OperationError(`Node ${operation.id} still has connections`);
       }
       return { ...project, nodes: project.nodes.filter(({ id }) => id !== operation.id) };
+
+    case "addGroup":
+      assertUnused([...project.nodes, ...project.groups], operation.group.id);
+      return { ...project, groups: [...project.groups, operation.group] };
+
+    case "updateGroup":
+      return { ...project, groups: update<ProjectGroup>(project.groups, operation.id, operation.changes) };
+
+    case "removeGroup":
+      find(project.groups, operation.id);
+      if (project.nodes.some(({ group }) => group === operation.id)) {
+        throw new OperationError(`Group ${operation.id} still has nodes`);
+      }
+      return { ...project, groups: project.groups.filter(({ id }) => id !== operation.id) };
 
     case "addConnection":
       assertUnused(project.connections, operation.connection.id);
@@ -122,6 +144,17 @@ export function invertOperation(project: Project, operation: Operation): Operati
     case "removeNode":
       return { kind: "addNode", node: find(project.nodes, operation.id) };
 
+    case "addGroup":
+      return { kind: "removeGroup", id: operation.group.id };
+
+    case "updateGroup": {
+      const group = find(project.groups, operation.id);
+      return { ...operation, changes: currentValues(group, operation.changes) };
+    }
+
+    case "removeGroup":
+      return { kind: "addGroup", group: find(project.groups, operation.id) };
+
     case "addConnection":
       return { kind: "removeConnection", id: operation.connection.id };
 
@@ -157,13 +190,16 @@ export function invertOperation(project: Project, operation: Operation): Operati
   }
 }
 
-/** Operations that remove the given nodes and connections, and all connections of those nodes. */
+/**
+ * Operations that remove the given nodes, groups and connections, and all connections of those nodes.
+ * Nodes in a removed group are kept, unless they are given as well.
+ */
 export function removalOperations(
   project: Project,
-  nodeIds: Iterable<string>,
+  nodeAndGroupIds: Iterable<string>,
   connectionIds: Iterable<string> = [],
 ): Operation[] {
-  const nodes = new Set(nodeIds);
+  const nodes = new Set(nodeAndGroupIds);
   const connections = new Set(connectionIds);
   return [
     ...project.connections
@@ -172,6 +208,16 @@ export function removalOperations(
     ...project.nodes
       .filter(({ id }) => nodes.has(id))
       .map(({ id }): Operation => ({ kind: "removeNode", id })),
+    ...project.nodes
+      .filter(({ id, group }) => group !== null && nodes.has(group) && !nodes.has(id))
+      .map((node): Operation => ({
+        kind: "updateNode",
+        id: node.id,
+        changes: { group: null, position: absolutePosition(project, node) },
+      })),
+    ...project.groups
+      .filter(({ id }) => nodes.has(id))
+      .map(({ id }): Operation => ({ kind: "removeGroup", id })),
   ];
 }
 

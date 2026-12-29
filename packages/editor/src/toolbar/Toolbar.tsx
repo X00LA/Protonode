@@ -68,7 +68,7 @@ export function Toolbar(props: ToolbarProps) {
         </select>
       </label>
       <div className="pn-toolbar-group pn-toolbar-end">
-        <SearchBox project={editor.project} />
+        <SearchBox project={editor.project} onChange={editor.change} />
         <ThemeSwitch theme={theme} onChange={onThemeChange} />
         <button type="button" onClick={onOpenSettings}>
           {messages.toolbar.settings}

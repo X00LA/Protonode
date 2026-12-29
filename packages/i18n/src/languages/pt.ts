@@ -51,6 +51,15 @@ export const pt: Messages = {
     remove: (name) => `Excluir o tipo ${name}`,
     removeHint: "Se você excluir um tipo, seus nós e conexões são mantidos e recebem um tipo padrão.",
   },
+  groups: {
+    title: "Grupo",
+    newName: "Novo grupo",
+    groupNodes: "Agrupar os nós selecionados",
+    nodeCount: (count) => `Nós: ${count}`,
+    collapse: "Recolher grupo",
+    expand: "Expandir grupo",
+    hint: "Arraste nós para dentro ou para fora da moldura. Se você excluir o grupo, os nós dele serão mantidos.",
+  },
   templates: {
     title: "Novo projeto",
     empty: "Projeto vazio",

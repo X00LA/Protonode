@@ -51,6 +51,15 @@ export const ko: Messages = {
     remove: (name) => `유형 ${name} 삭제`,
     removeHint: "유형을 삭제해도 해당 노드와 연결은 유지되며 표준 유형으로 바뀝니다.",
   },
+  groups: {
+    title: "그룹",
+    newName: "새 그룹",
+    groupNodes: "선택한 노드 그룹화",
+    nodeCount: (count) => `노드: ${count}`,
+    collapse: "그룹 접기",
+    expand: "그룹 펼치기",
+    hint: "노드를 프레임 안이나 밖으로 끌어다 놓으세요. 그룹을 삭제해도 노드는 유지됩니다.",
+  },
   templates: {
     title: "새 프로젝트",
     empty: "빈 프로젝트",

@@ -51,6 +51,15 @@ export const pl: Messages = {
     remove: (name) => `Usuń typ ${name}`,
     removeHint: "Po usunięciu typu jego węzły i połączenia pozostają i otrzymują typ standardowy.",
   },
+  groups: {
+    title: "Grupa",
+    newName: "Nowa grupa",
+    groupNodes: "Zgrupuj zaznaczone węzły",
+    nodeCount: (count) => `Węzły: ${count}`,
+    collapse: "Zwiń grupę",
+    expand: "Rozwiń grupę",
+    hint: "Przeciągaj węzły do ramki lub poza nią. Jeśli usuniesz grupę, jej węzły zostaną zachowane.",
+  },
   templates: {
     title: "Nowy projekt",
     empty: "Pusty projekt",

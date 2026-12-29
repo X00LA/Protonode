@@ -51,6 +51,15 @@ export const it: Messages = {
     remove: (name) => `Elimina il tipo ${name}`,
     removeHint: "Se elimini un tipo, i suoi nodi e collegamenti restano e ricevono un tipo standard.",
   },
+  groups: {
+    title: "Gruppo",
+    newName: "Nuovo gruppo",
+    groupNodes: "Raggruppa i nodi selezionati",
+    nodeCount: (count) => `Nodi: ${count}`,
+    collapse: "Comprimi gruppo",
+    expand: "Espandi gruppo",
+    hint: "Trascina i nodi dentro o fuori dalla cornice. Se elimini il gruppo, i suoi nodi vengono mantenuti.",
+  },
   templates: {
     title: "Nuovo progetto",
     empty: "Progetto vuoto",

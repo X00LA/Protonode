@@ -51,6 +51,15 @@ export const cs: Messages = {
     remove: (name) => `Smazat typ ${name}`,
     removeHint: "Když smažete typ, jeho uzly a spojení zůstanou zachovány a dostanou standardní typ.",
   },
+  groups: {
+    title: "Skupina",
+    newName: "Nová skupina",
+    groupNodes: "Seskupit vybrané uzly",
+    nodeCount: (count) => `Uzly: ${count}`,
+    collapse: "Sbalit skupinu",
+    expand: "Rozbalit skupinu",
+    hint: "Přetahujte uzly do rámečku nebo z něj. Když skupinu smažete, její uzly zůstanou zachovány.",
+  },
   templates: {
     title: "Nový projekt",
     empty: "Prázdný projekt",

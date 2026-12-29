@@ -52,6 +52,15 @@ export const zh: Messages = {
     remove: (name) => `删除类型“${name}”`,
     removeHint: "删除类型后，其节点和连接会保留，并改用标准类型。",
   },
+  groups: {
+    title: "分组",
+    newName: "新分组",
+    groupNodes: "将所选节点分组",
+    nodeCount: (count) => `节点：${count}`,
+    collapse: "折叠分组",
+    expand: "展开分组",
+    hint: "可以将节点拖入或拖出边框。删除分组时，其中的节点会保留。",
+  },
   templates: {
     title: "新建项目",
     empty: "空白项目",

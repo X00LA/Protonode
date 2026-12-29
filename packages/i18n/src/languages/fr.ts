@@ -51,6 +51,15 @@ export const fr: Messages = {
     remove: (name) => `Supprimer le type ${name}`,
     removeHint: "Si vous supprimez un type, ses nœuds et ses liaisons sont conservés et reçoivent un type standard.",
   },
+  groups: {
+    title: "Groupe",
+    newName: "Nouveau groupe",
+    groupNodes: "Grouper les nœuds sélectionnés",
+    nodeCount: (count) => `Nœuds : ${count}`,
+    collapse: "Réduire le groupe",
+    expand: "Développer le groupe",
+    hint: "Faites glisser des nœuds dans le cadre ou hors de celui-ci. Si vous supprimez le groupe, ses nœuds sont conservés.",
+  },
   templates: {
     title: "Nouveau projet",
     empty: "Projet vide",

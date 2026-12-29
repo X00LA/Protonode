@@ -51,6 +51,15 @@ export const ja: Messages = {
     remove: (name) => `種類「${name}」を削除`,
     removeHint: "種類を削除しても、そのノードと接続は残り、標準の種類に変わります。",
   },
+  groups: {
+    title: "グループ",
+    newName: "新しいグループ",
+    groupNodes: "選択したノードをグループ化",
+    nodeCount: (count) => `ノード: ${count}`,
+    collapse: "グループを折りたたむ",
+    expand: "グループを展開",
+    hint: "ノードを枠の中や外にドラッグできます。グループを削除しても、中のノードは残ります。",
+  },
   templates: {
     title: "新規プロジェクト",
     empty: "空のプロジェクト",

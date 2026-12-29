@@ -2,6 +2,7 @@ import type { Operation, Project } from "@protonode/core";
 import { useEdges, useNodes } from "@xyflow/react";
 import { useMessages } from "../i18n/messages.tsx";
 import { ConnectionForm } from "./ConnectionForm.tsx";
+import { GroupForm } from "./GroupForm.tsx";
 import { NodeForm } from "./NodeForm.tsx";
 import { StatusField } from "./StatusField.tsx";
 
@@ -9,9 +10,11 @@ export interface InspectorProps {
   project: Project;
   onChange(operations: readonly Operation[], editKey?: string): void;
   onAddImages(nodeId: string, files: readonly File[]): void;
+  /** Puts a frame around nodes. */
+  onGroupNodes(ids: readonly string[]): void;
 }
 
-/** Side panel that shows and edits the selected node or connection. */
+/** Side panel that shows and edits the selected node, group or connection. */
 export function Inspector(props: InspectorProps) {
   const messages = useMessages().inspector;
   const selectedIds = [...useNodes(), ...useEdges()].filter(({ selected }) => selected).map(({ id }) => id);
@@ -28,15 +31,22 @@ export function Inspector(props: InspectorProps) {
   );
 }
 
-/** Several elements at once. Only the status of nodes can be changed together. */
-function SelectedElements({ project, onChange, ids }: InspectorProps & { ids: readonly string[] }) {
-  const messages = useMessages().inspector;
+/** Several elements at once. Nodes can be grouped, and their status can be changed together. */
+function SelectedElements({ project, onChange, onGroupNodes, ids }: InspectorProps & { ids: readonly string[] }) {
+  const messages = useMessages();
   const nodes = project.nodes.filter(({ id }) => ids.includes(id));
 
   return (
     <>
-      <p className="pn-hint">{messages.selected(ids.length)}</p>
-      {nodes.length > 0 && <StatusField nodes={nodes} onChange={onChange} />}
+      <p className="pn-hint">{messages.inspector.selected(ids.length)}</p>
+      {nodes.length > 0 && (
+        <>
+          <button type="button" aria-keyshortcuts="Control+G" onClick={() => onGroupNodes(ids)}>
+            {messages.groups.groupNodes}
+          </button>
+          <StatusField nodes={nodes} onChange={onChange} />
+        </>
+      )}
     </>
   );
 }
@@ -54,6 +64,18 @@ function SelectedElement({ project, onChange, onAddImages, id }: InspectorProps 
         onChange={(changes, editKey) => onChange([{ kind: "updateNode", id: node.id, changes }], editKey)}
         onChangeStatus={onChange}
         onAddImages={(files) => onAddImages(node.id, files)}
+      />
+    );
+  }
+
+  const group = project.groups.find((candidate) => candidate.id === id);
+  if (group) {
+    return (
+      <GroupForm
+        key={group.id}
+        group={group}
+        nodeCount={project.nodes.filter((member) => member.group === group.id).length}
+        onChange={(changes, editKey) => onChange([{ kind: "updateGroup", id: group.id, changes }], editKey)}
       />
     );
   }

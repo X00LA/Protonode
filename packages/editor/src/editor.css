@@ -64,6 +64,12 @@
   overflow-wrap: anywhere;
 }
 
+.pn-editor .pn-palette button.pn-add-group {
+  margin-top: 6px;
+  padding-left: 14px;
+  text-align: left;
+}
+
 .pn-editor .pn-palette button.pn-edit-types {
   color: var(--pn-muted);
   border-style: dashed;
@@ -270,6 +276,98 @@
 .pn-node-name {
   font-weight: 600;
   overflow-wrap: anywhere;
+}
+
+/* Always below nodes and connections, also when React Flow raises the selected group. */
+.react-flow__node-frame {
+  z-index: -1 !important;
+  pointer-events: none !important;
+}
+
+.react-flow__node-frame :is(.pn-group-head, .react-flow__resize-control) {
+  pointer-events: all;
+}
+
+.pn-group {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  color: var(--pn-text);
+  background: color-mix(in srgb, var(--pn-type-color) 8%, transparent);
+  border: 2px solid var(--pn-type-color);
+  border-radius: 10px;
+}
+
+.pn-group[data-drop-target="true"] {
+  background: color-mix(in srgb, var(--pn-type-color) 25%, transparent);
+}
+
+.selected > .pn-group {
+  outline: 2px solid var(--pn-type-color);
+  outline-offset: 3px;
+}
+
+.pn-group-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 5px 10px 5px 6px;
+  background: color-mix(in srgb, var(--pn-type-color) 22%, transparent);
+  cursor: grab;
+}
+
+.pn-group-name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.pn-editor button.pn-group-switch {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.pn-editor button.pn-group-switch:hover {
+  background: color-mix(in srgb, var(--pn-text) 15%, transparent);
+}
+
+/* Like a node, with a second box behind it. The export draws the same. */
+.pn-group-collapsed {
+  --pn-group-fill: color-mix(in srgb, var(--pn-type-color) 22%, var(--pn-surface));
+  --pn-group-line: color-mix(in srgb, var(--pn-type-color) 60%, var(--pn-border));
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 140px;
+  max-width: 280px;
+  padding: 8px 14px 8px 8px;
+  color: var(--pn-text);
+  background: var(--pn-group-fill);
+  border: 1px solid var(--pn-group-line);
+  border-left: 5px solid var(--pn-type-color);
+  border-radius: 8px;
+  box-shadow:
+    5px 5px 0 -1px var(--pn-group-fill),
+    5px 5px 0 0 var(--pn-group-line);
+}
+
+.selected > .pn-group-collapsed {
+  outline: 2px solid var(--pn-type-color);
+  outline-offset: 8px;
+}
+
+.pn-minimap-frame {
+  opacity: 0.35;
 }
 
 .pn-inspector {
@@ -576,7 +674,7 @@
   flex: 1;
 }
 
-.pn-editor .pn-type input[type="color"] {
+.pn-editor .pn-color-field input {
   width: 48px;
   height: 30px;
   padding: 2px 4px;

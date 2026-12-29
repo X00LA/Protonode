@@ -1,9 +1,10 @@
-import type { Project, ProjectConnection, ProjectNode } from "../model/project.ts";
+import type { Project, ProjectConnection, ProjectGroup, ProjectNode } from "../model/project.ts";
 import { statusesOf, type NodeStatus } from "../model/status.ts";
 import { normalize } from "./normalize.ts";
 
 export type SearchResult =
   | { readonly kind: "node"; readonly node: ProjectNode }
+  | { readonly kind: "group"; readonly group: ProjectGroup }
   | { readonly kind: "connection"; readonly connection: ProjectConnection };
 
 /** Names of all types, by ID, and of statuses in the current language, so that they can be searched as well. */
@@ -14,8 +15,8 @@ export interface SearchableNames {
 }
 
 /**
- * Finds nodes and connections that contain every word of the query in any of their texts.
- * Nodes with all words in their name come first, connections last.
+ * Finds nodes, groups and connections that contain every word of the query in any of their texts.
+ * Nodes with all words in their name come first, groups and connections last.
  */
 export function searchProject(project: Project, query: string, names: SearchableNames): SearchResult[] {
   const words = normalize(query).split(/\s+/).filter(Boolean);
@@ -43,5 +44,6 @@ export function searchProject(project: Project, query: string, names: Searchable
     ...nodes.filter(({ name }) => !matches(name)),
   ]
     .map((node): SearchResult => ({ kind: "node", node }))
+    .concat(project.groups.filter(({ name }) => matches(name)).map((group) => ({ kind: "group", group })))
     .concat(connections.map((connection) => ({ kind: "connection", connection })));
 }

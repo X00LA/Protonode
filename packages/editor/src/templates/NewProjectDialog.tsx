@@ -169,7 +169,7 @@ function SaveAsTemplate({ project, onSave }: SaveAsTemplateProps) {
       onSubmit={(event) => {
         event.preventDefault();
         if (name.trim() === "") return;
-        const contents = hasNodes ? project : { ...project, nodes: [], connections: [] };
+        const contents = hasNodes ? project : { ...project, groups: [], nodes: [], connections: [] };
         void onSave({ ...contents, name: name.trim() });
         setName("");
       }}

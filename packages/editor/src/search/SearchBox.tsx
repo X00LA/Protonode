@@ -1,7 +1,8 @@
-import { searchProject, statusesOf, type Project, type SearchResult } from "@protonode/core";
+import { frameOperations, searchProject, statusesOf, type Operation, type Project, type SearchResult } from "@protonode/core";
 import type { Messages } from "@protonode/i18n";
-import { useReactFlow } from "@xyflow/react";
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
+import { useNodeSize } from "../canvas/useNodeSize.ts";
+import { useSelect } from "../canvas/useSelect.ts";
 import { useMessages } from "../i18n/messages.tsx";
 import { typeStyle } from "../settings/nodeColors.ts";
 import { StatusIcons } from "../status/StatusIcon.tsx";
@@ -9,11 +10,17 @@ import { useTypes, type ShownTypes } from "../types/projectTypes.tsx";
 
 const MAX_RESULTS = 50;
 
-/** Search field with a list of matching nodes and connections. Choosing one selects it and moves it into view. */
-export function SearchBox({ project }: { project: Project }) {
+export interface SearchBoxProps {
+  project: Project;
+  onChange(operations: readonly Operation[]): void;
+}
+
+/** Search field with a list of matching nodes, groups and connections. Choosing one selects it and moves it into view. */
+export function SearchBox({ project, onChange }: SearchBoxProps) {
   const messages = useMessages();
   const types = useTypes();
-  const { setNodes, setEdges, fitView } = useReactFlow();
+  const select = useSelect();
+  const sizeOf = useNodeSize();
   const [query, setQuery] = useState("");
   const [isOpen, setIsOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -40,11 +47,16 @@ export function SearchBox({ project }: { project: Project }) {
   }, []);
 
   const choose = (result: SearchResult) => {
-    const id = result.kind === "node" ? result.node.id : result.connection.id;
-    const visibleNodes = result.kind === "node" ? [id] : [result.connection.from, result.connection.to];
-    setNodes((nodes) => nodes.map((node) => ({ ...node, selected: node.id === id })));
-    setEdges((edges) => edges.map((edge) => ({ ...edge, selected: edge.id === id })));
-    void fitView({ nodes: visibleNodes.map((nodeId) => ({ id: nodeId })), maxZoom: 1, duration: 300 });
+    const id = idOf(result);
+    const elements = result.kind === "connection" ? [result.connection.from, result.connection.to] : [id];
+    // The result might be hidden in a collapsed group.
+    const groups = project.nodes.filter((node) => elements.includes(node.id)).map(({ group }) => group);
+    onChange(
+      project.groups
+        .filter((group) => group.isCollapsed && groups.includes(group.id))
+        .flatMap(({ id }) => frameOperations(project, id, { isCollapsed: false }, sizeOf)),
+    );
+    select(id, elements);
     setIsOpen(false);
   };
 
@@ -84,7 +96,7 @@ export function SearchBox({ project }: { project: Project }) {
         <ul id={listId} className="pn-search-results" role="listbox" aria-label={messages.search.results}>
           {results.map((result, index) => (
             <li
-              key={result.kind === "node" ? result.node.id : result.connection.id}
+              key={idOf(result)}
               ref={index === activeIndex ? scrollIntoView : undefined}
               id={`${listId}-${index}`}
               role="option"
@@ -122,6 +134,15 @@ function ResultText({ result, project, messages, types }: ResultTextProps) {
       </>
     );
   }
+  if (result.kind === "group") {
+    return (
+      <>
+        <span className="pn-search-color" style={typeStyle(result.group.color)} />
+        <span>{result.group.name}</span>
+        <span className="pn-search-type">{messages.groups.title}</span>
+      </>
+    );
+  }
   const { from, to, type, label } = result.connection;
   const nameOf = (id: string) => project.nodes.find((node) => node.id === id)?.name || messages.inspector.unnamed;
   return (
@@ -132,6 +153,17 @@ function ResultText({ result, project, messages, types }: ResultTextProps) {
       <span className="pn-search-type">{label || types.connectionTypeNames[type]}</span>
     </>
   );
+}
+
+function idOf(result: SearchResult): string {
+  switch (result.kind) {
+    case "node":
+      return result.node.id;
+    case "group":
+      return result.group.id;
+    case "connection":
+      return result.connection.id;
+  }
 }
 
 function scrollIntoView(element: HTMLElement | null): void {

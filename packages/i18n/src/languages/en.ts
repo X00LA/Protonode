@@ -50,6 +50,15 @@ export const en = {
     remove: (name: string) => `Delete type ${name}`,
     removeHint: "If you delete a type, its nodes and connections are kept and get a standard type.",
   },
+  groups: {
+    title: "Group",
+    newName: "New group",
+    groupNodes: "Group selected nodes",
+    nodeCount: (count: number) => `Nodes: ${count}`,
+    collapse: "Collapse group",
+    expand: "Expand group",
+    hint: "Drag nodes into or out of the frame. If you delete the group, its nodes are kept.",
+  },
   templates: {
     title: "New project",
     empty: "Empty project",

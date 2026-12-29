@@ -6,6 +6,11 @@ export interface Position {
   readonly y: number;
 }
 
+export interface Size {
+  readonly width: number;
+  readonly height: number;
+}
+
 export interface ProjectNode {
   readonly id: string;
   /** A built-in type or the ID of a type of the project */
@@ -19,7 +24,23 @@ export interface ProjectNode {
   readonly properties: Readonly<Record<string, string>>;
   /** Names of image files that belong to the project. The first one is shown on the canvas. */
   readonly images: readonly string[];
+  /** ID of the group that the node belongs to */
+  readonly group: string | null;
+  /** Relative to the group, or on the canvas if the node is in no group */
   readonly position: Position;
+}
+
+/** A frame with a name around nodes. */
+export interface ProjectGroup {
+  readonly id: string;
+  readonly name: string;
+  /** Hex color such as "#1f6fe0" */
+  readonly color: string;
+  readonly position: Position;
+  /** Size of the frame when the group is not collapsed */
+  readonly size: Size;
+  /** Only a small box is shown instead of the nodes. */
+  readonly isCollapsed: boolean;
 }
 
 /** A directed connection between two nodes. */
@@ -38,6 +59,8 @@ export interface Project {
   readonly name: string;
   readonly nodeTypes: readonly NodeType[];
   readonly connectionTypes: readonly ConnectionType[];
+  /** Later groups are shown on top of earlier ones. */
+  readonly groups: readonly ProjectGroup[];
   readonly nodes: readonly ProjectNode[];
   readonly connections: readonly ProjectConnection[];
 }

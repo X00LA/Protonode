@@ -51,6 +51,15 @@ export const nl: Messages = {
     remove: (name) => `Type ${name} verwijderen`,
     removeHint: "Als je een type verwijdert, blijven de knooppunten en verbindingen ervan behouden en krijgen ze een standaardtype.",
   },
+  groups: {
+    title: "Groep",
+    newName: "Nieuwe groep",
+    groupNodes: "Geselecteerde knooppunten groeperen",
+    nodeCount: (count) => `Knooppunten: ${count}`,
+    collapse: "Groep inklappen",
+    expand: "Groep uitklappen",
+    hint: "Sleep knooppunten in of uit het kader. Als je de groep verwijdert, blijven de knooppunten behouden.",
+  },
   templates: {
     title: "Nieuw project",
     empty: "Leeg project",

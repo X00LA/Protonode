@@ -51,6 +51,15 @@ export const de: Messages = {
     remove: (name) => `Typ ${name} löschen`,
     removeHint: "Wenn du einen Typ löschst, bleiben seine Knoten und Verbindungen erhalten und bekommen einen Standardtyp.",
   },
+  groups: {
+    title: "Gruppe",
+    newName: "Neue Gruppe",
+    groupNodes: "Ausgewählte Knoten gruppieren",
+    nodeCount: (count) => `Knoten: ${count}`,
+    collapse: "Gruppe einklappen",
+    expand: "Gruppe ausklappen",
+    hint: "Ziehe Knoten in den Rahmen oder aus ihm heraus. Wenn du die Gruppe löschst, bleiben ihre Knoten erhalten.",
+  },
   templates: {
     title: "Neues Projekt",
     empty: "Leeres Projekt",

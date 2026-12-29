@@ -51,6 +51,15 @@ export const es: Messages = {
     remove: (name) => `Eliminar el tipo ${name}`,
     removeHint: "Si eliminas un tipo, sus nodos y conexiones se conservan y reciben un tipo estándar.",
   },
+  groups: {
+    title: "Grupo",
+    newName: "Nuevo grupo",
+    groupNodes: "Agrupar los nodos seleccionados",
+    nodeCount: (count) => `Nodos: ${count}`,
+    collapse: "Contraer grupo",
+    expand: "Expandir grupo",
+    hint: "Arrastra nodos dentro o fuera del marco. Si eliminas el grupo, sus nodos se conservan.",
+  },
   templates: {
     title: "Nuevo proyecto",
     empty: "Proyecto vacío",

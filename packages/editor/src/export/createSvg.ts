@@ -1,5 +1,5 @@
 import type { Project } from "@protonode/core";
-import type { FlowNode } from "../canvas/flowElements.ts";
+import { positionOnCanvas, type FlowEdge, type FlowElement } from "../canvas/flowElements.ts";
 import type { ImageStore } from "../images/ImageStore.ts";
 import { colorOf } from "./colors.ts";
 import { textLines } from "./textLines.ts";
@@ -12,6 +12,12 @@ const PADDING = 40;
 /** Thickness of the frame that shows the status, as in the style sheet. */
 const STATUS_FRAME = 3;
 
+/** Distance of the box behind a collapsed group, as in the style sheet. */
+const STACK_OFFSET = 5;
+
+/** Opacity of the area and the head of a group, as in the style sheet. */
+const GROUP_OPACITY = { area: 0.08, head: 0.22 };
+
 /** Images are embedded with more pixels than on the canvas, so that they stay sharp when enlarged. */
 const IMAGE_SCALE = 3;
 
@@ -19,7 +25,8 @@ export interface SvgOptions {
   /** Element that contains the canvas. Sizes, texts and colors are taken from what it shows. */
   canvas: Element;
   project: Project;
-  nodes: readonly FlowNode[];
+  elements: readonly FlowElement[];
+  edges: readonly FlowEdge[];
   images: ImageStore;
   isTransparent: boolean;
 }
@@ -31,20 +38,30 @@ export interface SvgImage {
 }
 
 /**
- * Draws the whole project as SVG, no matter which part is visible.
+ * Draws the whole project as SVG, no matter which part is visible. Collapsed groups stay collapsed.
  * It only uses basic shapes and texts, so that other programs can open and edit it.
  */
-export async function createSvg({ canvas, project, nodes, images, isTransparent }: SvgOptions): Promise<SvgImage> {
+export async function createSvg(options: SvgOptions): Promise<SvgImage> {
+  const { canvas, project, edges, images, isTransparent } = options;
+  // Without the nodes in collapsed groups
+  const elements = options.elements
+    .filter(({ hidden }) => !hidden)
+    .map((element) => ({ ...element, position: positionOnCanvas(project, element) }));
   const connections = [...canvas.querySelectorAll(".react-flow__edge")].map(drawConnection);
   const [starts, ends] = [new Set<string>(), new Set<string>()];
-  for (const { from, to } of project.connections) {
-    starts.add(from);
-    ends.add(to);
+  for (const { source, target } of edges) {
+    starts.add(source);
+    ends.add(target);
   }
-  const boxes = await Promise.all(nodes.map((node) => drawNode(canvas, node, images, { target: ends.has(node.id), source: starts.has(node.id) })));
+  const frames = elements.filter(({ type }) => type === "frame").map((frame) => drawFrame(canvas, frame));
+  const boxes = await Promise.all(
+    elements
+      .filter(({ type }) => type !== "frame")
+      .map((node) => drawNode(canvas, node, images, { target: ends.has(node.id), source: starts.has(node.id) })),
+  );
 
   const areas = [
-    ...nodes.map(({ position, measured }) => new DOMRect(position.x, position.y, measured?.width, measured?.height)),
+    ...elements.map(({ position, measured }) => new DOMRect(position.x, position.y, measured?.width, measured?.height)),
     ...connections.map(({ area }) => area),
   ];
   const left = Math.floor(Math.min(...areas.map((area) => area.left)) - PADDING);
@@ -56,7 +73,7 @@ export async function createSvg({ canvas, project, nodes, images, isTransparent 
   if (!isTransparent) {
     svg.append(element("rect", { x: left, y: top, width, height, fill: backgroundColor(canvas) }));
   }
-  svg.append(...connections.map(({ line }) => line), ...connections.flatMap(({ label }) => label), ...boxes);
+  svg.append(...frames, ...connections.map(({ line }) => line), ...connections.flatMap(({ label }) => label), ...boxes);
   return { content: new XMLSerializer().serializeToString(svg), width, height };
 }
 
@@ -143,44 +160,93 @@ function drawArrowhead(path: SVGPathElement, size: number, color: string): SVGEl
   });
 }
 
+/** The frame of a group with its name */
+function drawFrame(canvas: Element, { id, position, measured }: FlowElement): SVGElement {
+  const box = findBox(canvas, id);
+  const { width = 0, height = 0 } = measured ?? {};
+  const place = placeInside(box, width);
+  const head = box.querySelector(".pn-group-head");
+  const headHeight = head ? place(head.getBoundingClientRect()).height : 0;
+  const color = colorOf(box, "border-top-color") ?? "none";
+
+  const group = element("g", { transform: `translate(${position.x} ${position.y})` });
+  group.append(
+    element("rect", { x: 1, y: 1, width: width - 2, height: height - 2, rx: 9, fill: color, "fill-opacity": GROUP_OPACITY.area }),
+    element("path", {
+      d: `M2 ${headHeight + 2}V10A8 8 0 0 1 10 2H${width - 10}A8 8 0 0 1 ${width - 2} 10V${headHeight + 2}Z`,
+      fill: color,
+      "fill-opacity": GROUP_OPACITY.head,
+    }),
+    element("rect", { x: 1, y: 1, width: width - 2, height: height - 2, rx: 9, fill: "none", stroke: color, "stroke-width": 2 }),
+    ...[...box.querySelectorAll(".pn-group-name")].flatMap((name) => drawText(name, place)),
+  );
+  return group;
+}
+
+function findBox(canvas: Element, id: string): Element {
+  const box = canvas.querySelector(`.react-flow__node[data-id="${CSS.escape(id)}"] > *`);
+  if (!box) throw new Error("A node is not visible");
+  return box;
+}
+
+/** Converts positions in the window to positions inside of a box, no matter how far the canvas is zoomed. */
+function placeInside(box: Element, width: number): (rect: DOMRect) => DOMRect {
+  const bounds = box.getBoundingClientRect();
+  const zoom = bounds.width / width;
+  return (rect) =>
+    new DOMRect((rect.x - bounds.x) / zoom, (rect.y - bounds.y) / zoom, rect.width / zoom, rect.height / zoom);
+}
+
+function drawText(part: Element, place: (rect: DOMRect) => DOMRect): SVGElement[] {
+  const style = getComputedStyle(part);
+  return textLines(part).map(({ text, bounds, ascent }) => {
+    const { x, y } = place(bounds);
+    const line = element("text", {
+      x,
+      y: y + ascent,
+      fill: colorOf(part, "color") ?? "#000000",
+      "font-family": style.fontFamily,
+      "font-size": Number.parseFloat(style.fontSize),
+      "font-weight": style.fontWeight,
+    });
+    line.textContent = printable(text);
+    return line;
+  });
+}
+
+/** Draws a node or a collapsed group. */
 async function drawNode(
   canvas: Element,
-  node: FlowNode,
+  node: FlowElement,
   images: ImageStore,
   isConnected: { source: boolean; target: boolean },
 ): Promise<SVGElement> {
-  const box = canvas.querySelector(`.react-flow__node[data-id="${CSS.escape(node.id)}"] > .pn-node`);
-  if (!box) throw new Error("A node is not visible");
+  const box = findBox(canvas, node.id);
   const { width = 0, height = 0 } = node.measured ?? {};
-  const bounds = box.getBoundingClientRect();
-  // The canvas may be zoomed.
-  const zoom = bounds.width / width;
+  const place = placeInside(box, width);
   const fill = colorOf(box, "background-color") ?? "none";
 
   const group = element("g", { transform: `translate(${node.position.x} ${node.position.y})` });
+  // The second box behind it shows that a group contains several nodes.
+  for (const offset of node.type === "collapsed" ? [STACK_OFFSET, 0] : [0]) {
+    group.append(
+      element("rect", {
+        x: offset + 0.5,
+        y: offset + 0.5,
+        width: width - 1,
+        height: height - 1,
+        rx: 7.5,
+        fill,
+        stroke: colorOf(box, "border-top-color") ?? "none",
+      }),
+    );
+  }
   group.append(
-    element("rect", {
-      x: 0.5,
-      y: 0.5,
-      width: width - 1,
-      height: height - 1,
-      rx: 7.5,
-      fill,
-      stroke: colorOf(box, "border-top-color") ?? "none",
-    }),
     element("path", {
       d: `M8 0A8 8 0 0 0 0 8V${height - 8}A8 8 0 0 0 8 ${height}A3 7 0 0 1 5 ${height - 8}V8A3 7 0 0 1 8 0Z`,
       fill: colorOf(box, "border-left-color") ?? "none",
     }),
   );
-
-  const place = (rect: DOMRect) =>
-    new DOMRect(
-      (rect.x - bounds.x) / zoom,
-      (rect.y - bounds.y) / zoom,
-      rect.width / zoom,
-      rect.height / zoom,
-    );
 
   // The first icon has the same color as the frame.
   const statusIcons = [...box.querySelectorAll(".pn-status-icon")];
@@ -200,7 +266,7 @@ async function drawNode(
     );
   }
 
-  const [imageName] = node.data.node.images;
+  const [imageName] = node.type === "project" ? node.data.node.images : [];
   const imageBox = box.querySelector(".pn-image");
   if (imageName && imageBox) {
     const { x, y, width, height } = place(imageBox.getBoundingClientRect());
@@ -214,22 +280,7 @@ async function drawNode(
     group.append(drawStatusIcon(icon, bounds));
   }
 
-  for (const part of box.querySelectorAll(".pn-node-type, .pn-node-name")) {
-    const style = getComputedStyle(part);
-    for (const { text, bounds: lineBounds, ascent } of textLines(part)) {
-      const { x, y } = place(lineBounds);
-      const line = element("text", {
-        x,
-        y: y + ascent,
-        fill: colorOf(part, "color") ?? "#000000",
-        "font-family": style.fontFamily,
-        "font-size": Number.parseFloat(style.fontSize),
-        "font-weight": style.fontWeight,
-      });
-      line.textContent = printable(text);
-      group.append(line);
-    }
-  }
+  for (const part of box.querySelectorAll(".pn-node-type, .pn-node-name")) group.append(...drawText(part, place));
 
   // Connection points, but only where a connection starts or ends
   for (const side of ["target", "source"] as const) {

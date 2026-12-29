@@ -15,12 +15,11 @@ import { useState, type ReactNode } from "react";
 import { Dialog } from "../dialog/Dialog.tsx";
 import { useMessages } from "../i18n/messages.tsx";
 import { AddField } from "../inspector/AddField.tsx";
+import { ColorField } from "../inspector/ColorField.tsx";
 import { TagList } from "../inspector/TagList.tsx";
 import { TextField } from "../inspector/TextField.tsx";
+import { nextColor } from "../settings/nextColor.ts";
 import { typeStyle } from "../settings/nodeColors.ts";
-
-/** New types get these colors in turn. */
-const NEW_TYPE_COLORS = ["#d6457a", "#2f9e8f", "#c77d0a", "#5b63d3", "#7a9a1f", "#a34fc0", "#3a8fc7", "#b5533c"];
 
 export interface TypesDialogProps {
   project: Project;
@@ -110,15 +109,12 @@ function TypeForm({ type, isNew, onChange, onRemove, children }: TypeFormProps) 
   return (
     <div className="pn-type" style={typeStyle(type.color)}>
       <div className="pn-type-head">
-        <label className="pn-field">
-          <span className="pn-field-label">{messages.types.color}</span>
-          <input
-            type="color"
-            value={type.color}
-            // Trying out colors is one undo step.
-            onChange={(event) => onChange({ color: event.target.value }, `color ${type.id}`)}
-          />
-        </label>
+        {/* Trying out colors is one undo step. */}
+        <ColorField
+          label={messages.types.color}
+          value={type.color}
+          onChange={(color) => onChange({ color }, `color ${type.id}`)}
+        />
         <TextField
           label={messages.inspector.name}
           value={type.name}
@@ -205,9 +201,4 @@ function FieldForm({ field, onChange, onRemove }: FieldFormProps) {
 
 function fieldOfKind(name: string, kind: FieldKind): TypeField {
   return kind === "choice" ? { name, kind, options: [] } : { name, kind };
-}
-
-function nextColor(types: readonly { readonly color: string }[]): string {
-  const unused = NEW_TYPE_COLORS.find((color) => types.every((type) => type.color !== color));
-  return unused ?? NEW_TYPE_COLORS[types.length % NEW_TYPE_COLORS.length] ?? "#6b7080";
 }

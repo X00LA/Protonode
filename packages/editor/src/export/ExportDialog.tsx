@@ -1,6 +1,6 @@
 import { useReactFlow } from "@xyflow/react";
 import { useState } from "react";
-import type { FlowNode } from "../canvas/flowElements.ts";
+import type { FlowEdge, FlowElement } from "../canvas/flowElements.ts";
 import { Dialog } from "../dialog/Dialog.tsx";
 import { useMessages } from "../i18n/messages.tsx";
 import type { ProjectEditor } from "../state/useProjectEditor.ts";
@@ -17,7 +17,7 @@ export interface ExportDialogProps {
 /** Saves the whole project as an image. */
 export function ExportDialog({ editor, onClose }: ExportDialogProps) {
   const messages = useMessages().export;
-  const { getNodes } = useReactFlow<FlowNode>();
+  const { getNodes, getEdges } = useReactFlow<FlowElement, FlowEdge>();
   const [format, setFormat] = useState<(typeof FORMATS)[number]>("png");
   const [isTransparent, setIsTransparent] = useState(false);
 
@@ -27,7 +27,8 @@ export function ExportDialog({ editor, onClose }: ExportDialogProps) {
     const svg = await createSvg({
       canvas,
       project: editor.project,
-      nodes: getNodes(),
+      elements: getNodes(),
+      edges: getEdges(),
       images: editor.images,
       isTransparent,
     });

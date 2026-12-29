@@ -51,6 +51,15 @@ export const tr: Messages = {
     remove: (name) => `${name} türünü sil`,
     removeHint: "Bir türü silersen düğümleri ve bağlantıları korunur ve standart bir tür alır.",
   },
+  groups: {
+    title: "Grup",
+    newName: "Yeni grup",
+    groupNodes: "Seçili düğümleri grupla",
+    nodeCount: (count) => `Düğümler: ${count}`,
+    collapse: "Grubu daralt",
+    expand: "Grubu genişlet",
+    hint: "Düğümleri çerçevenin içine veya dışına sürükleyin. Grubu silerseniz düğümleri korunur.",
+  },
   templates: {
     title: "Yeni proje",
     empty: "Boş proje",

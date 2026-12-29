@@ -25,8 +25,9 @@ The team server (Milestone 4) will be added as `apps/server`. It will reuse `cor
 packages/core/src/
   appearance/    Available languages and themes
   model/         Project, nodes, their status, connections, types and functions to create them
+  groups/        Which nodes belong to a group when something is moved or resized
   operations/    All possible changes, and undo/redo
-  search/        Search in nodes and connections, filter for nodes
+  search/        Search in nodes, groups and connections, filter for nodes
   format/        Reading and writing project files
   storage/       Interface for loading and saving
 packages/i18n/src/
@@ -36,10 +37,11 @@ packages/editor/src/
   Editor.tsx     Puts the parts of the interface together
   state/         Open project, unsaved changes, shortcuts
   canvas/        Display of nodes and connections (React Flow)
+  groups/        Display of groups, and functions to create them
   images/        Images of the open project
   export/        Export as PNG and SVG
   dialog/        Frame for all dialogs
-  inspector/     Side panel to edit the selected node or connection
+  inspector/     Side panel to edit the selected node, group or connection
   templates/     Built-in templates, and the dialog for new projects
   search/        Search field
   filter/        Filter panel, and which nodes are faded or hidden
@@ -66,6 +68,7 @@ Tests are in the `test` folder of each part. On every push to GitHub, `.github/w
 - **Changes are operations.** A project is never changed directly, only through an `Operation`. Operations that belong together form one undo step, and so does typing in one text field. The version history and the team server will use the same operations.
 - **The editor does not know where projects are stored.** It only uses the `ProjectStorage` interface.
 - **The window has no direct access to the computer.** It can only call the functions in `desktopBridge.ts`, and can only save to folders the user has chosen.
+- **What lies in the frame of a group belongs to it.** The center of a node decides. The project stores the membership, so moving a group is a single operation. Only the functions in `packages/core/src/groups` change it.
 - **Images are never deleted while undo needs them.** The project only contains their names. Files that are no longer used are deleted when saving.
 - **Project files are checked when opened.** Invalid files are rejected with a message.
 

@@ -1,9 +1,10 @@
 import type { Appearance, ProjectStorage } from "@protonode/core";
-import { ReactFlowProvider } from "@xyflow/react";
-import { useCallback, useEffect, useState } from "react";
+import { ReactFlowProvider, useReactFlow } from "@xyflow/react";
+import { useEffect, useState } from "react";
 import { Canvas } from "./canvas/Canvas.tsx";
 import "./editor.css";
 import { ExportDialog } from "./export/ExportDialog.tsx";
+import { useGrouping } from "./groups/useGrouping.ts";
 import { MessagesProvider, systemLanguage, useMessages } from "./i18n/messages.tsx";
 import { ImagesContext } from "./images/ProjectImage.tsx";
 import { Inspector } from "./inspector/Inspector.tsx";
@@ -83,8 +84,13 @@ function ProjectView({ editor, settings, onSettingsChange }: ProjectViewProps) {
   const [areTypesOpen, setAreTypesOpen] = useState(false);
   const [isExportOpen, setIsExportOpen] = useState(false);
   const [areSettingsOpen, setAreSettingsOpen] = useState(false);
-  const openNew = useCallback(() => setIsNewOpen(true), []);
-  useShortcuts(editor, openNew);
+  const { getNodes } = useReactFlow();
+  const { addGroup, groupNodes } = useGrouping(editor.project, editor.change);
+  const openNew = () => setIsNewOpen(true);
+  useShortcuts(editor, {
+    onNew: openNew,
+    onGroup: () => groupNodes(getNodes().filter(({ selected }) => selected).map(({ id }) => id)),
+  });
 
   return (
     <>
@@ -111,6 +117,7 @@ function ProjectView({ editor, settings, onSettingsChange }: ProjectViewProps) {
           project={editor.project}
           snapToGrid={settings.snapToGrid}
           onChange={editor.change}
+          onAddGroup={addGroup}
           onEditTypes={() => setAreTypesOpen(true)}
         />
         <Canvas
@@ -121,7 +128,12 @@ function ProjectView({ editor, settings, onSettingsChange }: ProjectViewProps) {
           onChange={editor.change}
           onAddImages={editor.addImages}
         />
-        <Inspector project={editor.project} onChange={editor.change} onAddImages={editor.addImages} />
+        <Inspector
+          project={editor.project}
+          onChange={editor.change}
+          onAddImages={editor.addImages}
+          onGroupNodes={groupNodes}
+        />
       </div>
       {isNewOpen && <NewProjectDialog editor={editor} onClose={() => setIsNewOpen(false)} />}
       {areTypesOpen && (

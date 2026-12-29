@@ -29,6 +29,7 @@ Features and functionality may change frequently, and stability is not guarantee
     <li><b>Typed nodes and connections:</b> characters, locations, items, mechanics, levels and story elements, linked by relations such as "requires" or "unlocks" ✅</li>
     <li><b>Own types:</b> add your own types for nodes and connections, for example quests with fields for text, numbers or a fixed choice ✅</li>
     <li><b>Templates:</b> start with a template for a role-playing game, a game world or game mechanics, or save your own ✅</li>
+    <li><b>Groups:</b> put nodes into named frames, move them together and collapse them ✅</li>
     <li><b>Rich content:</b> Markdown, tags, custom properties and images on every node ✅</li>
     <li><b>Status:</b> mark nodes as idea, planned, approved, finished, bugged and more, with colors and icons that stand out ✅</li>
     <li><b>Search:</b> find nodes and connections quickly ✅</li>
@@ -108,12 +109,13 @@ Features and functionality may change frequently, and stability is not guarantee
     <li><b>Add nodes:</b> click a node type in the bar on the left.</li>
     <li><b>Connect nodes:</b> choose the type of the connection in the toolbar, then drag from the dot on the right side of a node to the dot on the left side of another one.</li>
     <li><b>Add own types:</b> click "Edit types" below the node types. They belong to the open project.</li>
-    <li><b>Edit:</b> select a node or a connection and change it in the panel on the right.</li>
+    <li><b>Group nodes:</b> select them and press <kbd>Ctrl</kbd> + <kbd>G</kbd>, or add an empty group and drag nodes into it. Move a group by its title. The arrow next to the title collapses it.</li>
+    <li><b>Edit:</b> select a node, a group or a connection and change it in the panel on the right.</li>
     <li><b>Set a status:</b> tick it in the panel. This also works for several selected nodes. The status is added as a tag, so you can search for it.</li>
     <li><b>Add images:</b> use the button in the panel, or drag image files onto a node. The first image is shown on the node.</li>
-    <li><b>Filter:</b> open the filter in the top right corner of the canvas and tick what you want to see. Other nodes are faded, or hidden on request. Export always contains the whole project.</li>
+    <li><b>Filter:</b> open the filter in the top right corner of the canvas and tick what you want to see. Other nodes are faded, or hidden on request. Export contains them all the same.</li>
     <li><b>Save:</b> choose a folder for the project. Each project needs its own folder.</li>
-    <li><b>Export:</b> save the whole project as a PNG or SVG image.</li>
+    <li><b>Export:</b> save the whole project as a PNG or SVG image. Collapsed groups stay collapsed.</li>
 </ol>
 <p>Language, theme, node colors, snapping and the thickness of connections can be changed in the settings.</p>
 <p><b>Keyboard shortcuts:</b></p>
@@ -125,6 +127,7 @@ Features and functionality may change frequently, and stability is not guarantee
     <tr><td><kbd>Ctrl</kbd> + <kbd>Z</kbd></td><td>Undo</td></tr>
     <tr><td><kbd>Ctrl</kbd> + <kbd>Y</kbd> or <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Z</kbd></td><td>Redo</td></tr>
     <tr><td><kbd>Ctrl</kbd> + <kbd>F</kbd></td><td>Search</td></tr>
+    <tr><td><kbd>Ctrl</kbd> + <kbd>G</kbd></td><td>Group the selected nodes</td></tr>
     <tr><td><kbd>Shift</kbd> + drag</td><td>Select several nodes</td></tr>
     <tr><td>Arrow keys</td><td>Move the selected nodes</td></tr>
     <tr><td><kbd>Delete</kbd> or <kbd>Backspace</kbd></td><td>Delete the selection</td></tr>

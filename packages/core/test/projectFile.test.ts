@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   createConnection,
   createConnectionType,
+  createGroup,
   createImageName,
   createNode,
   createNodeType,
@@ -23,6 +24,7 @@ const hero = {
   images: [createImageName("image/png"), createImageName("image/jpeg")],
 };
 const castle = createNode("location", "Schloss Übersee", { x: 300, y: 0 });
+const north = { ...createGroup("North", "#2f9e8f", { x: -40, y: 260 }, { width: 400, height: 200 }), isCollapsed: true };
 const quest = {
   ...createNodeType("#1f6fe0"),
   name: "Quest",
@@ -33,11 +35,12 @@ const quest = {
   ] as const,
 };
 const rivals = { ...createConnectionType("#d92020"), name: "rivals" };
-const search = createNode(quest.id, "Search", { x: 0, y: 300 });
+const search = { ...createNode(quest.id, "Search", { x: 40, y: 40 }), group: north.id };
 const project: Project = {
   ...createProject("Test"),
   nodeTypes: [quest],
   connectionTypes: [rivals],
+  groups: [north],
   nodes: [hero, castle, search],
   connections: [createConnection("located-in", hero.id, castle.id), createConnection(rivals.id, hero.id, search.id)],
 };
@@ -46,6 +49,7 @@ const simple: Project = {
   ...project,
   nodeTypes: [],
   connectionTypes: [],
+  groups: [],
   nodes: [hero, castle],
   connections: project.connections.slice(0, 1),
 };
@@ -59,6 +63,23 @@ function change(edit: (data: any) => void, from = project): string {
 describe("project file", () => {
   it("keeps all data when saved and loaded", () => {
     expect(parseProject(serializeProject(project))).toEqual(project);
+  });
+
+  it("reads projects without groups, which builds between 0.2.0 and 0.3.0 have saved", () => {
+    const old = change((data) => {
+      delete data.groups;
+      for (const node of data.nodes) delete node.group;
+    }, simple);
+    expect(parseProject(old)).toEqual(simple);
+  });
+
+  it.each<[string, (data: any) => void]>([
+    ["a missing group", (data) => (data.nodes[0].group = "missing")],
+    ["the ID of a node for a group", (data) => (data.groups[0].id = data.nodes[0].id)],
+    ["a group without a size", (data) => delete data.groups[0].size],
+    ["a wrong color", (data) => (data.groups[0].color = "red")],
+  ])("rejects groups with %s", (_, edit) => {
+    expect(() => parseProject(change(edit))).toThrow(ProjectFormatError);
   });
 
   it("converts projects of version 1", () => {

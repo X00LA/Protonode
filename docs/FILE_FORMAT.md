@@ -40,6 +40,16 @@ my-game/
       "color": "#d92020"
     }
   ],
+  "groups": [
+    {
+      "id": "5b0c1f0e6d2a4c55a3b1f7d7f7a1c008",
+      "name": "The north",
+      "color": "#2f9e8f",
+      "position": { "x": 360, "y": 120 },
+      "size": { "width": 240, "height": 180 },
+      "isCollapsed": false
+    }
+  ],
   "nodes": [
     {
       "id": "5b0c1f0e6d2a4c55a3b1f7d7f7a1c002",
@@ -51,6 +61,7 @@ my-game/
       "tags": ["main character"],
       "properties": { "Age": "32" },
       "images": ["5b0c1f0e6d2a4c55a3b1f7d7f7a1c003.png"],
+      "group": null,
       "position": { "x": 100, "y": 200 }
     },
     {
@@ -63,7 +74,8 @@ my-game/
       "tags": [],
       "properties": {},
       "images": [],
-      "position": { "x": 400, "y": 200 }
+      "group": "5b0c1f0e6d2a4c55a3b1f7d7f7a1c008",
+      "position": { "x": 40, "y": 80 }
     }
   ],
   "connections": [
@@ -78,7 +90,7 @@ my-game/
 }
 ```
 
-All fields are required, except `stage` and `flags`. Empty texts, lists and objects are allowed. Protonode does not keep fields that are not described here when it saves a project.
+All fields are required, except `groups`, `group`, `stage` and `flags`. Empty texts, lists and objects are allowed. Protonode does not keep fields that are not described here when it saves a project.
 
 ## Project
 
@@ -89,6 +101,7 @@ All fields are required, except `stage` and `flags`. Empty texts, lists and obje
 | `name` | Text | Name of the project |
 | `nodeTypes` | List | Node types that users have added, see [Types](#types) |
 | `connectionTypes` | List | Connection types that users have added, see [Types](#types) |
+| `groups` | List | See [Groups](#groups). May be missing |
 | `nodes` | List | See [Nodes](#nodes) |
 | `connections` | List | See [Connections](#connections) |
 
@@ -117,7 +130,7 @@ The values are in the `properties` of the nodes, always as text. Numbers have a 
 
 | Field | Type | Meaning |
 |---|---|---|
-| `id` | Text | Unique among all nodes, never changes |
+| `id` | Text | Unique among all nodes and groups, never changes |
 | `type` | Text | `generic`, `character`, `location`, `item`, `mechanic`, `level`, `story` or the ID of a node type of the project |
 | `name` | Text | Name in plain text |
 | `stage` | Text or `null` | `idea`, `considered`, `planned`, `approved` or `finished`. `null` or missing: no stage |
@@ -126,7 +139,23 @@ The values are in the `properties` of the nodes, always as text. Numbers have a 
 | `tags` | List of texts | Tags. Those that Protonode shows for the stage and the flags are not included. |
 | `properties` | Object with texts | Custom properties: the name of the property and its value |
 | `images` | List of texts | File names of the images in the `images` folder. The canvas shows the first one. |
-| `position` | Object | Top left corner of the node on the canvas: `x` grows to the right, `y` grows downwards |
+| `group` | Text or `null` | ID of the group that contains the node. `null` or missing: no group |
+| `position` | Object | Top left corner of the node: `x` grows to the right, `y` grows downwards. For nodes in a group, the distance from the top left corner of the group; for all others, the position on the canvas |
+
+## Groups
+
+A group is a frame with a name. It contains the nodes that have its ID as `group`.
+
+| Field | Type | Meaning |
+|---|---|---|
+| `id` | Text | Unique among all nodes and groups, never changes |
+| `name` | Text | Name in plain text |
+| `color` | Text | Color with six hexadecimal digits, such as `#1f6fe0` |
+| `position` | Object | Top left corner of the frame on the canvas: `x` and `y` |
+| `size` | Object | `width` and `height` of the frame, also while the group is collapsed |
+| `isCollapsed` | `true` or `false` | Whether Protonode shows only a small box instead of the frame and its nodes |
+
+Later groups in the list are on top of earlier ones. Groups cannot contain other groups.
 
 ## Connections
 
@@ -158,4 +187,4 @@ Protonode opens projects of all older versions and saves them in the current one
 |---|---|---|
 | 1 | 0.1.0 | First version |
 | 2 | 0.2.0 | Nodes have `images`, `stage` and `flags` |
-| 3 | 0.3.0 | Projects have `nodeTypes` and `connectionTypes` |
+| 3 | 0.3.0 | Projects have `nodeTypes`, `connectionTypes` and `groups`, nodes have `group` |

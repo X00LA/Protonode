@@ -1,4 +1,4 @@
-import type { Position, Project, ProjectConnection, ProjectNode } from "./project.ts";
+import type { Position, Project, ProjectConnection, ProjectGroup, ProjectNode, Size } from "./project.ts";
 import type { ConnectionType, NodeType } from "./types.ts";
 
 // Available in browsers and in Node.js, but not part of the plain language library.
@@ -14,7 +14,7 @@ export function createId(): string {
 }
 
 export function createProject(name: string): Project {
-  return { id: createId(), name, nodeTypes: [], connectionTypes: [], nodes: [], connections: [] };
+  return { id: createId(), name, nodeTypes: [], connectionTypes: [], groups: [], nodes: [], connections: [] };
 }
 
 export function createNode(type: string, name: string, position: Position): ProjectNode {
@@ -28,8 +28,13 @@ export function createNode(type: string, name: string, position: Position): Proj
     tags: [],
     properties: {},
     images: [],
+    group: null,
     position,
   };
+}
+
+export function createGroup(name: string, color: string, position: Position, size: Size): ProjectGroup {
+  return { id: createId(), name, color, position, size, isCollapsed: false };
 }
 
 export function createNodeType(color: string): NodeType {

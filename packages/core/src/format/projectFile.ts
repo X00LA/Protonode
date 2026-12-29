@@ -1,5 +1,5 @@
 import { isImageName } from "../model/images.ts";
-import type { Position, Project, ProjectConnection, ProjectNode } from "../model/project.ts";
+import type { Position, Project, ProjectConnection, ProjectGroup, ProjectNode, Size } from "../model/project.ts";
 import { NODE_FLAGS, NODE_STAGES, sortFlags, type NodeFlag, type NodeStage } from "../model/status.ts";
 import {
   BUILT_IN_CONNECTION_TYPES,
@@ -55,6 +55,7 @@ export function parseProject(content: string): Project {
     name: readString(root.name, "name"),
     nodeTypes,
     connectionTypes,
+    groups: readOptional(root.groups, [], (groups) => readArray(groups, "groups", readGroup)),
     nodes: readArray(root.nodes, "nodes", (node, path) => readNode(node, path, nodeTypeIds)),
     connections: readArray(root.connections, "connections", (connection, path) =>
       readConnection(connection, path, connectionTypeIds),
@@ -124,12 +125,25 @@ function readNode(value: unknown, path: string, types: readonly string[]): Proje
       ]),
     ),
     images: readArray(node.images, `${path}.images`, readImageName),
+    group: readOptional(node.group, null, (group) => readString(group, `${path}.group`)),
     position: readPosition(node.position, `${path}.position`),
   };
 }
 
+function readGroup(value: unknown, path: string): ProjectGroup {
+  const group = readObject(value, path);
+  return {
+    id: readString(group.id, `${path}.id`),
+    name: readString(group.name, `${path}.name`),
+    color: readColor(group.color, `${path}.color`),
+    position: readPosition(group.position, `${path}.position`),
+    size: readSize(group.size, `${path}.size`),
+    isCollapsed: readBoolean(group.isCollapsed, `${path}.isCollapsed`),
+  };
+}
+
 function readStage(value: unknown, path: string): NodeStage | null {
-  return value === undefined || value === null ? null : readOneOf(value, NODE_STAGES, path);
+  return readOptional(value, null, (stage) => readOneOf(stage, NODE_STAGES, path));
 }
 
 function readFlags(value: unknown, path: string): NodeFlag[] {
@@ -153,17 +167,35 @@ function readPosition(value: unknown, path: string): Position {
   return { x: readNumber(position.x, `${path}.x`), y: readNumber(position.y, `${path}.y`) };
 }
 
+function readSize(value: unknown, path: string): Size {
+  const size = readObject(value, path);
+  return { width: readNumber(size.width, `${path}.width`), height: readNumber(size.height, `${path}.height`) };
+}
+
 function checkReferences(project: Project): void {
   const nodeIds = new Set(project.nodes.map(({ id }) => id));
+  const groupIds = new Set(project.groups.map(({ id }) => id));
   const connectionIds = new Set(project.connections.map(({ id }) => id));
-  if (nodeIds.size !== project.nodes.length || connectionIds.size !== project.connections.length) {
+  const nodeAndGroupIds = new Set([...nodeIds, ...groupIds]);
+  if (
+    nodeAndGroupIds.size !== project.nodes.length + project.groups.length ||
+    connectionIds.size !== project.connections.length
+  ) {
     throw new ProjectFormatError("The file contains duplicate IDs");
+  }
+  for (const { id, group } of project.nodes) {
+    if (group !== null && !groupIds.has(group)) throw new ProjectFormatError(`Node ${id} is in a missing group`);
   }
   for (const { id, from, to } of project.connections) {
     if (!nodeIds.has(from) || !nodeIds.has(to)) {
       throw new ProjectFormatError(`Connection ${id} points to a missing node`);
     }
   }
+}
+
+/** `null` counts as missing. */
+function readOptional<T>(value: unknown, missing: T, read: (value: unknown) => T): T {
+  return value === undefined || value === null ? missing : read(value);
 }
 
 function readObject(value: unknown, path: string): Record<string, unknown> {
@@ -195,6 +227,11 @@ function readImageName(value: unknown, path: string): string {
 
 function readNumber(value: unknown, path: string): number {
   if (typeof value !== "number") fail(path, "a number");
+  return value;
+}
+
+function readBoolean(value: unknown, path: string): boolean {
+  if (typeof value !== "boolean") fail(path, "true or false");
   return value;
 }
 
