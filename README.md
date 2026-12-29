@@ -35,7 +35,10 @@ Features and functionality may change frequently, and stability is not guarantee
     <li><b>Open file format:</b> projects are normal folders with a readable, <a href="docs/FILE_FORMAT.md">documented</a> JSON file ✅</li>
     <li><b>Export:</b> save a project as PNG or SVG ✅</li>
     <li><b>Filters:</b> keep an overview of large projects ✴️</li>
+    <li><b>Tables and files:</b> keep tables, XML, Lua and other files directly in the nodes ✴️</li>
+    <li><b>Formulas:</b> write mathematical formulas and calculate with the values of nodes ✴️</li>
     <li><b>Team server:</b> work on projects together in the browser over the local network ✴️</li>
+    <li><b>Office integration:</b> documents from OpenOffice, LibreOffice, Microsoft Office, OnlyOffice and Google Docs ✴️</li>
     <li><b>Optional AI assistance:</b> local models or online providers ✴️</li>
     <li><b>Plugins:</b> extend Protonode with your own node types, formats and tools ✴️</li>
 </ul>
@@ -134,9 +137,11 @@ Features and functionality may change frequently, and stability is not guarantee
 <ul>
     <li><b>Milestone 1:</b> Usable editor (done)</li>
     <li><b>Milestone 2:</b> Larger projects</li>
-    <li><b>Milestone 3:</b> Team server</li>
-    <li><b>Milestone 4:</b> AI assistance</li>
-    <li><b>Milestone 5:</b> Plugins</li>
+    <li><b>Milestone 3:</b> Tables, files and formulas</li>
+    <li><b>Milestone 4:</b> Team server</li>
+    <li><b>Milestone 5:</b> Office programs and Google Docs</li>
+    <li><b>Milestone 6:</b> AI assistance</li>
+    <li><b>Milestone 7:</b> Plugins</li>
 </ul>
 <br><br>
 <p><img src="https://img.shields.io/badge/CHANGELOG-%20-crimson?logo=kedro&logoColor=white&logoSize=auto&labelColor=crimson" alt="changelog"></p>

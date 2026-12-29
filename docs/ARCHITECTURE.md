@@ -17,7 +17,7 @@ The desktop app also uses `i18n` directly, for the texts of its system dialogs.
 
 The TypeScript settings of each part enforce this: a file access in the editor, for example, does not compile.
 
-The team server (Milestone 3) will be added as `apps/server`. It will reuse `core` and show the same `editor` in the browser.
+The team server (Milestone 4) will be added as `apps/server`. It will reuse `core` and show the same `editor` in the browser.
 
 ## Where to find what
 
