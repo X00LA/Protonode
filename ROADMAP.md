@@ -71,7 +71,9 @@ Goal: keep a concept with hundreds of nodes manageable.
 
 - [x] Custom node types with their own names, colors and fields (text, number or choice)
 - [x] Custom connection types with their own names and colors
-- [ ] Project templates for common game and worldbuilding setups
+- [x] Project templates for common game and worldbuilding setups
+- [x] Save own projects as templates
+- [ ] More templates to download, and import and export of templates
 - [x] Status of nodes with colors, icons and automatic tags
 - [x] Filter by type, status, tag and property
 - [ ] Groups and nested diagrams

@@ -11,19 +11,21 @@ export interface ToolbarProps {
   onConnectionTypeChange(type: string): void;
   theme: Theme;
   onThemeChange(theme: Theme): void;
+  onNew(): void;
   onOpenExport(): void;
   onOpenSettings(): void;
 }
 
 export function Toolbar(props: ToolbarProps) {
-  const { editor, connectionType, onConnectionTypeChange, theme, onThemeChange, onOpenExport, onOpenSettings } = props;
+  const { editor, connectionType, onConnectionTypeChange, theme, onThemeChange } = props;
+  const { onNew, onOpenExport, onOpenSettings } = props;
   const messages = useMessages();
   const { connectionTypeNames } = useTypes();
 
   return (
     <header className="pn-toolbar">
       <div className="pn-toolbar-group">
-        <button type="button" aria-keyshortcuts="Control+N" onClick={editor.create}>
+        <button type="button" aria-keyshortcuts="Control+N" onClick={onNew}>
           {messages.toolbar.new}
         </button>
         <button type="button" aria-keyshortcuts="Control+O" onClick={editor.open}>

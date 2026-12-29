@@ -1,8 +1,8 @@
-import { mkdtemp, readdir, rm } from "node:fs/promises";
+import { mkdir, mkdtemp, readdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, expect, it } from "vitest";
-import { hasProjectFile, readProjectFile, writeProjectFile } from "../src/main/projectFiles.ts";
+import { hasProjectFile, listProjectFolders, readProjectFile, writeProjectFile } from "../src/main/projectFiles.ts";
 
 let folder: string;
 
@@ -23,6 +23,15 @@ it("creates a missing folder", async () => {
   const newFolder = join(folder, "my-game");
   await writeProjectFile(newFolder, "content");
   expect(await hasProjectFile(newFolder)).toBe(true);
+});
+
+it("lists only folders with a project", async () => {
+  await writeProjectFile(join(folder, "a"), "content");
+  await writeProjectFile(join(folder, "b"), "content");
+  await mkdir(join(folder, "empty"));
+  await writeFile(join(folder, "file.txt"), "content");
+  expect(await listProjectFolders(folder)).toEqual([join(folder, "a"), join(folder, "b")]);
+  expect(await listProjectFolders(join(folder, "missing"))).toEqual([]);
 });
 
 it("recognizes a folder without a project", async () => {

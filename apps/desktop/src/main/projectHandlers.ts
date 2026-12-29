@@ -4,8 +4,15 @@ import { messages } from "./appearance.ts";
 import { hasProjectFile, readProjectFile, writeProjectFile } from "./projectFiles.ts";
 import { listImages, readImage, removeUnusedImages, writeImage } from "./projectImages.ts";
 
-/** Folders the user has chosen in a dialog. The window cannot read or write projects anywhere else. */
+/**
+ * Folders the user has chosen in a dialog, and those of templates.
+ * The window cannot read or write projects anywhere else.
+ */
 const allowedFolders = new Set<string>();
+
+export function allowFolder(folder: string): void {
+  allowedFolders.add(folder);
+}
 
 export function registerProjectHandlers(): void {
   ipcMain.handle(CHANNELS.openProject, async (event) => {
@@ -13,7 +20,7 @@ export function registerProjectHandlers(): void {
     if (folder === null) return null;
     if (!(await hasProjectFile(folder))) throw new Error(messages().noProject);
     const content = await readProjectFile(folder);
-    allowedFolders.add(folder);
+    allowFolder(folder);
     return { content, location: folder };
   });
 
@@ -50,7 +57,7 @@ async function chooseNewFolder(event: IpcMainInvokeEvent): Promise<string | null
   });
   if (folder === null) return null;
   if ((await hasProjectFile(folder)) && !(await confirmReplace(event, folder))) return null;
-  allowedFolders.add(folder);
+  allowFolder(folder);
   return folder;
 }
 

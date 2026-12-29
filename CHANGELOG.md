@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- **Project templates:** start a new project with types and example nodes for a role-playing game, a game world or game mechanics, in all languages
+- **Own templates:** save a project as a template, with or without its nodes
 - **Own node types:** with a name, a color and fields that every node of the type offers as properties
 - **Kinds of fields:** text, number or a choice of fixed options
 - **Own connection types:** with a name and a color
@@ -15,6 +17,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- "New" opens a window to choose a template or an empty project
 - Projects are saved in version 3 of the file format. Older projects are converted when they are saved. Protonode 0.2.0 and older cannot open the new version.
 
 ## [0.2.0] - 2026-12-29

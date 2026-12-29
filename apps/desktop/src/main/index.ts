@@ -2,12 +2,14 @@ import { app, BrowserWindow, Menu } from "electron";
 import { registerAppearanceHandler } from "./appearance.ts";
 import { registerExportHandler } from "./exportHandler.ts";
 import { registerProjectHandlers } from "./projectHandlers.ts";
+import { registerTemplateHandlers } from "./templateHandlers.ts";
 import { createWindow } from "./window.ts";
 
 // The toolbar covers all actions. macOS needs its menu for shortcuts such as Cmd+Q.
 if (process.platform !== "darwin") Menu.setApplicationMenu(null);
 
 registerProjectHandlers();
+registerTemplateHandlers();
 registerAppearanceHandler();
 registerExportHandler();
 

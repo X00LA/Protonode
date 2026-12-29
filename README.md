@@ -28,6 +28,7 @@ Features and functionality may change frequently, and stability is not guarantee
     <li><b>Visual editor:</b> create, move and connect nodes by drag and drop, on a grid with optional snapping ✅</li>
     <li><b>Typed nodes and connections:</b> characters, locations, items, mechanics, levels and story elements, linked by relations such as "requires" or "unlocks" ✅</li>
     <li><b>Own types:</b> add your own types for nodes and connections, for example quests with fields for text, numbers or a fixed choice ✅</li>
+    <li><b>Templates:</b> start with a template for a role-playing game, a game world or game mechanics, or save your own ✅</li>
     <li><b>Rich content:</b> Markdown, tags, custom properties and images on every node ✅</li>
     <li><b>Status:</b> mark nodes as idea, planned, approved, finished, bugged and more, with colors and icons that stand out ✅</li>
     <li><b>Search:</b> find nodes and connections quickly ✅</li>
@@ -103,6 +104,7 @@ Features and functionality may change frequently, and stability is not guarantee
 <br><br>
 <p><img src="https://img.shields.io/badge/USAGE-%20-slateblue?logo=kedro&logoColor=white&logoSize=auto&labelColor=slateblue" alt="usage"></p>
 <ol>
+    <li><b>Start a project:</b> click "New" and choose a template or an empty project. There you can also save the open project as a template.</li>
     <li><b>Add nodes:</b> click a node type in the bar on the left.</li>
     <li><b>Connect nodes:</b> choose the type of the connection in the toolbar, then drag from the dot on the right side of a node to the dot on the left side of another one.</li>
     <li><b>Add own types:</b> click "Edit types" below the node types. They belong to the open project.</li>

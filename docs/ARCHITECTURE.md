@@ -40,6 +40,7 @@ packages/editor/src/
   export/        Export as PNG and SVG
   dialog/        Frame for all dialogs
   inspector/     Side panel to edit the selected node or connection
+  templates/     Built-in templates, and the dialog for new projects
   search/        Search field
   filter/        Filter panel, and which nodes are faded or hidden
   status/        Colors and icons for the status of nodes
@@ -71,6 +72,8 @@ Tests are in the `test` folder of each part. On every push to GitHub, `.github/w
 ## Project files
 
 A project is a folder. It contains `protonode.json` and the images as separate files. All details are in [FILE_FORMAT.md](FILE_FORMAT.md).
+
+Templates that users save are project folders as well. The desktop app keeps them in the folder `templates` of its data folder. The built-in templates are in `packages/editor/src/templates/builtInTemplates.ts`, and their texts in `packages/i18n`.
 
 When the format changes, increase `FORMAT_VERSION`, convert older versions in `convertOldVersion` and describe the change in that document.
 

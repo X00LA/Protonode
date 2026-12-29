@@ -1,6 +1,6 @@
 import type { Appearance, ProjectStorage } from "@protonode/core";
 import { ReactFlowProvider } from "@xyflow/react";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Canvas } from "./canvas/Canvas.tsx";
 import "./editor.css";
 import { ExportDialog } from "./export/ExportDialog.tsx";
@@ -11,6 +11,7 @@ import { SettingsDialog } from "./settings/SettingsDialog.tsx";
 import { settingsStyle, useSettings, type Settings } from "./settings/useSettings.ts";
 import { useProjectEditor, type ProjectEditor } from "./state/useProjectEditor.ts";
 import { useShortcuts } from "./state/useShortcuts.ts";
+import { NewProjectDialog } from "./templates/NewProjectDialog.tsx";
 import { NodePalette } from "./toolbar/NodePalette.tsx";
 import { Toolbar } from "./toolbar/Toolbar.tsx";
 import { TypesProvider, useTypes } from "./types/projectTypes.tsx";
@@ -53,7 +54,6 @@ interface WorkspaceProps {
 
 function Workspace({ storage, settings, onSettingsChange }: WorkspaceProps) {
   const editor = useProjectEditor(storage);
-  useShortcuts(editor);
 
   return (
     // A new key per project resets selection, filter and viewport when another project is opened.
@@ -79,9 +79,12 @@ function ProjectView({ editor, settings, onSettingsChange }: ProjectViewProps) {
   const [chosenConnectionType, setConnectionType] = useState("related");
   // The chosen type might have been deleted.
   const connectionType = connectionTypes.has(chosenConnectionType) ? chosenConnectionType : "related";
+  const [isNewOpen, setIsNewOpen] = useState(false);
   const [areTypesOpen, setAreTypesOpen] = useState(false);
   const [isExportOpen, setIsExportOpen] = useState(false);
   const [areSettingsOpen, setAreSettingsOpen] = useState(false);
+  const openNew = useCallback(() => setIsNewOpen(true), []);
+  useShortcuts(editor, openNew);
 
   return (
     <>
@@ -91,6 +94,7 @@ function ProjectView({ editor, settings, onSettingsChange }: ProjectViewProps) {
         onConnectionTypeChange={setConnectionType}
         theme={settings.theme}
         onThemeChange={(theme) => onSettingsChange({ theme })}
+        onNew={openNew}
         onOpenExport={() => setIsExportOpen(true)}
         onOpenSettings={() => setAreSettingsOpen(true)}
       />
@@ -119,6 +123,7 @@ function ProjectView({ editor, settings, onSettingsChange }: ProjectViewProps) {
         />
         <Inspector project={editor.project} onChange={editor.change} onAddImages={editor.addImages} />
       </div>
+      {isNewOpen && <NewProjectDialog editor={editor} onClose={() => setIsNewOpen(false)} />}
       {areTypesOpen && (
         <TypesDialog project={editor.project} onChange={editor.change} onClose={() => setAreTypesOpen(false)} />
       )}

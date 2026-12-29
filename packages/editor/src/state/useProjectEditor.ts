@@ -1,6 +1,7 @@
 import {
   applyStep,
   createHistory,
+  createId,
   createProject,
   imagesInHistory,
   redo,
@@ -8,6 +9,7 @@ import {
   type Operation,
   type Project,
   type ProjectStorage,
+  type StoredProject,
 } from "@protonode/core";
 import { useEffect, useRef, useState } from "react";
 import { useMessages } from "../i18n/messages.tsx";
@@ -26,11 +28,18 @@ export interface ProjectEditor {
   addImages(nodeId: string, files: readonly File[]): Promise<void>;
   undo(): void;
   redo(): void;
-  create(): void;
+  /** Shows a new project. The images of a template are loaded from `templateLocation`. */
+  create(project: Project, templateLocation?: string): Promise<void>;
   open(): Promise<void>;
   save(): Promise<void>;
   exportFile(name: string, create: () => Promise<Uint8Array>): Promise<void>;
   dismissError(): void;
+  /** Templates of the user. Errors are passed on to the caller. */
+  templates: {
+    list(): Promise<StoredProject[]>;
+    save(project: Project): Promise<void>;
+    remove(location: string): Promise<void>;
+  };
 }
 
 interface SavedState {
@@ -62,11 +71,11 @@ export function useProjectEditor(storage: ProjectStorage): ProjectEditor {
     return () => window.removeEventListener("beforeunload", warn);
   }, [hasUnsavedChanges]);
 
-  const show = (next: Project, location: string | null) => {
+  const show = (next: Project, location: string | null, nextImages = createImageStore(location)) => {
     const newHistory = createHistory(next);
     setHistory(newHistory);
     images.dispose();
-    setImages(createImageStore(location));
+    setImages(nextImages);
     setSaved({ revision: newHistory.revision, location });
     setError(null);
   };
@@ -109,9 +118,14 @@ export function useProjectEditor(storage: ProjectStorage): ProjectEditor {
     },
     undo: () => setHistory(undo),
     redo: () => setHistory(redo),
-    create: () => {
-      if (!isStorageBusy.current && mayDiscardChanges()) show(createProject("Untitled project"), null);
-    },
+    create: (next, templateLocation) =>
+      withStorage(async () => {
+        if (!mayDiscardChanges()) return;
+        const nextImages = createImageStore(templateLocation ?? null);
+        // All of them now, because they have to be saved with the new project. Missing files are shown on the nodes.
+        await Promise.allSettled(next.nodes.flatMap((node) => node.images).map((name) => nextImages.load(name)));
+        show({ ...next, id: createId() }, null, nextImages);
+      }, messages.openFailed),
     open: () =>
       withStorage(async () => {
         if (!mayDiscardChanges()) return;
@@ -131,5 +145,15 @@ export function useProjectEditor(storage: ProjectStorage): ProjectEditor {
     exportFile: (name, create) =>
       withStorage(async () => storage.exportFile(name, await create()), messages.exportFailed),
     dismissError: () => setError(null),
+    templates: {
+      list: () => storage.listTemplates(),
+      save: (template) => {
+        const names = template.nodes.flatMap((node) => node.images);
+        // Loads images that have not been shown yet. Missing ones are left out.
+        const read = (name: string) => images.load(name).then(() => images.read(name), () => null);
+        return storage.saveTemplate(template, { names, read });
+      },
+      remove: (location) => storage.removeTemplate(location),
+    },
   };
 }

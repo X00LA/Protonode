@@ -14,6 +14,11 @@ export interface DesktopBridge {
   saveImage(name: string, content: Uint8Array, location: string): Promise<void>;
   /** Lets the user choose where to save an exported PNG or SVG file. */
   exportFile(name: string, content: Uint8Array): Promise<void>;
+  /** Templates of the user. Their locations can be used like project folders. */
+  listTemplates(): Promise<{ content: string; location: string }[]>;
+  /** Returns the location for a new template. It exists as soon as something is saved there. */
+  createTemplateFolder(): Promise<string>;
+  removeTemplate(location: string): Promise<void>;
   /** Language and theme for dialogs and the window frame. */
   setAppearance(appearance: Appearance): Promise<void>;
 }
@@ -26,5 +31,8 @@ export const CHANNELS = {
   loadImage: "project:load-image",
   saveImage: "project:save-image",
   exportFile: "app:export-file",
+  listTemplates: "template:list",
+  createTemplateFolder: "template:create-folder",
+  removeTemplate: "template:remove",
   setAppearance: "app:set-appearance",
 } as const satisfies Record<keyof DesktopBridge, string>;

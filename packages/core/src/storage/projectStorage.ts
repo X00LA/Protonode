@@ -33,4 +33,11 @@ export interface ProjectStorage {
 
   /** Lets the user choose where to put an exported file. Does nothing if they cancel. */
   exportFile(name: string, content: Uint8Array): Promise<void>;
+
+  /** Templates that the user has saved. `loadImage` also loads their images. */
+  listTemplates(): Promise<StoredProject[]>;
+
+  saveTemplate(project: Project, images: ImagesToSave): Promise<void>;
+
+  removeTemplate(location: string): Promise<void>;
 }

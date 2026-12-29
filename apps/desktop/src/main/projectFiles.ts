@@ -1,5 +1,5 @@
 import { PROJECT_FILE_NAME } from "@protonode/core";
-import { access, mkdir, readFile, rename, writeFile } from "node:fs/promises";
+import { access, mkdir, readdir, readFile, rename, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
 export async function hasProjectFile(folder: string): Promise<boolean> {
@@ -9,6 +9,17 @@ export async function hasProjectFile(folder: string): Promise<boolean> {
   } catch {
     return false;
   }
+}
+
+/** All folders with a project directly inside `parent`. */
+export async function listProjectFolders(parent: string): Promise<string[]> {
+  const names = await readdir(parent).catch((error: NodeJS.ErrnoException) => {
+    if (error.code === "ENOENT") return [];
+    throw error;
+  });
+  const folders = names.map((name) => join(parent, name));
+  const areProjects = await Promise.all(folders.map(hasProjectFile));
+  return folders.filter((_folder, index) => areProjects[index]);
 }
 
 export function readProjectFile(folder: string): Promise<string> {

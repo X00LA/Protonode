@@ -283,7 +283,7 @@
   border-left: 1px solid var(--pn-border);
 }
 
-:is(.pn-inspector, .pn-filter, .pn-type) :is(input, textarea, select) {
+:is(.pn-inspector, .pn-filter, .pn-type, .pn-save-template) :is(input, textarea, select) {
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
@@ -507,6 +507,33 @@
 
 .pn-types {
   gap: 8px;
+}
+
+.pn-template-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pn-template {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.pn-save-template {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid var(--pn-border);
+}
+
+.pn-save-template button {
+  align-self: flex-start;
 }
 
 .pn-type {
