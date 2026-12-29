@@ -1,3 +1,5 @@
+import type { NodeFlag, NodeStage } from "./status.ts";
+
 export const NODE_TYPES = [
   "generic",
   "character",
@@ -23,6 +25,8 @@ export interface ProjectNode {
   readonly id: string;
   readonly type: NodeType;
   readonly name: string;
+  readonly stage: NodeStage | null;
+  readonly flags: readonly NodeFlag[];
   /** Markdown */
   readonly description: string;
   readonly tags: readonly string[];

@@ -69,7 +69,8 @@ Goal: keep a concept with hundreds of nodes manageable.
 
 - [ ] Custom node and connection types with their own fields
 - [ ] Project templates for common game and worldbuilding setups
-- [ ] Filter by type, tag and property
+- [x] Status of nodes with colors, icons and automatic tags
+- [ ] Filter by type, status, tag and property
 - [ ] Groups and nested diagrams
 - [ ] Version history with restore
 - [ ] Share a project as a single file

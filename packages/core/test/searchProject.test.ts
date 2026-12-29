@@ -1,14 +1,21 @@
 import { expect, it } from "vitest";
-import { createConnection, createNode, createProject, searchProject, type Project, type TypeNames } from "../src/index.ts";
+import {
+  createConnection,
+  createNode,
+  createProject,
+  searchProject,
+  type Project,
+  type SearchableNames,
+} from "../src/index.ts";
 
 const position = { x: 0, y: 0 };
 const castle = { ...createNode("location", "Schloss Übersee", position), description: "Home of Mira" };
 const mira = { ...createNode("character", "Mira", position), tags: ["hero"], properties: { Age: "32" } };
-const key = createNode("item", "Rusty key", position);
+const key = { ...createNode("item", "Rusty key", position), stage: "planned", flags: ["bugged"] } as const;
 const opens = { ...createConnection("unlocks", key.id, castle.id), label: "opens the gate" };
 const project: Project = { ...createProject("Test"), nodes: [castle, mira, key], connections: [opens] };
 
-const typeNames: TypeNames = {
+const names: SearchableNames = {
   nodeTypes: {
     generic: "Knoten",
     character: "Charakter",
@@ -17,6 +24,17 @@ const typeNames: TypeNames = {
     mechanic: "Mechanik",
     level: "Level",
     story: "Story-Element",
+  },
+  statuses: {
+    idea: "Idee",
+    considered: "In Erwägung",
+    planned: "Geplant",
+    approved: "Genehmigt",
+    finished: "Fertig",
+    bugged: "Fehlerhaft",
+    "needs-testing": "Muss getestet werden",
+    "needs-discussion": "Diskussionsbedarf",
+    "on-hold": "Pausiert",
   },
   connectionTypes: {
     related: "hängt zusammen mit",
@@ -27,7 +45,7 @@ const typeNames: TypeNames = {
 };
 
 const search = (query: string) =>
-  searchProject(project, query, typeNames).map((result) =>
+  searchProject(project, query, names).map((result) =>
     result.kind === "node" ? result.node.name : result.connection.label,
   );
 
@@ -37,6 +55,8 @@ it.each([
   ["tags", "hero", ["Mira"]],
   ["property names and values", "age 32", ["Mira"]],
   ["type names", "gegenstand", ["Rusty key"]],
+  ["the stage", "geplant", ["Rusty key"]],
+  ["flags", "fehlerhaft", ["Rusty key"]],
   ["connections by label", "gate", ["opens the gate"]],
   ["connections by type", "schaltet", ["opens the gate"]],
   ["all words, in any order", "key rusty", ["Rusty key"]],

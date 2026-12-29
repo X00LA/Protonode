@@ -26,6 +26,8 @@ my-game/
       "id": "5b0c1f0e6d2a4c55a3b1f7d7f7a1c002",
       "type": "character",
       "name": "Hero",
+      "stage": "approved",
+      "flags": ["needs-testing"],
       "description": "A **brave** knight from the north",
       "tags": ["main character"],
       "properties": { "Age": "32" },
@@ -36,6 +38,8 @@ my-game/
       "id": "5b0c1f0e6d2a4c55a3b1f7d7f7a1c004",
       "type": "location",
       "name": "Castle",
+      "stage": null,
+      "flags": [],
       "description": "",
       "tags": [],
       "properties": {},
@@ -55,7 +59,7 @@ my-game/
 }
 ```
 
-All fields are required. Empty texts, lists and objects are allowed. Protonode does not keep fields that are not described here when it saves a project.
+All fields are required, except `stage` and `flags`. Empty texts, lists and objects are allowed. Protonode does not keep fields that are not described here when it saves a project.
 
 ## Project
 
@@ -74,8 +78,10 @@ All fields are required. Empty texts, lists and objects are allowed. Protonode d
 | `id` | Text | Unique among all nodes, never changes |
 | `type` | Text | `generic`, `character`, `location`, `item`, `mechanic`, `level` or `story` |
 | `name` | Text | Name in plain text |
+| `stage` | Text or `null` | `idea`, `considered`, `planned`, `approved` or `finished`. `null` or missing: no stage |
+| `flags` | List of texts | Any of `bugged`, `needs-testing`, `needs-discussion` and `on-hold`. May be missing |
 | `description` | Text | Description in Markdown |
-| `tags` | List of texts | Tags |
+| `tags` | List of texts | Tags. Those that Protonode shows for the stage and the flags are not included. |
 | `properties` | Object with texts | Custom properties: the name of the property and its value |
 | `images` | List of texts | File names of the images in the `images` folder. The canvas shows the first one. |
 | `position` | Object | Top left corner of the node on the canvas: `x` grows to the right, `y` grows downwards |
@@ -109,4 +115,4 @@ Protonode opens projects of all older versions and saves them in the current one
 | Version | Since | Changes |
 |---|---|---|
 | 1 | 0.1.0 | First version |
-| 2 | 0.2.0 | Nodes have `images` |
+| 2 | 0.2.0 | Nodes have `images`, `stage` and `flags` |

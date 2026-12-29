@@ -24,7 +24,7 @@ The team server (Milestone 3) will be added as `apps/server`. It will reuse `cor
 ```
 packages/core/src/
   appearance/    Available languages and themes
-  model/         Project, nodes, connections and functions to create them
+  model/         Project, nodes, their status, connections and functions to create them
   operations/    All possible changes, and undo/redo
   search/        Search in nodes and connections
   format/        Reading and writing project files
@@ -41,6 +41,7 @@ packages/editor/src/
   dialog/        Frame for all dialogs
   inspector/     Side panel to edit the selected node or connection
   search/        Search field
+  status/        Colors and icons for the status of nodes
   markdown/      Formatted display of Markdown
   settings/      Settings dialog, themes and node colors
   i18n/          Passes the texts of the chosen language to the interface
@@ -101,6 +102,13 @@ Releases are built, tested and published by GitHub (`.github/workflows/release.y
 3. Add its colors in `packages/editor/src/settings/nodeColors.ts`.
 
 The type check fails until nothing is missing.
+
+## Example: adding a status
+
+1. Add it to `NODE_STAGES` or `NODE_FLAGS` in `packages/core/src/model/status.ts`. The order of the flags decides which one gives the node its frame.
+2. Add its name in every language in `packages/i18n/src/languages`.
+3. Add its colors and its icon in `packages/editor/src/status/statusStyle.ts`.
+4. Older versions of Protonode cannot open projects with the new status, so increase `FORMAT_VERSION`.
 
 ## Example: adding a language
 

@@ -28,6 +28,7 @@ Features and functionality may change frequently, and stability is not guarantee
     <li><b>Visual editor:</b> create, move and connect nodes by drag and drop, on a grid with optional snapping ✅</li>
     <li><b>Typed nodes and connections:</b> characters, locations, items, mechanics, levels and story elements, linked by relations such as "requires" or "unlocks" ✅</li>
     <li><b>Rich content:</b> Markdown, tags, custom properties and images on every node ✅</li>
+    <li><b>Status:</b> mark nodes as idea, planned, approved, finished, bugged and more, with colors and icons that stand out ✅</li>
     <li><b>Search:</b> find nodes and connections quickly ✅</li>
     <li><b>Undo and redo:</b> for every change to a project ✅</li>
     <li><b>Appearance:</b> light and dark theme, six color themes for nodes, adjustable thickness of connections ✅</li>
@@ -101,6 +102,7 @@ Features and functionality may change frequently, and stability is not guarantee
     <li><b>Add nodes:</b> click a node type in the bar on the left.</li>
     <li><b>Connect nodes:</b> choose the type of the connection in the toolbar, then drag from the dot on the right side of a node to the dot on the left side of another one.</li>
     <li><b>Edit:</b> select a node or a connection and change it in the panel on the right.</li>
+    <li><b>Set a status:</b> tick it in the panel. This also works for several selected nodes. The status is added as a tag, so you can search for it.</li>
     <li><b>Add images:</b> use the button in the panel, or drag image files onto a node. The first image is shown on the node.</li>
     <li><b>Save:</b> choose a folder for the project. Each project needs its own folder.</li>
     <li><b>Export:</b> save the whole project as a PNG or SVG image.</li>

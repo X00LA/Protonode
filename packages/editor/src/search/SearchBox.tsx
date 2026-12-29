@@ -1,9 +1,10 @@
-import { searchProject, type Project, type SearchResult } from "@protonode/core";
+import { searchProject, statusesOf, type Project, type SearchResult } from "@protonode/core";
 import type { Messages } from "@protonode/i18n";
 import { useReactFlow } from "@xyflow/react";
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { useMessages } from "../i18n/messages.tsx";
 import { nodeTypeStyle } from "../settings/nodeColors.ts";
+import { StatusIcons } from "../status/StatusIcon.tsx";
 
 const MAX_RESULTS = 50;
 
@@ -108,6 +109,7 @@ function ResultText({ result, project, messages }: ResultTextProps) {
       <>
         <span className="pn-search-color" style={nodeTypeStyle(type)} />
         <span>{name || messages.inspector.unnamed}</span>
+        <StatusIcons statuses={statusesOf(result.node)} />
         <span className="pn-search-type">{messages.nodeTypes[type]}</span>
       </>
     );

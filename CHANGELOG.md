@@ -8,6 +8,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- **Status of nodes:** choose a stage (idea, considered, planned, approved or finished) and any number of flags (bugged, needs testing, needs further discussion, on hold), also for several nodes at once
+- **Display of the status:** a colored frame and icons on the node, also in exported images
+- **Tags for the status:** added and removed automatically, so that the search finds all nodes with a status
 - **Images:** add PNG, JPEG, GIF and WebP files to nodes with a button or by drag and drop, and show one of them on the node
 - **Export:** save the whole project as PNG or SVG, on request with a transparent background
 - **File format:** documentation for everybody who wants to use projects in other programs

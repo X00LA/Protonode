@@ -7,6 +7,7 @@ import {
   type ProjectConnection,
   type ProjectNode,
 } from "../model/project.ts";
+import { NODE_FLAGS, NODE_STAGES, sortFlags, type NodeFlag, type NodeStage } from "../model/status.ts";
 
 /**
  * Increase this when the format changes, convert older versions in `convertOldVersion`,
@@ -51,7 +52,7 @@ export function parseProject(content: string): Project {
 
 function convertOldVersion(root: Record<string, unknown>): Record<string, unknown> {
   if (root.formatVersion !== 1) return root;
-  // Version 2 added images.
+  // Version 2 added images. The status, also new, is optional.
   const nodes = readArray(root.nodes, "nodes", (node, path) => ({ ...readObject(node, path), images: [] }));
   return { ...root, formatVersion: 2, nodes };
 }
@@ -62,6 +63,8 @@ function readNode(value: unknown, path: string): ProjectNode {
     id: readString(node.id, `${path}.id`),
     type: readOneOf(node.type, NODE_TYPES, `${path}.type`),
     name: readString(node.name, `${path}.name`),
+    stage: readStage(node.stage, `${path}.stage`),
+    flags: readFlags(node.flags, `${path}.flags`),
     description: readString(node.description, `${path}.description`),
     tags: readArray(node.tags, `${path}.tags`, readString),
     properties: Object.fromEntries(
@@ -73,6 +76,15 @@ function readNode(value: unknown, path: string): ProjectNode {
     images: readArray(node.images, `${path}.images`, readImageName),
     position: readPosition(node.position, `${path}.position`),
   };
+}
+
+function readStage(value: unknown, path: string): NodeStage | null {
+  return value === undefined || value === null ? null : readOneOf(value, NODE_STAGES, path);
+}
+
+function readFlags(value: unknown, path: string): NodeFlag[] {
+  if (value === undefined) return [];
+  return sortFlags(readArray(value, path, (flag, flagPath) => readOneOf(flag, NODE_FLAGS, flagPath)));
 }
 
 function readConnection(value: unknown, path: string): ProjectConnection {

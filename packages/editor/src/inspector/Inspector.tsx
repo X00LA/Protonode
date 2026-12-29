@@ -3,6 +3,7 @@ import { useEdges, useNodes } from "@xyflow/react";
 import { useMessages } from "../i18n/messages.tsx";
 import { ConnectionForm } from "./ConnectionForm.tsx";
 import { NodeForm } from "./NodeForm.tsx";
+import { StatusField } from "./StatusField.tsx";
 
 export interface InspectorProps {
   project: Project;
@@ -19,11 +20,24 @@ export function Inspector(props: InspectorProps) {
     // "nokey" keeps React Flow from deleting nodes while a button in the panel has the focus.
     <aside className="pn-inspector nokey" aria-label={messages.title}>
       {selectedIds.length > 1 ? (
-        <p className="pn-hint">{messages.selected(selectedIds.length)}</p>
+        <SelectedElements {...props} ids={selectedIds} />
       ) : (
         <SelectedElement {...props} id={selectedIds[0]} />
       )}
     </aside>
+  );
+}
+
+/** Several elements at once. Only the status of nodes can be changed together. */
+function SelectedElements({ project, onChange, ids }: InspectorProps & { ids: readonly string[] }) {
+  const messages = useMessages().inspector;
+  const nodes = project.nodes.filter(({ id }) => ids.includes(id));
+
+  return (
+    <>
+      <p className="pn-hint">{messages.selected(ids.length)}</p>
+      {nodes.length > 0 && <StatusField nodes={nodes} onChange={onChange} />}
+    </>
   );
 }
 
@@ -38,6 +52,7 @@ function SelectedElement({ project, onChange, onAddImages, id }: InspectorProps 
         key={node.id}
         node={node}
         onChange={(changes, editKey) => onChange([{ kind: "updateNode", id: node.id, changes }], editKey)}
+        onChangeStatus={onChange}
         onAddImages={(files) => onAddImages(node.id, files)}
       />
     );

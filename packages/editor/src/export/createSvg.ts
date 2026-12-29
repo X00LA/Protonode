@@ -9,6 +9,9 @@ const SVG_NAMESPACE = "http://www.w3.org/2000/svg";
 /** Space around the diagram. */
 const PADDING = 40;
 
+/** Thickness of the frame that shows the status, as in the style sheet. */
+const STATUS_FRAME = 3;
+
 /** Images are embedded with more pixels than on the canvas, so that they stay sharp when enlarged. */
 const IMAGE_SCALE = 3;
 
@@ -179,12 +182,36 @@ async function drawNode(
       rect.height / zoom,
     );
 
+  // The first icon has the same color as the frame.
+  const statusIcons = [...box.querySelectorAll(".pn-status-icon")];
+  const frameColor = statusIcons[0]?.firstElementChild && colorOf(statusIcons[0].firstElementChild, "fill");
+  if (frameColor) {
+    group.append(
+      element("rect", {
+        x: -STATUS_FRAME / 2,
+        y: -STATUS_FRAME / 2,
+        width: width + STATUS_FRAME,
+        height: height + STATUS_FRAME,
+        rx: 8 + STATUS_FRAME / 2,
+        fill: "none",
+        stroke: frameColor,
+        "stroke-width": STATUS_FRAME,
+      }),
+    );
+  }
+
   const [imageName] = node.data.node.images;
   const imageBox = box.querySelector(".pn-image");
   if (imageName && imageBox) {
     const { x, y, width, height } = place(imageBox.getBoundingClientRect());
     const href = await embedImage(images, imageName, width, height, fill);
     if (href) group.append(element("image", { x, y, width, height, href }));
+  }
+
+  // After the image, because they can be on top of it
+  for (const icon of statusIcons) {
+    const bounds = place(icon.getBoundingClientRect());
+    group.append(drawStatusIcon(icon, bounds));
   }
 
   for (const part of box.querySelectorAll(".pn-node-type, .pn-node-name")) {
@@ -218,6 +245,24 @@ async function drawNode(
       }),
     );
   }
+  return group;
+}
+
+function drawStatusIcon(icon: Element, { x, y, width }: DOMRect): SVGElement {
+  const group = element("g", { transform: `translate(${x} ${y}) scale(${width / 16})` });
+  const [circle, lines] = icon.children;
+  if (!circle || !lines) return group;
+  group.append(
+    element("circle", { cx: 8, cy: 8, r: 8, fill: colorOf(circle, "fill") ?? "none" }),
+    element("path", {
+      d: lines.getAttribute("d") ?? "",
+      fill: "none",
+      stroke: colorOf(lines, "stroke") ?? "none",
+      "stroke-width": Number.parseFloat(getComputedStyle(lines).strokeWidth),
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round",
+    }),
+  );
   return group;
 }
 

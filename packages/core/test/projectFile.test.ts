@@ -14,6 +14,8 @@ import {
 const hero = {
   ...createNode("character", "Hero", { x: 1.5, y: -20 }),
   description: "**Brave** knight\nfrom the north",
+  stage: "approved" as const,
+  flags: ["bugged", "on-hold"] as const,
   tags: ["main"],
   properties: { age: "32" },
   images: [createImageName("image/png"), createImageName("image/jpeg")],
@@ -39,10 +41,23 @@ describe("project file", () => {
   it("converts projects of version 1", () => {
     const old = change((data) => {
       data.formatVersion = 1;
-      for (const node of data.nodes) delete node.images;
+      for (const node of data.nodes) {
+        delete node.images;
+        delete node.stage;
+        delete node.flags;
+      }
     });
-    const nodes = project.nodes.map((node) => ({ ...node, images: [] }));
+    const nodes = project.nodes.map((node) => ({ ...node, stage: null, flags: [], images: [] }));
     expect(parseProject(old)).toEqual({ ...project, nodes });
+  });
+
+  it("opens projects without a status, and puts flags in order", () => {
+    const file = change((data) => {
+      data.nodes[0].flags = ["on-hold", "bugged", "on-hold"];
+      delete data.nodes[1].stage;
+      delete data.nodes[1].flags;
+    });
+    expect(parseProject(file)).toEqual(project);
   });
 
   it("matches the example in the documentation", () => {
@@ -56,6 +71,8 @@ describe("project file", () => {
     ["a list instead of a project", "[]"],
     ["a newer format version", change((data) => (data.formatVersion = 3))],
     ["an unknown node type", change((data) => (data.nodes[0].type = "spaceship"))],
+    ["an unknown stage", change((data) => (data.nodes[0].stage = "bugged"))],
+    ["an unknown flag", change((data) => (data.nodes[0].flags = ["idea"]))],
     ["an image outside of the project", change((data) => (data.nodes[0].images = ["../secret.png"]))],
     ["a missing position", change((data) => delete data.nodes[0].position)],
     ["duplicate IDs", change((data) => (data.nodes[1].id = data.nodes[0].id))],
