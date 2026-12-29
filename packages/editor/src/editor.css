@@ -315,6 +315,20 @@
   overflow-wrap: anywhere;
 }
 
+.pn-field-error {
+  color: light-dark(#b3261e, #ffb4a9);
+  font-size: 12px;
+}
+
+.pn-editor [aria-invalid="true"] {
+  border-color: light-dark(#b3261e, #ffb4a9);
+}
+
+.pn-range > * {
+  flex: 1;
+  min-width: 0;
+}
+
 .pn-row {
   display: flex;
   gap: 6px;
@@ -422,6 +436,10 @@
   list-style: none;
 }
 
+.pn-tags:empty {
+  display: none;
+}
+
 .pn-tag {
   display: flex;
   align-items: center;
@@ -499,6 +517,27 @@
   border: 1px solid var(--pn-border);
   border-left: 5px solid var(--pn-type-color);
   border-radius: 8px;
+}
+
+.pn-type-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px 8px 6px 10px;
+  border: 1px solid var(--pn-border);
+  border-radius: 6px;
+}
+
+.pn-type-field-name {
+  flex: 1;
+  align-self: center;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.pn-editor .pn-type-field select {
+  flex: none;
+  width: auto;
 }
 
 .pn-type-head {

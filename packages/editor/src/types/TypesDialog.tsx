@@ -2,16 +2,20 @@ import {
   connectionTypeRemoval,
   createConnectionType,
   createNodeType,
+  FIELD_KINDS,
   nodeTypeRemoval,
   type ConnectionType,
+  type FieldKind,
   type NodeType,
   type Operation,
   type Project,
+  type TypeField,
 } from "@protonode/core";
 import { useState, type ReactNode } from "react";
 import { Dialog } from "../dialog/Dialog.tsx";
 import { useMessages } from "../i18n/messages.tsx";
 import { AddField } from "../inspector/AddField.tsx";
+import { TagList } from "../inspector/TagList.tsx";
 import { TextField } from "../inspector/TextField.tsx";
 import { typeStyle } from "../settings/nodeColors.ts";
 
@@ -129,31 +133,78 @@ function TypeForm({ type, isNew, onChange, onRemove, children }: TypeFormProps) 
   );
 }
 
-function Fields({ type: { fields }, onChange }: { type: NodeType; onChange(fields: readonly string[]): void }) {
+function Fields({ type: { fields }, onChange }: { type: NodeType; onChange(fields: readonly TypeField[]): void }) {
   const messages = useMessages().types;
 
   return (
     <fieldset className="pn-field">
       <legend className="pn-field-label">{messages.fields}</legend>
-      {fields.length > 0 && (
-        <ul className="pn-tags">
-          {fields.map((field) => (
-            <li key={field} className="pn-tag">
-              {field}
-              <button
-                type="button"
-                aria-label={messages.removeField(field)}
-                onClick={() => onChange(fields.filter((other) => other !== field))}
-              >
-                ×
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
-      <AddField label={messages.newField} existing={fields} onAdd={(field) => onChange([...fields, field])} />
+      {fields.map((field) => (
+        <FieldForm
+          key={field.name}
+          field={field}
+          onChange={(next) => onChange(fields.map((other) => (other === field ? next : other)))}
+          onRemove={() => onChange(fields.filter((other) => other !== field))}
+        />
+      ))}
+      <AddField
+        label={messages.newField}
+        existing={fields.map(({ name }) => name)}
+        onAdd={(name) => onChange([...fields, { name, kind: "text" }])}
+      />
     </fieldset>
   );
+}
+
+interface FieldFormProps {
+  field: TypeField;
+  onChange(field: TypeField): void;
+  onRemove(): void;
+}
+
+function FieldForm({ field, onChange, onRemove }: FieldFormProps) {
+  const messages = useMessages().types;
+  const { name, kind } = field;
+
+  return (
+    <div className="pn-type-field">
+      <div className="pn-row">
+        <span className="pn-type-field-name">{name}</span>
+        <select
+          aria-label={messages.kindOf(name)}
+          value={kind}
+          onChange={(event) => onChange(fieldOfKind(name, event.target.value as FieldKind))}
+        >
+          {FIELD_KINDS.map((option) => (
+            <option key={option} value={option}>
+              {messages.kinds[option]}
+            </option>
+          ))}
+        </select>
+        <button type="button" aria-label={messages.removeField(name)} title={messages.removeField(name)} onClick={onRemove}>
+          ×
+        </button>
+      </div>
+      {kind === "choice" && (
+        <>
+          <TagList
+            tags={field.options}
+            removeLabel={messages.removeOption}
+            onRemove={(option) => onChange({ ...field, options: field.options.filter((other) => other !== option) })}
+          />
+          <AddField
+            label={messages.newOption(name)}
+            existing={field.options}
+            onAdd={(option) => onChange({ ...field, options: [...field.options, option] })}
+          />
+        </>
+      )}
+    </div>
+  );
+}
+
+function fieldOfKind(name: string, kind: FieldKind): TypeField {
+  return kind === "choice" ? { name, kind, options: [] } : { name, kind };
 }
 
 function nextColor(types: readonly { readonly color: string }[]): string {

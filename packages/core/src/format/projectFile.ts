@@ -4,9 +4,11 @@ import { NODE_FLAGS, NODE_STAGES, sortFlags, type NodeFlag, type NodeStage } fro
 import {
   BUILT_IN_CONNECTION_TYPES,
   BUILT_IN_NODE_TYPES,
+  FIELD_KINDS,
   isColor,
   type ConnectionType,
   type NodeType,
+  type TypeField,
 } from "../model/types.ts";
 
 /**
@@ -78,10 +80,22 @@ function convertOldVersion(root: Record<string, unknown>): Record<string, unknow
 
 function readNodeType(value: unknown, path: string): NodeType {
   const type = readObject(value, path);
+  const fields = readArray(type.fields, `${path}.fields`, readField);
   return {
     ...readConnectionType(value, path),
-    fields: [...new Set(readArray(type.fields, `${path}.fields`, readString))],
+    // Without duplicate names
+    fields: [...new Map(fields.map((field) => [field.name, field])).values()],
   };
+}
+
+function readField(value: unknown, path: string): TypeField {
+  // Written by builds between 0.2.0 and 0.3.0
+  if (typeof value === "string") return { name: value, kind: "text" };
+  const field = readObject(value, path);
+  const name = readString(field.name, `${path}.name`);
+  const kind = readOneOf(field.kind, FIELD_KINDS, `${path}.kind`);
+  if (kind !== "choice") return { name, kind };
+  return { name, kind, options: [...new Set(readArray(field.options, `${path}.options`, readString))] };
 }
 
 function readConnectionType(value: unknown, path: string): ConnectionType {

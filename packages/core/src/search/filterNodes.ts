@@ -1,5 +1,6 @@
 import type { ProjectNode } from "../model/project.ts";
 import type { NodeFlag, NodeStage } from "../model/status.ts";
+import { parseNumber } from "../model/types.ts";
 import { normalize } from "./normalize.ts";
 
 /**
@@ -11,9 +12,15 @@ export interface NodeFilter {
   readonly stages: readonly NodeStage[];
   readonly flags: readonly NodeFlag[];
   readonly tags: readonly string[];
-  /** The node has the property, and its value contains the text. */
-  readonly property: { readonly name: string; readonly value: string } | null;
+  /** The node has the property, and its value meets the condition. */
+  readonly property: { readonly name: string; readonly condition: PropertyCondition } | null;
 }
+
+/** Empty conditions accept every value. */
+export type PropertyCondition =
+  | { readonly kind: "text"; readonly contains: string }
+  | { readonly kind: "number"; readonly from: number | null; readonly to: number | null }
+  | { readonly kind: "choice"; readonly options: readonly string[] };
 
 export const EMPTY_FILTER: NodeFilter = { types: [], stages: [], flags: [], tags: [], property: null };
 
@@ -29,8 +36,23 @@ export function matchesFilter(node: ProjectNode, { types, stages, flags, tags, p
     containsAny(tags, node.tags) &&
     (property === null ||
       (Object.hasOwn(node.properties, property.name) &&
-        normalize(node.properties[property.name] ?? "").includes(normalize(property.value.trim()))))
+        meetsCondition(node.properties[property.name] ?? "", property.condition)))
   );
+}
+
+function meetsCondition(value: string, condition: PropertyCondition): boolean {
+  switch (condition.kind) {
+    case "text":
+      return normalize(value).includes(normalize(condition.contains.trim()));
+    case "number": {
+      const { from, to } = condition;
+      if (from === null && to === null) return true;
+      const number = parseNumber(value);
+      return number !== null && number >= (from ?? -Infinity) && number <= (to ?? Infinity);
+    }
+    case "choice":
+      return containsAny(condition.options, [value]);
+  }
 }
 
 function containsAny<T>(wanted: readonly T[], existing: readonly T[]): boolean {

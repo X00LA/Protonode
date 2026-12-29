@@ -12,10 +12,12 @@ export interface TextFieldProps {
   /** Shows a button to remove the field. */
   onRemove?(): void;
   removeLabel?: string;
+  /** What is wrong with the value */
+  error?: string;
 }
 
 export function TextField(props: TextFieldProps) {
-  const { label, value, placeholder, multiline = false, autoFocus = false, onChange, onRemove, removeLabel } = props;
+  const { label, value, placeholder, multiline = false, autoFocus = false, onChange, onRemove, removeLabel, error } = props;
   const id = useId();
   const editKey = useRef("");
   const Input = multiline ? "textarea" : "input";
@@ -31,6 +33,8 @@ export function TextField(props: TextFieldProps) {
           value={value}
           placeholder={placeholder}
           autoFocus={autoFocus}
+          aria-invalid={error !== undefined}
+          aria-describedby={error === undefined ? undefined : `${id}-error`}
           onFocus={() => {
             editKey.current = createId();
           }}
@@ -42,6 +46,11 @@ export function TextField(props: TextFieldProps) {
           </button>
         )}
       </div>
+      {error !== undefined && (
+        <span id={`${id}-error`} className="pn-field-error">
+          {error}
+        </span>
+      )}
     </div>
   );
 }

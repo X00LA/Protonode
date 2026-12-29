@@ -1,4 +1,4 @@
-import { BUILT_IN_CONNECTION_TYPES, BUILT_IN_NODE_TYPES, type Project } from "@protonode/core";
+import { BUILT_IN_CONNECTION_TYPES, BUILT_IN_NODE_TYPES, type Project, type TypeField } from "@protonode/core";
 import type { Messages } from "@protonode/i18n";
 import { createContext, useContext, useMemo, type ReactNode } from "react";
 import { useMessages } from "../i18n/messages.tsx";
@@ -10,7 +10,7 @@ export interface ShownNodeType {
   readonly name: string;
   /** CSS value */
   readonly color: string;
-  readonly fields: readonly string[];
+  readonly fields: readonly TypeField[];
 }
 
 export interface ShownConnectionType {
@@ -75,6 +75,15 @@ function collectTypes(project: Pick<Project, "nodeTypes" | "connectionTypes">, m
     nodeTypeNames: namesById(nodeTypes),
     connectionTypeNames: namesById(connectionTypes),
   };
+}
+
+/** What is known about a property. If several types have a field with this name, their options are combined. */
+export function fieldNamed(name: string, { nodeTypes }: ShownTypes): TypeField {
+  const fields = [...nodeTypes.values()].flatMap((type) => type.fields.filter((field) => field.name === name));
+  const field = fields.find(({ kind }) => kind !== "text");
+  if (field?.kind !== "choice") return field ?? { name, kind: "text" };
+  const options = fields.flatMap((other) => (other.kind === "choice" ? other.options : []));
+  return { ...field, options: [...new Set(options)] };
 }
 
 function byId<T extends { readonly id: string }>(types: readonly T[]): Map<string, T> {

@@ -26,7 +26,11 @@ my-game/
       "id": "5b0c1f0e6d2a4c55a3b1f7d7f7a1c006",
       "name": "Quest",
       "color": "#1f6fe0",
-      "fields": ["Reward"]
+      "fields": [
+        { "name": "Giver", "kind": "text" },
+        { "name": "Reward", "kind": "number" },
+        { "name": "Difficulty", "kind": "choice", "options": ["easy", "hard"] }
+      ]
     }
   ],
   "connectionTypes": [
@@ -97,7 +101,17 @@ Every project has the built-in types that are listed under [Nodes](#nodes) and [
 | `id` | Text | Unique among all node types or all connection types, never changes, and is not the name of a built-in type |
 | `name` | Text | Name in plain text |
 | `color` | Text | Color with six hexadecimal digits, such as `#1f6fe0` |
-| `fields` | List of texts | Only for node types: names of the properties that Protonode offers for every node of this type. The values are in the `properties` of the nodes. |
+| `fields` | List | Only for node types: properties that Protonode offers for every node of this type |
+
+Fields:
+
+| Field | Type | Meaning |
+|---|---|---|
+| `name` | Text | Name of the property, unique within the type |
+| `kind` | Text | `text`, `number` or `choice` |
+| `options` | List of texts | Only for `choice`: the values to choose from |
+
+The values are in the `properties` of the nodes, always as text. Numbers have a point as decimal separator, for example `"1.5"`. Protonode also opens projects with values that do not fit the kind of the field, and shows them to the user.
 
 ## Nodes
 

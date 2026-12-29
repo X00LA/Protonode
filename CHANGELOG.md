@@ -9,8 +9,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Added
 
 - **Own node types:** with a name, a color and fields that every node of the type offers as properties
+- **Kinds of fields:** text, number or a choice of fixed options
 - **Own connection types:** with a name and a color
-- **Filter:** show only nodes with certain types, stages, flags, tags or property values. Other nodes are faded or hidden
+- **Filter:** show only nodes with certain types, stages, flags, tags or property values, including number ranges and options. Other nodes are faded or hidden
 
 ### Changed
 

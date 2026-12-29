@@ -4,6 +4,7 @@ import {
   type NodeStatus,
   type Operation,
   type ProjectNode,
+  type TypeField,
 } from "@protonode/core";
 import { useMessages } from "../i18n/messages.tsx";
 import { StatusIcon } from "../status/StatusIcon.tsx";
@@ -11,8 +12,10 @@ import { useTypes } from "../types/projectTypes.tsx";
 import { AddField } from "./AddField.tsx";
 import { DescriptionField } from "./DescriptionField.tsx";
 import { ImagesField } from "./ImagesField.tsx";
+import { PropertyField } from "./PropertyField.tsx";
 import { SelectField } from "./SelectField.tsx";
 import { StatusField } from "./StatusField.tsx";
+import { TagList } from "./TagList.tsx";
 import { TextField } from "./TextField.tsx";
 
 export interface NodeFormProps {
@@ -65,28 +68,18 @@ function Tags({ statuses, tags, onChange }: TagsProps) {
   return (
     <fieldset className="pn-field">
       <legend className="pn-field-label">{messages.tags}</legend>
-      {statuses.length + tags.length > 0 && (
-        <ul className="pn-tags">
-          {statuses.map((status) => (
-            <li key={`status ${status}`} className="pn-tag pn-tag-status" title={messages.statusTag(statusNames[status])}>
-              <StatusIcon status={status} />
-              {statusNames[status]}
-            </li>
-          ))}
-          {tags.map((tag) => (
-            <li key={`tag ${tag}`} className="pn-tag">
-              {tag}
-              <button
-                type="button"
-                aria-label={messages.removeTag(tag)}
-                onClick={() => onChange(tags.filter((other) => other !== tag))}
-              >
-                ×
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
+      <TagList
+        tags={tags}
+        removeLabel={messages.removeTag}
+        onRemove={(tag) => onChange(tags.filter((other) => other !== tag))}
+      >
+        {statuses.map((status) => (
+          <li key={`status ${status}`} className="pn-tag pn-tag-status" title={messages.statusTag(statusNames[status])}>
+            <StatusIcon status={status} />
+            {statusNames[status]}
+          </li>
+        ))}
+      </TagList>
       <AddField
         label={messages.newTag}
         existing={[...statuses.map((status) => statusNames[status]), ...tags]}
@@ -98,14 +91,15 @@ function Tags({ statuses, tags, onChange }: TagsProps) {
 
 interface PropertiesProps {
   /** Properties that belong to the type. They are always shown, even without a value. */
-  fields: readonly string[];
+  fields: readonly TypeField[];
   properties: Readonly<Record<string, string>>;
   onChange(properties: Readonly<Record<string, string>>, editKey?: string): void;
 }
 
 function Properties({ fields, properties, onChange }: PropertiesProps) {
   const messages = useMessages().inspector;
-  const names = [...fields, ...Object.keys(properties).filter((name) => !fields.includes(name))];
+  const fieldNames = fields.map(({ name }) => name);
+  const otherNames = Object.keys(properties).filter((name) => !fieldNames.includes(name));
 
   const remove = (name: string) =>
     onChange(Object.fromEntries(Object.entries(properties).filter(([other]) => other !== name)));
@@ -113,21 +107,27 @@ function Properties({ fields, properties, onChange }: PropertiesProps) {
   return (
     <fieldset className="pn-field">
       <legend className="pn-field-label">{messages.properties}</legend>
-      {names.map((name) => (
+      {fields.map((field) => (
+        <PropertyField
+          key={field.name}
+          field={field}
+          value={properties[field.name] ?? ""}
+          onChange={(value, editKey) => onChange({ ...properties, [field.name]: value }, editKey)}
+        />
+      ))}
+      {otherNames.map((name) => (
         <TextField
           key={name}
           label={name}
           value={properties[name] ?? ""}
           onChange={(value, editKey) => onChange({ ...properties, [name]: value }, editKey)}
-          {...(!fields.includes(name) && {
-            onRemove: () => remove(name),
-            removeLabel: messages.removeProperty(name),
-          })}
+          onRemove={() => remove(name)}
+          removeLabel={messages.removeProperty(name)}
         />
       ))}
       <AddField
         label={messages.newProperty}
-        existing={names}
+        existing={[...fieldNames, ...otherNames]}
         onAdd={(name) => onChange({ ...properties, [name]: "" })}
       />
     </fieldset>

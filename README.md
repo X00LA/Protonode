@@ -27,7 +27,7 @@ Features and functionality may change frequently, and stability is not guarantee
 <ul>
     <li><b>Visual editor:</b> create, move and connect nodes by drag and drop, on a grid with optional snapping ✅</li>
     <li><b>Typed nodes and connections:</b> characters, locations, items, mechanics, levels and story elements, linked by relations such as "requires" or "unlocks" ✅</li>
-    <li><b>Own types:</b> add your own types for nodes and connections, for example quests with a field for the reward ✅</li>
+    <li><b>Own types:</b> add your own types for nodes and connections, for example quests with fields for text, numbers or a fixed choice ✅</li>
     <li><b>Rich content:</b> Markdown, tags, custom properties and images on every node ✅</li>
     <li><b>Status:</b> mark nodes as idea, planned, approved, finished, bugged and more, with colors and icons that stand out ✅</li>
     <li><b>Search:</b> find nodes and connections quickly ✅</li>

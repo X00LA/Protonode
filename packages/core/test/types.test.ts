@@ -11,11 +11,12 @@ import {
   createProject,
   nodeTypeRemoval,
   OperationError,
+  parseNumber,
   undo,
   type Project,
 } from "../src/index.ts";
 
-const quest = { ...createNodeType("#1f6fe0"), name: "Quest", fields: ["Reward"] };
+const quest = { ...createNodeType("#1f6fe0"), name: "Quest", fields: [{ name: "Reward", kind: "text" }] } as const;
 const rivals = { ...createConnectionType("#d92020"), name: "rivals" };
 const start = { ...createNode(quest.id, "Find the key", { x: 0, y: 0 }), properties: { Reward: "Gold" } };
 const cave = createNode("level", "Cave", { x: 200, y: 0 });
@@ -27,6 +28,21 @@ const project: Project = {
   nodes: [start, cave],
   connections: [link],
 };
+
+it.each([
+  ["12", 12],
+  [" -1.5 ", -1.5],
+  [".5", 0.5],
+  ["3.", 3],
+  ["", null],
+  ["1,5", null],
+  ["1e3", null],
+  ["0x10", null],
+  ["1.000.5", null],
+  ["much", null],
+])("reads %j as number %j", (text, expected) => {
+  expect(parseNumber(text)).toBe(expected);
+});
 
 describe("types of a project", () => {
   it("can be added, changed and undone", () => {

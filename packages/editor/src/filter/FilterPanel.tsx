@@ -1,12 +1,20 @@
-import { NODE_FLAGS, NODE_STAGES, type Project } from "@protonode/core";
+import {
+  NODE_FLAGS,
+  NODE_STAGES,
+  parseNumber,
+  type Project,
+  type PropertyCondition,
+  type TypeField,
+} from "@protonode/core";
 import { Panel } from "@xyflow/react";
 import { useId, useState, type ReactNode } from "react";
 import { useMessages } from "../i18n/messages.tsx";
+import { NumberField } from "../inspector/NumberField.tsx";
 import { SelectField } from "../inspector/SelectField.tsx";
 import { TextField } from "../inspector/TextField.tsx";
 import { typeStyle } from "../settings/nodeColors.ts";
 import { StatusIcon } from "../status/StatusIcon.tsx";
-import { useTypes } from "../types/projectTypes.tsx";
+import { fieldNamed, useTypes } from "../types/projectTypes.tsx";
 import type { FilterState } from "./useNodeFilter.ts";
 
 export interface FilterPanelProps {
@@ -54,7 +62,8 @@ export function FilterPanel({ project, state }: FilterPanelProps) {
 
 function FilterOptions({ project, state: { filter, change, hidesOthers, setHidesOthers } }: FilterPanelProps) {
   const messages = useMessages();
-  const { nodeTypes, nodeTypeNames } = useTypes();
+  const types = useTypes();
+  const { nodeTypes, nodeTypeNames } = types;
   // Chosen entries stay in the list, even if no node has them anymore.
   const tags = sorted([...project.nodes.flatMap((node) => node.tags), ...filter.tags]);
   const properties = sorted([
@@ -116,14 +125,15 @@ function FilterOptions({ project, state: { filter, change, hidesOthers, setHides
           value={filter.property?.name ?? ""}
           options={["", ...properties]}
           optionLabels={{ ...Object.fromEntries(properties.map((name) => [name, name])), "": messages.filter.any }}
-          onChange={(name) => change({ property: name === "" ? null : { name, value: "" } })}
+          onChange={(name) => change({ property: name === "" ? null : { name, condition: emptyCondition(fieldNamed(name, types)) } })}
         />
       )}
       {filter.property && (
-        <TextField
-          label={messages.filter.valueContains}
-          value={filter.property.value}
-          onChange={(value) => change({ property: filter.property && { ...filter.property, value } })}
+        <ConditionField
+          key={filter.property.name}
+          field={fieldNamed(filter.property.name, types)}
+          condition={filter.property.condition}
+          onChange={(condition) => change({ property: filter.property && { ...filter.property, condition } })}
         />
       )}
       <label className="pn-check pn-filter-hide">
@@ -136,6 +146,62 @@ function FilterOptions({ project, state: { filter, change, hidesOthers, setHides
         <span>{messages.filter.hideOthers}</span>
       </label>
     </>
+  );
+}
+
+function emptyCondition({ kind }: TypeField): PropertyCondition {
+  switch (kind) {
+    case "text":
+      return { kind, contains: "" };
+    case "number":
+      return { kind, from: null, to: null };
+    case "choice":
+      return { kind, options: [] };
+  }
+}
+
+interface ConditionFieldProps {
+  field: TypeField;
+  condition: PropertyCondition;
+  onChange(condition: PropertyCondition): void;
+}
+
+function ConditionField({ field, condition, onChange }: ConditionFieldProps) {
+  const messages = useMessages().filter;
+  // Kept as text, so that unfinished numbers can be typed.
+  const [range, setRange] = useState({ from: "", to: "" });
+
+  if (condition.kind === "text") {
+    return (
+      <TextField
+        label={messages.valueContains}
+        value={condition.contains}
+        onChange={(contains) => onChange({ ...condition, contains })}
+      />
+    );
+  }
+  if (condition.kind === "number") {
+    const changeRange = (changes: Partial<typeof range>) => {
+      const next = { ...range, ...changes };
+      setRange(next);
+      onChange({ ...condition, from: parseNumber(next.from), to: parseNumber(next.to) });
+    };
+    return (
+      <div className="pn-row pn-range">
+        <NumberField label={messages.from} value={range.from} onChange={(from) => changeRange({ from })} />
+        <NumberField label={messages.to} value={range.to} onChange={(to) => changeRange({ to })} />
+      </div>
+    );
+  }
+  return (
+    <Checkboxes
+      label={field.name}
+      className="pn-checks-tags"
+      options={[...new Set([...(field.kind === "choice" ? field.options : []), ...condition.options])]}
+      chosen={condition.options}
+      describe={(option) => <span>{option}</span>}
+      onChange={(options) => onChange({ ...condition, options })}
+    />
   );
 }
 

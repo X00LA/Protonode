@@ -23,7 +23,15 @@ const hero = {
   images: [createImageName("image/png"), createImageName("image/jpeg")],
 };
 const castle = createNode("location", "Schloss Übersee", { x: 300, y: 0 });
-const quest = { ...createNodeType("#1f6fe0"), name: "Quest", fields: ["Reward", "Giver"] };
+const quest = {
+  ...createNodeType("#1f6fe0"),
+  name: "Quest",
+  fields: [
+    { name: "Giver", kind: "text" },
+    { name: "Reward", kind: "number" },
+    { name: "Difficulty", kind: "choice", options: ["easy", "hard"] },
+  ] as const,
+};
 const rivals = { ...createConnectionType("#d92020"), name: "rivals" };
 const search = createNode(quest.id, "Search", { x: 0, y: 300 });
 const project: Project = {
@@ -86,6 +94,11 @@ describe("project file", () => {
     expect(parseProject(file)).toEqual(project);
   });
 
+  it("reads fields that are only names as text fields", () => {
+    const file = change((data) => (data.nodeTypes[0].fields = ["Giver", "Giver"]));
+    expect(parseProject(file).nodeTypes[0]?.fields).toEqual([{ name: "Giver", kind: "text" }]);
+  });
+
   it("matches the example in the documentation", () => {
     const text = readFileSync(new URL("../../../docs/FILE_FORMAT.md", import.meta.url), "utf8");
     const example = /```json\r?\n(.*?)```/s.exec(text)?.[1] ?? "";
@@ -99,6 +112,8 @@ describe("project file", () => {
     ["an unknown node type", change((data) => (data.nodes[0].type = "spaceship"))],
     ["an unknown connection type", change((data) => (data.connections[0].type = quest.id))],
     ["a type with an invalid color", change((data) => (data.nodeTypes[0].color = "red;background:url(x)"))],
+    ["an unknown kind of field", change((data) => (data.nodeTypes[0].fields[0].kind = "date"))],
+    ["a choice without options", change((data) => delete data.nodeTypes[0].fields[2].options)],
     ["a type that replaces a built-in one", change((data) => (data.nodeTypes[0].id = "level"))],
     ["an unknown stage", change((data) => (data.nodes[0].stage = "bugged"))],
     ["an unknown flag", change((data) => (data.nodes[0].flags = ["idea"]))],
