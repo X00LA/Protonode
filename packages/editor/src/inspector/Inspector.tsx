@@ -6,6 +6,7 @@ import { DiagramField, MoveToDiagram } from "./DiagramField.tsx";
 import { GroupForm } from "./GroupForm.tsx";
 import { NodeForm } from "./NodeForm.tsx";
 import { StatusField } from "./StatusField.tsx";
+import { TextField } from "./TextField.tsx";
 
 export interface InspectorProps {
   project: Project;
@@ -19,7 +20,7 @@ export interface InspectorProps {
   onGroupNodes(ids: readonly string[]): void;
 }
 
-/** Side panel that shows and edits the selected node, group or connection. */
+/** Side panel that shows and edits the selected node, group or connection, or the name of the project. */
 export function Inspector(props: InspectorProps) {
   const messages = useMessages().inspector;
   const selectedIds = [...useNodes(), ...useEdges()].filter(({ selected }) => selected).map(({ id }) => id);
@@ -58,7 +59,7 @@ function SelectedElements({ project, diagram, onChange, onGroupNodes, ids }: Ins
 }
 
 function SelectedElement({ project, diagram, onChange, onAddImages, onReveal, id }: InspectorProps & { id: string | undefined }) {
-  const messages = useMessages().inspector;
+  const messages = useMessages();
   const findNode = (nodeId: string | undefined) => project.nodes.find((node) => node.id === nodeId);
 
   const node = findNode(id);
@@ -103,5 +104,15 @@ function SelectedElement({ project, diagram, onChange, onAddImages, onReveal, id
     );
   }
 
-  return <p className="pn-hint">{messages.hint}</p>;
+  return (
+    <>
+      <TextField
+        label={messages.project.name}
+        value={project.name}
+        placeholder={messages.project.unnamed}
+        onChange={(name, editKey) => onChange([{ kind: "renameProject", name }], editKey)}
+      />
+      <p className="pn-hint">{messages.inspector.hint}</p>
+    </>
+  );
 }

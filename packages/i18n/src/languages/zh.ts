@@ -18,6 +18,8 @@ export const zh: Messages = {
     useDarkTheme: "切换到深色主题",
   },
   project: {
+    name: "项目名称",
+    unnamed: "未命名项目",
     confirmDiscard: "要放弃当前项目中未保存的更改吗？",
     openFailed: (reason) => `无法打开项目。${reason}`,
     saveFailed: (reason) => `无法保存项目。${reason}`,

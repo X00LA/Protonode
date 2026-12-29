@@ -17,6 +17,8 @@ export const tr: Messages = {
     useDarkTheme: "Koyu temaya geç",
   },
   project: {
+    name: "Proje adı",
+    unnamed: "Adsız proje",
     confirmDiscard: "Geçerli projedeki kaydedilmemiş değişiklikler silinsin mi?",
     openFailed: (reason) => `Proje açılamadı. ${reason}`,
     saveFailed: (reason) => `Proje kaydedilemedi. ${reason}`,

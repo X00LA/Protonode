@@ -443,6 +443,7 @@
 }
 
 .pn-version-name input,
+.pn-template-form .pn-row input,
 :is(.pn-inspector, .pn-filter, .pn-type, .pn-save-template) :is(input, textarea, select) {
   box-sizing: border-box;
   width: 100%;
@@ -696,10 +697,6 @@
   border-top: 1px solid var(--pn-border);
 }
 
-.pn-save-template button {
-  align-self: flex-start;
-}
-
 .pn-versions {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
@@ -735,13 +732,13 @@
   flex: none;
 }
 
-.pn-version-name {
+.pn-field-with-button {
   display: flex;
   align-items: flex-end;
   gap: 6px;
 }
 
-.pn-version-name > .pn-field {
+.pn-field-with-button > .pn-field {
   flex: 1;
 }
 
@@ -801,7 +798,7 @@
 
 .pn-choices {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 6px;
 }
 

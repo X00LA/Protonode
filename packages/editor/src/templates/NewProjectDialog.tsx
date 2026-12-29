@@ -19,6 +19,7 @@ export function NewProjectDialog({ editor, onClose }: NewProjectDialogProps) {
   const formId = useId();
   const [choice, setChoice] = useState<Choice>("empty");
   const [ownTemplates, setOwnTemplates] = useState<readonly StoredProject[]>([]);
+  const [name, setName] = useState("");
   const [error, setError] = useState<string | null>(null);
 
   /** Changes the templates and shows the new list, or why it did not work. */
@@ -33,10 +34,15 @@ export function NewProjectDialog({ editor, onClose }: NewProjectDialogProps) {
   };
   useEffect(() => void update(), []);
 
+  const template = (): { project: Project; location?: string } => {
+    if (choice === "empty") return { project: createProject("") };
+    if (typeof choice === "string") return { project: createFromTemplate(choice, messages.templateTexts) };
+    return choice;
+  };
+
   const create = () => {
-    if (choice === "empty") return editor.create(createProject("Untitled project"));
-    if (typeof choice === "string") return editor.create(createFromTemplate(choice, messages.templateTexts));
-    return editor.create(choice.project, choice.location);
+    const { project, location } = template();
+    return editor.create({ ...project, name: name.trim() || project.name }, location);
   };
 
   const remove = (template: StoredProject) => {
@@ -48,6 +54,7 @@ export function NewProjectDialog({ editor, onClose }: NewProjectDialogProps) {
   return (
     <Dialog
       title={messages.templates.title}
+      isWide
       onClose={onClose}
       actions={(close) => (
         <>
@@ -68,6 +75,12 @@ export function NewProjectDialog({ editor, onClose }: NewProjectDialogProps) {
           void create();
         }}
       >
+        <TextField
+          label={messages.project.name}
+          value={name}
+          placeholder={template().project.name || messages.project.unnamed}
+          onChange={setName}
+        />
         <div className="pn-choices">
           <TemplateChoice
             name={messages.templates.empty}
@@ -175,7 +188,12 @@ function SaveAsTemplate({ project, onSave }: SaveAsTemplateProps) {
       }}
     >
       <strong>{messages.saveTitle}</strong>
-      <TextField label={messages.name} value={name} onChange={setName} />
+      <div className="pn-field-with-button">
+        <TextField label={messages.name} value={name} onChange={setName} />
+        <button type="submit" disabled={name.trim() === ""}>
+          {messages.save}
+        </button>
+      </div>
       <label className="pn-check">
         <input
           type="checkbox"
@@ -185,9 +203,6 @@ function SaveAsTemplate({ project, onSave }: SaveAsTemplateProps) {
         />
         <span>{messages.withNodes}</span>
       </label>
-      <button type="submit" disabled={name.trim() === ""}>
-        {messages.save}
-      </button>
     </form>
   );
 }

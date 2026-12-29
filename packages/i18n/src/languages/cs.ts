@@ -17,6 +17,8 @@ export const cs: Messages = {
     useDarkTheme: "Přepnout na tmavý motiv",
   },
   project: {
+    name: "Název projektu",
+    unnamed: "Nepojmenovaný projekt",
     confirmDiscard: "Zahodit neuložené změny v aktuálním projektu?",
     openFailed: (reason) => `Projekt se nepodařilo otevřít. ${reason}`,
     saveFailed: (reason) => `Projekt se nepodařilo uložit. ${reason}`,

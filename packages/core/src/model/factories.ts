@@ -13,6 +13,7 @@ export function createId(): string {
   return Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 
+/** The name may be empty. Then the interface shows a text in the language of the user. */
 export function createProject(name: string): Project {
   return { id: createId(), name, nodeTypes: [], connectionTypes: [], groups: [], nodes: [], connections: [] };
 }

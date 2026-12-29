@@ -17,6 +17,8 @@ export const ja: Messages = {
     useDarkTheme: "ダークテーマに切り替える",
   },
   project: {
+    name: "プロジェクト名",
+    unnamed: "無題のプロジェクト",
     confirmDiscard: "現在のプロジェクトの未保存の変更を破棄しますか？",
     openFailed: (reason) => `プロジェクトを開けませんでした。${reason}`,
     saveFailed: (reason) => `プロジェクトを保存できませんでした。${reason}`,

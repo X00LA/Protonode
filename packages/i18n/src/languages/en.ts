@@ -16,6 +16,8 @@ export const en = {
     useDarkTheme: "Switch to dark theme",
   },
   project: {
+    name: "Project name",
+    unnamed: "Untitled project",
     confirmDiscard: "Discard the unsaved changes in the current project?",
     openFailed: (reason: string) => `The project could not be opened. ${reason}`,
     saveFailed: (reason: string) => `The project could not be saved. ${reason}`,

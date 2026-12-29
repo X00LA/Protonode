@@ -17,6 +17,8 @@ export const uk: Messages = {
     useDarkTheme: "Увімкнути темну тему",
   },
   project: {
+    name: "Назва проєкту",
+    unnamed: "Проєкт без назви",
     confirmDiscard: "Відхилити незбережені зміни в поточному проєкті?",
     openFailed: (reason) => `Не вдалося відкрити проєкт. ${reason}`,
     saveFailed: (reason) => `Не вдалося зберегти проєкт. ${reason}`,

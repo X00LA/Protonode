@@ -65,7 +65,7 @@ interface SavedState {
 /** Holds the open project and connects it to undo, redo and the storage. */
 export function useProjectEditor(storage: ProjectStorage): ProjectEditor {
   const messages = useMessages().project;
-  const [history, setHistory] = useState(() => createHistory(createProject("Untitled project")));
+  const [history, setHistory] = useState(() => createHistory(createProject("")));
   const [saved, setSaved] = useState<SavedState>({ revision: history.revision, location: null });
   const [error, setError] = useState<string | null>(null);
   const createImageStore = (location: string | null) =>

@@ -28,6 +28,7 @@ export type Operation =
   | { readonly kind: "addConnectionType"; readonly connectionType: ConnectionType }
   | { readonly kind: "updateConnectionType"; readonly id: string; readonly changes: ConnectionTypeChanges }
   | { readonly kind: "removeConnectionType"; readonly id: string }
+  | { readonly kind: "renameProject"; readonly name: string }
   /** Restores an earlier version. The project keeps its ID. */
   | { readonly kind: "replaceContents"; readonly contents: ProjectContents };
 
@@ -140,6 +141,9 @@ export function applyOperation(project: Project, operation: Operation): Project 
       }
       return { ...project, connectionTypes: project.connectionTypes.filter(({ id }) => id !== operation.id) };
 
+    case "renameProject":
+      return { ...project, name: operation.name };
+
     case "replaceContents":
       return { ...operation.contents, id: project.id };
   }
@@ -202,6 +206,9 @@ export function invertOperation(project: Project, operation: Operation): Operati
 
     case "removeConnectionType":
       return { kind: "addConnectionType", connectionType: find(project.connectionTypes, operation.id) };
+
+    case "renameProject":
+      return { kind: "renameProject", name: project.name };
 
     case "replaceContents": {
       const { id: _id, ...contents } = project;

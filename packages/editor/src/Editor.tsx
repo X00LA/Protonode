@@ -104,6 +104,11 @@ function ProjectView({ editor: projectEditor, settings, onSettingsChange }: Proj
   const filter = useNodeFilter(project);
   const reveal = useReveal(project, openDiagram, editor.change);
   const messages = useMessages();
+  const projectName = project.name.trim() || messages.project.unnamed;
+  useEffect(() => {
+    // Also the title of the window
+    document.title = `${projectName} – Protonode`;
+  }, [projectName]);
   const { connectionTypes } = useTypes();
   const [chosenConnectionType, setConnectionType] = useState("related");
   // The chosen type might have been deleted.
@@ -187,7 +192,8 @@ function ProjectView({ editor: projectEditor, settings, onSettingsChange }: Proj
       {isExportOpen && (
         <ExportDialog
           editor={editor}
-          diagramName={diagramPath(project, diagram).at(-1)?.name || project.name}
+          projectName={projectName}
+          diagramName={diagramPath(project, diagram).at(-1)?.name || projectName}
           isDiagramEmpty={contents.nodes.length + contents.groups.length === 0}
           onClose={() => setIsExportOpen(false)}
         />

@@ -13,7 +13,8 @@ type Format = (typeof IMAGE_FORMATS)[number] | "project";
 
 export interface ExportDialogProps {
   editor: ProjectEditor;
-  /** Name for images, without extension */
+  /** Names of the files, without extension */
+  projectName: string;
   diagramName: string;
   /** Then there is nothing to show in an image. */
   isDiagramEmpty: boolean;
@@ -21,7 +22,7 @@ export interface ExportDialogProps {
 }
 
 /** Saves the open diagram as an image, or the whole project in one file. */
-export function ExportDialog({ editor, diagramName, isDiagramEmpty, onClose }: ExportDialogProps) {
+export function ExportDialog({ editor, projectName, diagramName, isDiagramEmpty, onClose }: ExportDialogProps) {
   const messages = useMessages().export;
   const { getNodes, getEdges } = useReactFlow<FlowElement, FlowEdge>();
   const [format, setFormat] = useState<Format>(isDiagramEmpty ? "project" : "png");
@@ -55,7 +56,7 @@ export function ExportDialog({ editor, diagramName, isDiagramEmpty, onClose }: E
             className="pn-primary"
             onClick={() => {
               if (format === "project") {
-                void editor.exportFile(`${editor.project.name}${ARCHIVE_EXTENSION}`, editor.pack);
+                void editor.exportFile(`${projectName}${ARCHIVE_EXTENSION}`, editor.pack);
               } else {
                 void editor.exportFile(`${diagramName}.${format}`, createImage);
               }

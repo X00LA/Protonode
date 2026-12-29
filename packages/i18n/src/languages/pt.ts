@@ -17,6 +17,8 @@ export const pt: Messages = {
     useDarkTheme: "Mudar para o tema escuro",
   },
   project: {
+    name: "Nome do projeto",
+    unnamed: "Projeto sem nome",
     confirmDiscard: "Descartar as alterações não salvas do projeto atual?",
     openFailed: (reason) => `Não foi possível abrir o projeto. ${reason}`,
     saveFailed: (reason) => `Não foi possível salvar o projeto. ${reason}`,

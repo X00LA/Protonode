@@ -136,7 +136,7 @@ function VersionName({ name, onSave }: { name: string; onSave(name: string): voi
 
   return (
     <form
-      className="pn-version-name"
+      className="pn-version-name pn-field-with-button"
       onSubmit={(event) => {
         event.preventDefault();
         setText(text.trim());

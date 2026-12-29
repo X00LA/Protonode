@@ -111,6 +111,12 @@ describe("comparing", () => {
   });
 });
 
+it("renaming a project can be undone", () => {
+  const history = applyStep(createHistory(before), [{ kind: "renameProject", name: "Atlantis" }]);
+  expect(history.project).toEqual({ ...before, name: "Atlantis" });
+  expect(undo(history).project).toEqual(before);
+});
+
 describe("restoring", () => {
   it("is a single step that can be undone, and keeps the ID of the project", () => {
     const image = createImageName("image/png");

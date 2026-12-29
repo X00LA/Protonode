@@ -17,6 +17,8 @@ export const ru: Messages = {
     useDarkTheme: "Включить тёмную тему",
   },
   project: {
+    name: "Название проекта",
+    unnamed: "Проект без названия",
     confirmDiscard: "Отменить несохранённые изменения в текущем проекте?",
     openFailed: (reason) => `Не удалось открыть проект. ${reason}`,
     saveFailed: (reason) => `Не удалось сохранить проект. ${reason}`,

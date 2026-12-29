@@ -108,13 +108,13 @@ Features and functionality may change frequently, and stability is not guarantee
 <br><br>
 <p><img src="https://img.shields.io/badge/USAGE-%20-slateblue?logo=kedro&logoColor=white&logoSize=auto&labelColor=slateblue" alt="usage"></p>
 <ol>
-    <li><b>Start a project:</b> click "New" and choose a template or an empty project. There you can also save the open project as a template.</li>
+    <li><b>Start a project:</b> click "New" and choose a name, and a template or an empty project. There you can also save the open project as a template.</li>
     <li><b>Add nodes:</b> click a node type in the bar on the left.</li>
     <li><b>Connect nodes:</b> choose the type of the connection in the toolbar, then drag from the dot on the right side of a node to the dot on the left side of another one.</li>
     <li><b>Add own types:</b> click "Edit types" below the node types. They belong to the open project.</li>
     <li><b>Group nodes:</b> select them and press <kbd>Ctrl</kbd> + <kbd>G</kbd>, or add an empty group and drag nodes into it. Move a group by its title. The arrow next to the title collapses it.</li>
     <li><b>Nest diagrams:</b> select a node and click "Open diagram" in the panel on the right. The path in the top left corner leads back. "Located in" moves nodes from one diagram to another, and their connections are kept.</li>
-    <li><b>Edit:</b> select a node, a group or a connection and change it in the panel on the right.</li>
+    <li><b>Edit:</b> select a node, a group or a connection and change it in the panel on the right. While nothing is selected, the panel shows the name of the project.</li>
     <li><b>Set a status:</b> tick it in the panel. This also works for several selected nodes. The status is added as a tag, so you can search for it.</li>
     <li><b>Add images:</b> use the button in the panel, or drag image files onto a node. The first image is shown on the node.</li>
     <li><b>Filter:</b> open the filter in the top right corner of the canvas and tick what you want to see. Other nodes are faded, or hidden on request. Export contains them all the same.</li>

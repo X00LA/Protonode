@@ -17,6 +17,8 @@ export const nl: Messages = {
     useDarkTheme: "Naar donker thema overschakelen",
   },
   project: {
+    name: "Projectnaam",
+    unnamed: "Naamloos project",
     confirmDiscard: "Niet-opgeslagen wijzigingen in het huidige project verwijderen?",
     openFailed: (reason) => `Het project kon niet worden geopend. ${reason}`,
     saveFailed: (reason) => `Het project kon niet worden opgeslagen. ${reason}`,

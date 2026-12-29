@@ -17,6 +17,8 @@ export const ko: Messages = {
     useDarkTheme: "어두운 테마로 전환",
   },
   project: {
+    name: "프로젝트 이름",
+    unnamed: "이름 없는 프로젝트",
     confirmDiscard: "현재 프로젝트의 저장되지 않은 변경 사항을 버릴까요?",
     openFailed: (reason) => `프로젝트를 열 수 없습니다. ${reason}`,
     saveFailed: (reason) => `프로젝트를 저장할 수 없습니다. ${reason}`,

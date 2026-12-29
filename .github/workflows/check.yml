@@ -52,14 +52,14 @@ jobs:
         run: |
           xvfb-run --auto-servernum bash -c '
             gio launch "$APP_FOLDER/Protonode.desktop"
-            timeout 30 xdotool search --sync --onlyvisible --name "^Protonode$"
+            timeout 30 xdotool search --sync --onlyvisible --name " – Protonode$"
           '
 
       - name: Start from the application menu
         run: |
           xvfb-run --auto-servernum bash -c '
             gio launch "$HOME/.local/share/applications/protonode.desktop"
-            timeout 30 xdotool search --sync --onlyvisible --name "^Protonode$"
+            timeout 30 xdotool search --sync --onlyvisible --name " – Protonode$"
           '
 
       - name: Open a project file like a file manager
@@ -68,7 +68,7 @@ jobs:
           gio info -a standard::content-type "$RUNNER_TEMP/my game.protonode" | grep application/x-protonode
           xvfb-run --auto-servernum bash -c '
             gio open "$RUNNER_TEMP/my game.protonode"
-            timeout 30 xdotool search --sync --onlyvisible --name "^Protonode$"
+            timeout 30 xdotool search --sync --onlyvisible --name " – Protonode$"
           '
 
       - name: Keep the package for the release

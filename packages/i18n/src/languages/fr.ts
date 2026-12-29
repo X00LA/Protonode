@@ -17,6 +17,8 @@ export const fr: Messages = {
     useDarkTheme: "Passer au thème sombre",
   },
   project: {
+    name: "Nom du projet",
+    unnamed: "Projet sans nom",
     confirmDiscard: "Abandonner les modifications non enregistrées du projet actuel ?",
     openFailed: (reason) => `Impossible d’ouvrir le projet. ${reason}`,
     saveFailed: (reason) => `Impossible d’enregistrer le projet. ${reason}`,
