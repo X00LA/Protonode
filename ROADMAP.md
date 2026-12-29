@@ -90,7 +90,7 @@ Goal: keep a concept with hundreds of nodes manageable.
 - [ ] More languages: Belarusian, Bulgarian, Greek, Hungarian, Lithuanian, Macedonian, Portuguese (European), Romanian, Serbo-Croatian, Slovene and Swedish
 - [ ] Languages written from right to left
 - [ ] Translations checked by native speakers
-- [ ] Built-in help and an interactive tutorial with a sample project
+- [x] Built-in help and an interactive tutorial with a sample project
 
 ## Milestone 3: Tables, files and formulas
 

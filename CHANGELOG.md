@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- **Introduction:** learn the basics step by step in a sample project. Protonode notices when a step is done
+- **Help:** short explanations of all functions and the keyboard shortcuts, in all languages. Open it with F1 or the new button in the toolbar
+- An empty project shows how to begin
+
+### Changed
+
+- The settings are a symbol in the toolbar, so that it needs less space
+
 ## [0.4.0] - 2026-12-29
 
 ### Added

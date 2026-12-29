@@ -47,7 +47,8 @@ packages/editor/src/
   import/        Import of project files with a button or by drag and drop
   dialog/        Frame for all dialogs
   inspector/     Side panel to edit the selected node, group or connection
-  templates/     Built-in templates, and the dialog for new projects
+  templates/     Built-in templates, the sample project, and the dialog for new projects
+  help/          Help dialog, and the introduction with its steps
   search/        Search field
   filter/        Filter panel, and which nodes are faded or hidden
   status/        Colors and icons for the status of nodes

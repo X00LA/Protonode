@@ -153,26 +153,26 @@ function mechanics({ types, fields, connections, nodes }: Texts): Contents {
   };
 }
 
-function nodeType(name: string, color: string, fields: readonly TypeField[]): NodeType {
+export function nodeType(name: string, color: string, fields: readonly TypeField[]): NodeType {
   return { ...createNodeType(color), name, fields };
 }
 
-function connectionType(name: string, color: string): ConnectionType {
+export function connectionType(name: string, color: string): ConnectionType {
   return { ...createConnectionType(color), name };
 }
 
-function text(name: string): TypeField {
+export function text(name: string): TypeField {
   return { name, kind: "text" };
 }
 
-function number(name: string): TypeField {
+export function number(name: string): TypeField {
   return { name, kind: "number" };
 }
 
-function choice(name: string, options: readonly string[]): TypeField {
+export function choice(name: string, options: readonly string[]): TypeField {
   return { name, kind: "choice", options };
 }
 
-function node(type: string, name: string, x: number, y: number, properties: Record<string, string> = {}): ProjectNode {
+export function node(type: string, name: string, x: number, y: number, properties: Record<string, string> = {}): ProjectNode {
   return { ...createNode(type, name, { x, y }), properties };
 }

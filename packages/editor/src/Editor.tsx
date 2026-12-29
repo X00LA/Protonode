@@ -15,6 +15,9 @@ import "./editor.css";
 import { ExportDialog } from "./export/ExportDialog.tsx";
 import { useNodeFilter } from "./filter/useNodeFilter.ts";
 import { useGrouping } from "./groups/useGrouping.ts";
+import { EmptyProjectHint } from "./help/EmptyProjectHint.tsx";
+import { HelpDialog } from "./help/HelpDialog.tsx";
+import { Tour } from "./help/Tour.tsx";
 import { MessagesProvider, systemLanguage, useMessages } from "./i18n/messages.tsx";
 import { ImagesContext } from "./images/ProjectImage.tsx";
 import { useProjectDrop } from "./import/useProjectDrop.ts";
@@ -24,6 +27,7 @@ import { settingsStyle, useSettings, type Settings } from "./settings/useSetting
 import { useProjectEditor, type ProjectEditor } from "./state/useProjectEditor.ts";
 import { useShortcuts } from "./state/useShortcuts.ts";
 import { NewProjectDialog } from "./templates/NewProjectDialog.tsx";
+import { createSampleProject } from "./templates/sampleProject.ts";
 import { NodePalette } from "./toolbar/NodePalette.tsx";
 import { Toolbar } from "./toolbar/Toolbar.tsx";
 import { TypesProvider, useTypes } from "./types/projectTypes.tsx";
@@ -67,13 +71,25 @@ interface WorkspaceProps {
 
 function Workspace({ storage, settings, onSettingsChange }: WorkspaceProps) {
   const editor = useProjectEditor(storage);
+  const { templateTexts } = useMessages();
+  // The introduction ends when another project is opened.
+  const [tourProject, setTourProject] = useState<string | null>(null);
+  const openSample = () => editor.create(createSampleProject(templateTexts));
 
   return (
     // A new key per project resets selection, filter and viewport when another project is opened.
     <ReactFlowProvider key={editor.project.id}>
       <TypesProvider project={editor.project}>
         <ImagesContext value={editor.images}>
-          <ProjectView editor={editor} settings={settings} onSettingsChange={onSettingsChange} />
+          <ProjectView
+            editor={editor}
+            settings={settings}
+            onSettingsChange={onSettingsChange}
+            isTourOpen={tourProject === editor.project.id}
+            onStartTour={async () => setTourProject(await openSample())}
+            onEndTour={() => setTourProject(null)}
+            onOpenSample={openSample}
+          />
         </ImagesContext>
       </TypesProvider>
     </ReactFlowProvider>
@@ -84,9 +100,15 @@ interface ProjectViewProps {
   editor: ProjectEditor;
   settings: Settings;
   onSettingsChange(changes: Partial<Settings>): void;
+  isTourOpen: boolean;
+  onStartTour(): void;
+  onEndTour(): void;
+  onOpenSample(): void;
 }
 
-function ProjectView({ editor: projectEditor, settings, onSettingsChange }: ProjectViewProps) {
+function ProjectView(props: ProjectViewProps) {
+  const { editor: projectEditor, settings, onSettingsChange } = props;
+  const { isTourOpen, onStartTour, onEndTour, onOpenSample } = props;
   const { project } = projectEditor;
   const [chosenDiagram, openDiagram] = useState<string | null>(null);
   // The node of the diagram might have been deleted.
@@ -118,12 +140,17 @@ function ProjectView({ editor: projectEditor, settings, onSettingsChange }: Proj
   const [areVersionsOpen, setAreVersionsOpen] = useState(false);
   const [isExportOpen, setIsExportOpen] = useState(false);
   const [areSettingsOpen, setAreSettingsOpen] = useState(false);
+  const [isHelpOpen, setIsHelpOpen] = useState(false);
   const { getNodes } = useReactFlow();
+  const isEmpty = [project.nodes, project.groups, project.nodeTypes, project.connectionTypes].every(
+    (list) => list.length === 0,
+  );
   const { addGroup, groupNodes } = useGrouping(contents, diagram, editor.change);
   useProjectDrop(editor.importFile);
   const openNew = () => setIsNewOpen(true);
   useShortcuts(editor, {
     onNew: openNew,
+    onHelp: () => setIsHelpOpen(true),
     onGroup: () => groupNodes(getNodes().filter(({ selected }) => selected).map(({ id }) => id)),
   });
 
@@ -135,14 +162,13 @@ function ProjectView({ editor: projectEditor, settings, onSettingsChange }: Proj
         onConnectionTypeChange={setConnectionType}
         theme={settings.theme}
         onThemeChange={(theme) => onSettingsChange({ theme })}
-        canExport={[project.nodes, project.groups, project.nodeTypes, project.connectionTypes].some(
-          (list) => list.length > 0,
-        )}
+        canExport={!isEmpty}
         onReveal={reveal}
         onNew={openNew}
         onOpenVersions={() => setAreVersionsOpen(true)}
         onOpenExport={() => setIsExportOpen(true)}
         onOpenSettings={() => setAreSettingsOpen(true)}
+        onOpenHelp={() => setIsHelpOpen(true)}
       />
       {editor.error !== null && (
         <div className="pn-error" role="alert">
@@ -152,6 +178,7 @@ function ProjectView({ editor: projectEditor, settings, onSettingsChange }: Proj
           </button>
         </div>
       )}
+      {isTourOpen && <Tour project={project} diagram={diagram} onEnd={onEndTour} />}
       <div className="pn-workspace">
         <NodePalette
           project={contents}
@@ -171,7 +198,9 @@ function ProjectView({ editor: projectEditor, settings, onSettingsChange }: Proj
           snapToGrid={settings.snapToGrid}
           onChange={editor.change}
           onAddImages={editor.addImages}
-        />
+        >
+          {isEmpty && <EmptyProjectHint onStartTour={onStartTour} onOpenSample={onOpenSample} />}
+        </Canvas>
         <Inspector
           project={project}
           diagram={diagram}
@@ -205,6 +234,9 @@ function ProjectView({ editor: projectEditor, settings, onSettingsChange }: Proj
           onChange={onSettingsChange}
           onClose={() => setAreSettingsOpen(false)}
         />
+      )}
+      {isHelpOpen && (
+        <HelpDialog onStartTour={onStartTour} onOpenSample={onOpenSample} onClose={() => setIsHelpOpen(false)} />
       )}
     </OpenDiagramContext>
   );

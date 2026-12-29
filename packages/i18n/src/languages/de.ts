@@ -93,6 +93,94 @@ export const de: Messages = {
     others: "Auch Positionen, Gruppen, Typen oder der Projektname unterscheiden sich.",
     failed: (reason) => `Die Versionen konnten nicht geladen oder geändert werden. ${reason}`,
   },
+  help: {
+    title: "Hilfe",
+    startTour: "Einführung starten",
+    openSample: "Beispielprojekt öffnen",
+    emptyProject:
+      "Dieses Projekt ist noch leer. Wähle links einen Knotentyp oder lass dir von der Einführung zeigen, wie Protonode funktioniert.",
+    keys: { Ctrl: "Strg", Shift: "Umschalt", Delete: "Entf", drag: "Ziehen", click: "Klick" },
+    topics: {
+      nodes: {
+        title: "Knoten",
+        texts: [
+          "Klicke links in der Leiste auf einen Typ, um einen Knoten hinzuzufügen, und ziehe ihn an die gewünschte Stelle.",
+          "Wähle einen Knoten aus, um rechts in der Seitenleiste Name, Status, Beschreibung, Bilder, Tags und Eigenschaften zu ändern.",
+          "Du kannst auch Bilddateien auf einen Knoten ziehen. Das erste Bild wird auf ihm angezeigt.",
+          "Halte [Shift] gedrückt und ziehe einen Rahmen um mehrere Knoten, um sie auszuwählen. Dann kannst du sie zusammen verschieben, löschen oder ihren Status ändern.",
+        ],
+      },
+      connections: {
+        title: "Verbindungen",
+        texts: [
+          "Ziehe vom Punkt rechts an einem Knoten zum Punkt links an einem anderen.",
+          "Den Typ neuer Verbindungen wählst du in der Werkzeugleiste. Später kannst du ihn rechts in der Seitenleiste ändern.",
+          "Wähle eine Verbindung aus, um ihr eine Beschriftung zu geben. Sie wird anstelle des Typs angezeigt.",
+        ],
+      },
+      structure: {
+        title: "Gruppen und Diagramme",
+        texts: [
+          "Wähle mehrere Knoten aus und drücke [Ctrl+G], um sie mit einem Rahmen zu gruppieren. Du kannst Knoten in eine Gruppe hinein- und aus ihr herausziehen.",
+          "Ziehe eine Gruppe an ihrem Titel, um sie mit allen Knoten zu verschieben. Der Pfeil neben dem Titel klappt sie ein.",
+          "Jeder Knoten kann ein eigenes Diagramm enthalten. Wähle den Knoten aus und klicke auf {diagrams.open}. Der Pfad oben links führt zurück.",
+          "Mit dem Feld {diagrams.location} verschiebst du Knoten in ein anderes Diagramm. Ihre Verbindungen bleiben erhalten.",
+        ],
+      },
+      types: {
+        title: "Eigene Typen und Vorlagen",
+        texts: [
+          "Klicke auf {types.edit}, um eigene Typen für Knoten und Verbindungen anzulegen. Knotentypen können Felder für Texte, Zahlen und feste Auswahlmöglichkeiten haben.",
+          "Klicke auf {toolbar.new}, um mit einem leeren Projekt oder einer Vorlage zu beginnen. Dort kannst du auch das geöffnete Projekt als Vorlage speichern.",
+        ],
+      },
+      find: {
+        title: "Suche und Filter",
+        texts: [
+          "Drücke [Ctrl+F], um in allen Diagrammen zu suchen. Die Suche findet auch Beschreibungen, Tags, Eigenschaften und Status.",
+          "Klicke oben rechts auf der Zeichenfläche auf {filter.title}, um nur bestimmte Knoten zu zeigen. Die anderen werden abgeblendet oder auf Wunsch ausgeblendet.",
+        ],
+      },
+      saving: {
+        title: "Speichern und weitergeben",
+        texts: [
+          "Klicke auf {toolbar.save}, um das Projekt in einem Ordner auf deinem Computer abzulegen. Jedes Projekt braucht einen eigenen Ordner.",
+          "Protonode behält bei jedem Speichern eine Version. Klicke auf {versions.title}, um sie anzusehen, zu benennen oder zu einer zurückzukehren.",
+          "Um ein Projekt weiterzugeben oder zu sichern, klicke auf {toolbar.export} und wähle {export.project}.",
+          "Du kannst Diagramme auch als Bild oder für andere Programme exportieren. {toolbar.import} öffnet Dateien anderer Programme als neues Projekt.",
+        ],
+      },
+    },
+    shortcuts: "Tastenkürzel",
+    actions: {
+      selectSeveral: "Mehrere Knoten auswählen",
+      addToSelection: "Knoten zur Auswahl hinzufügen",
+      moveSelection: "Ausgewählte Knoten verschieben",
+      deleteSelection: "Auswahl löschen",
+    },
+  },
+  tour: {
+    title: "Einführung",
+    step: (current, total) => `Schritt ${current} von ${total}`,
+    done: "Erledigt",
+    next: "Weiter",
+    skip: "Überspringen",
+    end: "Einführung beenden",
+    finish: "Fertig",
+    steps: {
+      select:
+        "Das ist ein Beispielprojekt. Klicke auf einen Knoten, zum Beispiel {templateTexts.nodes.mainQuest}, um rechts in der Seitenleiste alles über ihn zu sehen.",
+      add: "Füge einen eigenen Knoten hinzu. Klicke links in der Leiste auf einen Typ und ziehe den neuen Knoten an eine freie Stelle.",
+      rename: "Klicke auf deinen neuen Knoten und gib ihm rechts in der Seitenleiste einen Namen.",
+      connect: "Verbinde zwei Knoten. Ziehe dazu vom Punkt rechts an einem Knoten zum Punkt links an einem anderen.",
+      status:
+        "Zeige, wie weit eine Idee ist. Wähle einen Knoten aus und kreuze einen Stand an, zum Beispiel {statuses.planned}.",
+      open: "Ein Knoten kann ein eigenes Diagramm enthalten. Doppelklicke auf {templateTexts.nodes.village}, um hineinzusehen.",
+      back: "Hier ist Platz für die Einzelheiten. Klicke oben links auf {diagrams.main}, um zurückzukehren.",
+      finish:
+        "Das waren die Grundlagen. {toolbar.save} legt ein Projekt in einem Ordner ab, und mit {toolbar.new} beginnst du ein eigenes. Mit [F1] öffnest du jederzeit die Hilfe.",
+    },
+  },
   templates: {
     title: "Neues Projekt",
     empty: "Leeres Projekt",
@@ -184,6 +272,16 @@ export const de: Messages = {
       fireball: "Feuerball",
       iceSpear: "Eisspeer",
       energy: "Energie",
+    },
+    sample: {
+      name: "Beispielprojekt",
+      chapter: "Kapitel 1",
+      tavern: "Taverne",
+      smithy: "Schmiede",
+      tunnel: "geheimer Tunnel",
+      villageText: "Ein ruhiger Ort am Waldrand. Über den **alten Tunnel** unter der Taverne spricht niemand.",
+      mainQuestText:
+        "Der Bösewicht muss vor dem nächsten Vollmond aufgehalten werden.\n\n**Noch offen:** Gibt es ein friedliches Ende?",
     },
   },
   statuses: {

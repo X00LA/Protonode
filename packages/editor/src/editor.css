@@ -5,6 +5,7 @@
   --pn-muted: light-dark(#5c606b, #a4a8b3);
   --pn-grid-fine: light-dark(#e3e5ea, #2a2c32);
   --pn-grid-strong: light-dark(#c3c7d0, #43464f);
+  --pn-accent: light-dark(#1f5fd0, #8ab4ff);
 
   color-scheme: light dark;
   display: flex;
@@ -40,7 +41,7 @@
   gap: 6px;
 }
 
-.pn-editor :is(.pn-toolbar, .pn-palette, .pn-error, .pn-inspector, .pn-dialog, .pn-filter) :is(button, select, input, textarea) {
+.pn-editor :is(.pn-toolbar, .pn-palette, .pn-error, .pn-inspector, .pn-dialog, .pn-filter, .pn-tour, .pn-empty-hint) :is(button, select, input, textarea) {
   padding: 4px 10px;
   color: inherit;
   background: var(--pn-surface);
@@ -81,7 +82,7 @@
   text-align: left;
 }
 
-.pn-editor :is(.pn-toolbar, .pn-palette, .pn-error, .pn-inspector, .pn-dialog, .pn-filter) :is(button, select, input, textarea):hover:enabled {
+.pn-editor :is(.pn-toolbar, .pn-palette, .pn-error, .pn-inspector, .pn-dialog, .pn-filter, .pn-tour, .pn-empty-hint) :is(button, select, input, textarea):hover:enabled {
   border-color: var(--pn-muted);
 }
 
@@ -132,6 +133,7 @@
 }
 
 .pn-canvas {
+  position: relative;
   flex: 1;
   min-width: 0;
 }
@@ -665,7 +667,7 @@
   gap: 8px;
 }
 
-.pn-editor .pn-dialog button.pn-primary {
+.pn-editor :is(.pn-dialog, .pn-tour) button.pn-primary {
   color: var(--pn-surface);
   background: var(--pn-text);
 }
@@ -985,5 +987,153 @@
 }
 
 .pn-markdown a {
-  color: light-dark(#1f5fd0, #8ab4ff);
+  color: var(--pn-accent);
+}
+
+.pn-help {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 5fr);
+  gap: 20px;
+  height: min(400px, 55vh);
+}
+
+.pn-help-topics {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.pn-editor .pn-help-topics button {
+  width: 100%;
+  padding: 7px 10px;
+  border-color: transparent;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.pn-editor .pn-help-topics button[aria-current] {
+  background: color-mix(in srgb, var(--pn-text) 10%, transparent);
+  font-weight: 600;
+}
+
+.pn-help-text {
+  padding-right: 10px;
+  overflow-y: auto;
+  line-height: 1.55;
+}
+
+.pn-help-text h3 {
+  margin: 4px 0 12px;
+  font-size: 16px;
+}
+
+.pn-help-text p {
+  margin: 0 0 12px;
+}
+
+.pn-help-text table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.pn-help-text :is(th, td) {
+  padding: 5px 0;
+  border-bottom: 1px solid var(--pn-border);
+  font-weight: normal;
+  text-align: left;
+}
+
+.pn-keys {
+  display: inline-block;
+  margin-right: 14px;
+}
+
+.pn-editor kbd {
+  padding: 1px 6px;
+  border: 1px solid var(--pn-border);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  font: inherit;
+  font-size: 0.92em;
+  white-space: nowrap;
+}
+
+/* Lets clicks through to the canvas, except for the buttons. */
+.pn-empty-hint {
+  position: absolute;
+  z-index: 5;
+  top: 50%;
+  left: 50%;
+  box-sizing: border-box;
+  width: min(440px, 100% - 40px);
+  color: var(--pn-muted);
+  text-align: center;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.pn-empty-hint p {
+  margin: 0 0 14px;
+  background: var(--pn-surface);
+  font-size: 15px;
+}
+
+.pn-empty-hint button {
+  margin: 0 4px 8px;
+  pointer-events: auto;
+}
+
+/* The introduction is a bar, so that it never covers what it explains. */
+.pn-tour {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  min-height: 62px;
+  padding: 8px 12px;
+  background: color-mix(in srgb, var(--pn-accent) 14%, var(--pn-surface));
+  border-bottom: 1px solid var(--pn-border);
+}
+
+.pn-tour p {
+  flex: 1;
+  margin: 0 12px;
+  font-size: 15px;
+}
+
+.pn-tour button {
+  flex: none;
+}
+
+.pn-tour-count {
+  flex: none;
+  color: var(--pn-muted);
+}
+
+.pn-tour-done {
+  color: light-dark(#1d7a3a, #7fd69a);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pn-editor:has(.pn-tour[data-target="inspector"]) .pn-inspector,
+.pn-editor:has(.pn-tour[data-target="palette"]) .pn-palette {
+  outline: 3px solid var(--pn-accent);
+  outline-offset: -3px;
+}
+
+.pn-editor:has(.pn-tour[data-target="diagram-label"]) .pn-diagram-label,
+.pn-editor:has(.pn-tour[data-target="diagram-path"]) .pn-diagram-path ol,
+.pn-editor:has(.pn-tour[data-target="save"]) .pn-toolbar [aria-keyshortcuts="Control+S"] {
+  box-shadow: 0 0 0 3px var(--pn-accent);
+}
+
+.pn-editor:has(.pn-tour[data-target="handles"]) .react-flow__node-project .react-flow__handle {
+  width: 12px;
+  height: 12px;
+  background: var(--pn-accent);
 }

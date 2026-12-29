@@ -39,6 +39,7 @@ Features and functionality may change frequently, and stability is not guarantee
     <li><b>Sharing:</b> pass on a whole project with its images as a single file ✅</li>
     <li><b>Import and export:</b> PNG, SVG, JSON Canvas (for example for Obsidian), Mermaid and Markdown ✅</li>
     <li><b>Version history:</b> go back to earlier versions of a project at any time ✅</li>
+    <li><b>Help:</b> an introduction to try out with a sample project, and a built-in help in all languages ✅</li>
     <li><b>Appearance:</b> light and dark theme, six color themes for nodes, adjustable thickness of connections ✅</li>
     <li><b>Open file format:</b> projects are normal folders with a readable, <a href="docs/FILE_FORMAT.md">documented</a> JSON file ✅</li>
     <li><b>Export:</b> save a project as PNG or SVG ✅</li>
@@ -108,6 +109,7 @@ Features and functionality may change frequently, and stability is not guarantee
 </ul>
 <br><br>
 <p><img src="https://img.shields.io/badge/USAGE-%20-slateblue?logo=kedro&logoColor=white&logoSize=auto&labelColor=slateblue" alt="usage"></p>
+<p>New to Protonode? Click "Start introduction" in an empty project. It shows the basics step by step in a sample project. The built-in help opens with <kbd>F1</kbd>.</p>
 <ol>
     <li><b>Start a project:</b> click "New" and choose a name, and a template or an empty project. There you can also save the open project as a template.</li>
     <li><b>Add nodes:</b> click a node type in the bar on the left.</li>
@@ -136,6 +138,7 @@ Features and functionality may change frequently, and stability is not guarantee
     <tr><td><kbd>Ctrl</kbd> + <kbd>Y</kbd> or <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Z</kbd></td><td>Redo</td></tr>
     <tr><td><kbd>Ctrl</kbd> + <kbd>F</kbd></td><td>Search</td></tr>
     <tr><td><kbd>Ctrl</kbd> + <kbd>G</kbd></td><td>Group the selected nodes</td></tr>
+    <tr><td><kbd>F1</kbd></td><td>Help</td></tr>
     <tr><td><kbd>Shift</kbd> + drag</td><td>Select several nodes</td></tr>
     <tr><td>Arrow keys</td><td>Move the selected nodes</td></tr>
     <tr><td><kbd>Delete</kbd> or <kbd>Backspace</kbd></td><td>Delete the selection</td></tr>

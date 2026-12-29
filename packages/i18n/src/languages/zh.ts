@@ -93,6 +93,90 @@ export const zh: Messages = {
     others: "位置、组、类型或项目名称也有所不同。",
     failed: (reason) => `无法加载或更改版本。${reason}`,
   },
+  help: {
+    title: "帮助",
+    startTour: "开始入门教程",
+    openSample: "打开示例项目",
+    emptyProject: "此项目还是空的。请在左侧选择节点类型，或通过入门教程了解 Protonode 的用法。",
+    keys: { Ctrl: "Ctrl", Shift: "Shift", Delete: "Delete", drag: "拖动", click: "单击" },
+    topics: {
+      nodes: {
+        title: "节点",
+        texts: [
+          "单击左侧栏中的类型即可添加节点，然后将其拖到合适的位置。",
+          "选择一个节点，即可在右侧面板中修改其名称、状态、描述、图片、标签和属性。",
+          "也可以将图片文件拖到节点上。第一张图片会显示在节点上。",
+          "按住 [Shift] 并拖出一个框，即可选择多个节点。然后可以一起移动、删除它们，或修改它们的状态。",
+        ],
+      },
+      connections: {
+        title: "连接",
+        texts: [
+          "从一个节点右侧的圆点拖到另一个节点左侧的圆点。",
+          "在工具栏中选择新连接的类型。之后可以在右侧面板中修改。",
+          "选择一个连接即可为其添加标签。标签会代替类型显示。",
+        ],
+      },
+      structure: {
+        title: "分组和图表",
+        texts: [
+          "选择多个节点并按 [Ctrl+G]，即可用边框将它们分为一组。可以将节点拖入或拖出分组。",
+          "拖动分组的标题，可以连同所有节点一起移动。标题旁的箭头可以折叠分组。",
+          "每个节点都可以包含自己的图表。选择节点并单击 {diagrams.open}。通过左上角的路径可以返回。",
+          "使用 {diagrams.location} 字段可以将节点移到另一个图表。它们的连接会保留。",
+        ],
+      },
+      types: {
+        title: "自定义类型和模板",
+        texts: [
+          "单击 {types.edit} 可以创建自己的节点类型和连接类型。节点类型可以包含文本、数字和固定选项字段。",
+          "单击 {toolbar.new} 可以从空项目或模板开始。在那里还可以将打开的项目保存为模板。",
+        ],
+      },
+      find: {
+        title: "搜索和筛选",
+        texts: [
+          "按 [Ctrl+F] 可以搜索所有图表，包括描述、标签、属性和状态。",
+          "单击画布右上角的 {filter.title}，即可只显示特定节点。其他节点会变淡，也可以隐藏。",
+        ],
+      },
+      saving: {
+        title: "保存和分享",
+        texts: [
+          "单击 {toolbar.save} 可以将项目保存在电脑的文件夹中。每个项目都需要自己的文件夹。",
+          "每次保存时，Protonode 都会保留一个版本。单击 {versions.title} 可以查看版本、为其命名或恢复到某个版本。",
+          "要分享或备份项目，请单击 {toolbar.export} 并选择 {export.project}。",
+          "还可以将图表导出为图片或供其他程序使用的格式。{toolbar.import} 可以将其他程序的文件作为新项目打开。",
+        ],
+      },
+    },
+    shortcuts: "键盘快捷键",
+    actions: {
+      selectSeveral: "选择多个节点",
+      addToSelection: "将节点添加到所选内容",
+      moveSelection: "移动所选节点",
+      deleteSelection: "删除所选内容",
+    },
+  },
+  tour: {
+    title: "入门教程",
+    step: (current, total) => `第 ${current} 步，共 ${total} 步`,
+    done: "已完成",
+    next: "下一步",
+    skip: "跳过",
+    end: "结束教程",
+    finish: "完成",
+    steps: {
+      select: "这是一个示例项目。单击一个节点，例如 {templateTexts.nodes.mainQuest}，即可在右侧面板中查看其所有详细信息。",
+      add: "添加自己的节点。单击左侧栏中的类型，然后将新节点拖到空白处。",
+      rename: "单击新节点，并在右侧面板中为其命名。",
+      connect: "连接两个节点。从一个节点右侧的圆点拖到另一个节点左侧的圆点。",
+      status: "标明一个想法的进展。选择一个节点并勾选一个阶段，例如 {statuses.planned}。",
+      open: "节点可以包含自己的图表。双击 {templateTexts.nodes.village} 查看其中的内容。",
+      back: "这里可以规划细节。单击左上角的 {diagrams.main} 返回。",
+      finish: "以上就是基本操作。{toolbar.save} 可以将项目保存在文件夹中，{toolbar.new} 可以创建自己的项目。随时按 [F1] 打开帮助。",
+    },
+  },
   templates: {
     title: "新建项目",
     empty: "空白项目",
@@ -184,6 +268,15 @@ export const zh: Messages = {
       fireball: "火球",
       iceSpear: "冰矛",
       energy: "能量",
+    },
+    sample: {
+      name: "示例项目",
+      chapter: "第一章",
+      tavern: "酒馆",
+      smithy: "铁匠铺",
+      tunnel: "秘密通道",
+      villageText: "森林边缘的一个安静地方。没有人谈论酒馆下面的 **旧通道**。",
+      mainQuestText: "必须在下一个满月之前阻止反派。\n\n**待定：** 是否有和平的结局？",
     },
   },
   statuses: {

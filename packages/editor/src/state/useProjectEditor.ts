@@ -34,8 +34,11 @@ export interface ProjectEditor {
   /** Undo and redo return the project as it is afterwards. */
   undo(): Project;
   redo(): Project;
-  /** Shows a new project. The images of a template are loaded from `templateLocation`. */
-  create(project: Project, templateLocation?: string): Promise<void>;
+  /**
+   * Shows a new project. The images of a template are loaded from `templateLocation`.
+   * Returns the ID of the new project, or `null` if the user keeps the open one.
+   */
+  create(project: Project, templateLocation?: string): Promise<string | null>;
   open(): Promise<void>;
   /** Shows a project from a single file, also of another program. It has no folder until it is saved. */
   importFile(file: File): Promise<void>;
@@ -161,14 +164,18 @@ export function useProjectEditor(storage: ProjectStorage): ProjectEditor {
       setHistory(redo);
       return redo(history).project;
     },
-    create: (next, templateLocation) =>
-      withStorage(async () => {
+    create: async (next, templateLocation) => {
+      let id: string | null = null;
+      await withStorage(async () => {
         if (!mayDiscardChanges()) return;
         const nextImages = createImageStore(templateLocation ?? null);
         // All of them now, because they have to be saved with the new project. Missing files are shown on the nodes.
         await Promise.allSettled(next.nodes.flatMap((node) => node.images).map((name) => nextImages.load(name)));
-        show({ ...next, id: createId() }, null, nextImages);
-      }, messages.openFailed),
+        id = createId();
+        show({ ...next, id }, null, nextImages);
+      }, messages.openFailed);
+      return id;
+    },
     open: () =>
       withStorage(async () => {
         if (!mayDiscardChanges()) return;

@@ -26,6 +26,15 @@ describe.each(LANGUAGES)("texts in %s", (language) => {
     expect(missing).toEqual([]);
   });
 
+  it("uses the same labels and keys as English in the help, and all of them exist", () => {
+    const tokens = (text: string) => (text.match(/\{[^}]+\}|\[[^\]]+\]/g) ?? []).sort();
+    const paths = new Set(texts.map(([path]) => path));
+    for (const [path, text] of texts.filter(([path]) => /^(help|tour)\./.test(path))) {
+      expect([path, tokens(text)]).toEqual([path, tokens(english.get(path) ?? "")]);
+      for (const token of tokens(text)) if (token.startsWith("{")) expect(paths).toContain(token.slice(1, -1));
+    }
+  });
+
   it("has a name", () => {
     expect(LANGUAGE_NAMES[language]).not.toBe("");
   });

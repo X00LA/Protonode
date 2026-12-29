@@ -92,6 +92,96 @@ export const en = {
     others: "Positions, groups, types or the project name are also different.",
     failed: (reason: string) => `The versions could not be loaded or changed. ${reason}`,
   },
+  help: {
+    title: "Help",
+    startTour: "Start introduction",
+    openSample: "Open sample project",
+    emptyProject:
+      "This project is still empty. Choose a node type on the left, or let the introduction show you how Protonode works.",
+    // Names of keys and mouse actions as they are written in the texts, for example [Ctrl+S]
+    keys: { Ctrl: "Ctrl", Shift: "Shift", Delete: "Delete", drag: "drag", click: "click" },
+    // {toolbar.save} is replaced with the text of the button, and [Ctrl+S] is shown as keys.
+    topics: {
+      nodes: {
+        title: "Nodes",
+        texts: [
+          "Click a type in the bar on the left to add a node, then drag it to where you want it.",
+          "Select a node to change its name, status, description, images, tags and properties in the panel on the right.",
+          "You can also drag image files onto a node. The first image is shown on it.",
+          "Hold [Shift] and drag a frame around several nodes to select them. You can then move or delete them together, or change their status.",
+        ],
+      },
+      connections: {
+        title: "Connections",
+        texts: [
+          "Drag from the dot on the right side of a node to the dot on the left side of another one.",
+          "Choose the type of new connections in the toolbar. You can change it later in the panel on the right.",
+          "Select a connection to give it a label. It is shown instead of the type.",
+        ],
+      },
+      structure: {
+        title: "Groups and diagrams",
+        texts: [
+          "Select several nodes and press [Ctrl+G] to put a frame around them. Nodes join or leave a group when you drag them into or out of it.",
+          "Drag a group by its title to move it with all of its nodes. The arrow next to the title collapses it.",
+          "Every node can contain a diagram of its own. Select the node and click {diagrams.open}. The path at the top left leads back.",
+          "Use the field {diagrams.location} to move nodes to another diagram. Their connections are kept.",
+        ],
+      },
+      types: {
+        title: "Own types and templates",
+        texts: [
+          "Click {types.edit} to create your own types of nodes and connections. Node types can have fields for texts, numbers and fixed options.",
+          "Click {toolbar.new} to begin with an empty project or a template. There you can also save the open project as a template.",
+        ],
+      },
+      find: {
+        title: "Search and filter",
+        texts: [
+          "Press [Ctrl+F] to search all diagrams. The search also finds descriptions, tags, properties and statuses.",
+          "Click {filter.title} at the top right of the canvas to show only certain nodes. The others are faded, or hidden on request.",
+        ],
+      },
+      saving: {
+        title: "Save and share",
+        texts: [
+          "Click {toolbar.save} to keep the project in a folder on your computer. Every project needs its own folder.",
+          "Protonode keeps a version every time you save. Click {versions.title} to look at them, name them or go back to one.",
+          "To share a project or back it up, click {toolbar.export} and choose {export.project}.",
+          "You can also export diagrams as images or for other programs. {toolbar.import} opens files from other programs as a new project.",
+        ],
+      },
+    },
+    shortcuts: "Keyboard shortcuts",
+    actions: {
+      selectSeveral: "Select several nodes",
+      addToSelection: "Add a node to the selection",
+      moveSelection: "Move the selected nodes",
+      deleteSelection: "Delete the selection",
+    },
+  },
+  tour: {
+    title: "Introduction",
+    step: (current: number, total: number) => `Step ${current} of ${total}`,
+    done: "Done",
+    next: "Next",
+    skip: "Skip",
+    end: "End introduction",
+    finish: "Finish",
+    steps: {
+      select:
+        "This is a sample project. Click a node, for example {templateTexts.nodes.mainQuest}, to see all of its details in the panel on the right.",
+      add: "Add a node of your own. Click a type in the bar on the left, then drag the new node to a free place.",
+      rename: "Click your new node and give it a name in the panel on the right.",
+      connect:
+        "Connect two nodes. Drag from the dot on the right side of a node to the dot on the left side of another one.",
+      status: "Show how far an idea is. Select a node and tick a stage, for example {statuses.planned}.",
+      open: "A node can contain a diagram of its own. Double-click {templateTexts.nodes.village} to look inside.",
+      back: "Here is room for the details. Click {diagrams.main} at the top left to go back.",
+      finish:
+        "Those are the basics. {toolbar.save} keeps a project in a folder, and {toolbar.new} starts your own. Press [F1] to open the help at any time.",
+    },
+  },
   templates: {
     title: "New project",
     empty: "Empty project",
@@ -184,6 +274,15 @@ export const en = {
       fireball: "Fireball",
       iceSpear: "Ice spear",
       energy: "Energy",
+    },
+    sample: {
+      name: "Sample project",
+      chapter: "Chapter 1",
+      tavern: "Tavern",
+      smithy: "Smithy",
+      tunnel: "secret tunnel",
+      villageText: "A quiet place at the edge of the forest. Nobody talks about the **old tunnel** under the tavern.",
+      mainQuestText: "The villain has to be stopped before the next full moon.\n\n**Still open:** Is there a peaceful ending?",
     },
   },
   statuses: {

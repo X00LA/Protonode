@@ -23,7 +23,7 @@ import {
   type OnNodesChange,
 } from "@xyflow/react";
 import "@xyflow/react/style.css";
-import { useContext, useEffect, useMemo, useState } from "react";
+import { useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { DiagramPath } from "../diagrams/DiagramPath.tsx";
 import { OpenDiagramContext } from "../diagrams/openDiagram.ts";
 import { FilterPanel } from "../filter/FilterPanel.tsx";
@@ -59,6 +59,8 @@ export interface CanvasProps {
   onChange(operations: readonly Operation[]): void;
   /** Called when image files are dropped on a node. */
   onAddImages(nodeId: string, files: readonly File[]): void;
+  /** Shown on top of the diagram */
+  children?: ReactNode;
 }
 
 /**
@@ -187,6 +189,7 @@ export function Canvas(props: CanvasProps) {
           <FilterPanel project={project} state={filter} />
         </ReactFlow>
       </GroupActionsContext>
+      {props.children}
     </main>
   );
 }

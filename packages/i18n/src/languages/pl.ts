@@ -92,6 +92,95 @@ export const pl: Messages = {
     others: "Różnią się także pozycje, grupy, typy lub nazwa projektu.",
     failed: (reason) => `Nie udało się wczytać lub zmienić wersji. ${reason}`,
   },
+  help: {
+    title: "Pomoc",
+    startTour: "Rozpocznij wprowadzenie",
+    openSample: "Otwórz przykładowy projekt",
+    emptyProject:
+      "Ten projekt jest jeszcze pusty. Wybierz typ węzła po lewej lub zobacz we wprowadzeniu, jak działa Protonode.",
+    keys: { Ctrl: "Ctrl", Shift: "Shift", Delete: "Delete", drag: "przeciąganie", click: "kliknięcie" },
+    topics: {
+      nodes: {
+        title: "Węzły",
+        texts: [
+          "Kliknij typ na pasku po lewej, aby dodać węzeł, a potem przeciągnij go w wybrane miejsce.",
+          "Wybierz węzeł, aby w panelu po prawej zmienić jego nazwę, status, opis, obrazy, tagi i właściwości.",
+          "Na węzeł można też przeciągnąć pliki obrazów. Pierwszy obraz jest na nim wyświetlany.",
+          "Przytrzymaj [Shift] i przeciągnij ramkę wokół kilku węzłów, aby je zaznaczyć. Potem można je razem przesunąć, usunąć lub zmienić ich status.",
+        ],
+      },
+      connections: {
+        title: "Połączenia",
+        texts: [
+          "Przeciągnij od punktu po prawej stronie węzła do punktu po lewej stronie innego węzła.",
+          "Typ nowych połączeń wybierasz na pasku narzędzi. Później można go zmienić w panelu po prawej.",
+          "Wybierz połączenie, aby nadać mu etykietę. Jest ona wyświetlana zamiast typu.",
+        ],
+      },
+      structure: {
+        title: "Grupy i diagramy",
+        texts: [
+          "Zaznacz kilka węzłów i naciśnij [Ctrl+G], aby otoczyć je ramką. Węzły można przeciągać do grupy i poza nią.",
+          "Przeciągnij grupę za tytuł, aby przesunąć ją ze wszystkimi węzłami. Strzałka obok tytułu ją zwija.",
+          "Każdy węzeł może zawierać własny diagram. Wybierz węzeł i kliknij {diagrams.open}. Ścieżka w lewym górnym rogu prowadzi z powrotem.",
+          "Pole {diagrams.location} pozwala przenieść węzły do innego diagramu. Ich połączenia zostaną zachowane.",
+        ],
+      },
+      types: {
+        title: "Własne typy i szablony",
+        texts: [
+          "Kliknij {types.edit}, aby utworzyć własne typy węzłów i połączeń. Typy węzłów mogą mieć pola na teksty, liczby i stałe opcje.",
+          "Kliknij {toolbar.new}, aby zacząć od pustego projektu lub szablonu. Można tam też zapisać otwarty projekt jako szablon.",
+        ],
+      },
+      find: {
+        title: "Wyszukiwanie i filtr",
+        texts: [
+          "Naciśnij [Ctrl+F], aby przeszukać wszystkie diagramy. Wyszukiwanie obejmuje też opisy, tagi, właściwości i statusy.",
+          "Kliknij {filter.title} w prawym górnym rogu obszaru roboczego, aby pokazać tylko wybrane węzły. Pozostałe są wyszarzone lub, na życzenie, ukryte.",
+        ],
+      },
+      saving: {
+        title: "Zapisywanie i udostępnianie",
+        texts: [
+          "Kliknij {toolbar.save}, aby zachować projekt w folderze na komputerze. Każdy projekt potrzebuje własnego folderu.",
+          "Protonode zachowuje wersję przy każdym zapisie. Kliknij {versions.title}, aby je obejrzeć, nazwać lub wrócić do jednej z nich.",
+          "Aby udostępnić projekt lub utworzyć kopię zapasową, kliknij {toolbar.export} i wybierz {export.project}.",
+          "Diagramy można też eksportować jako obrazy lub dla innych programów. {toolbar.import} otwiera pliki innych programów jako nowy projekt.",
+        ],
+      },
+    },
+    shortcuts: "Skróty klawiszowe",
+    actions: {
+      selectSeveral: "Zaznacz kilka węzłów",
+      addToSelection: "Dodaj węzeł do zaznaczenia",
+      moveSelection: "Przesuń zaznaczone węzły",
+      deleteSelection: "Usuń zaznaczenie",
+    },
+  },
+  tour: {
+    title: "Wprowadzenie",
+    step: (current, total) => `Krok ${current} z ${total}`,
+    done: "Gotowe",
+    next: "Dalej",
+    skip: "Pomiń",
+    end: "Zakończ wprowadzenie",
+    finish: "Zakończ",
+    steps: {
+      select:
+        "To jest przykładowy projekt. Kliknij węzeł, na przykład {templateTexts.nodes.mainQuest}, aby zobaczyć wszystkie jego szczegóły w panelu po prawej.",
+      add: "Dodaj własny węzeł. Kliknij typ na pasku po lewej i przeciągnij nowy węzeł w wolne miejsce.",
+      rename: "Kliknij nowy węzeł i nadaj mu nazwę w panelu po prawej.",
+      connect:
+        "Połącz dwa węzły. Przeciągnij od punktu po prawej stronie węzła do punktu po lewej stronie innego węzła.",
+      status: "Pokaż, jak zaawansowany jest pomysł. Wybierz węzeł i zaznacz etap, na przykład {statuses.planned}.",
+      open:
+        "Węzeł może zawierać własny diagram. Kliknij dwukrotnie {templateTexts.nodes.village}, aby zajrzeć do środka.",
+      back: "Tutaj jest miejsce na szczegóły. Kliknij {diagrams.main} w lewym górnym rogu, aby wrócić.",
+      finish:
+        "To już podstawy. {toolbar.save} zachowuje projekt w folderze, a {toolbar.new} rozpoczyna własny. Naciśnij [F1], aby w każdej chwili otworzyć pomoc.",
+    },
+  },
   templates: {
     title: "Nowy projekt",
     empty: "Pusty projekt",
@@ -183,6 +272,16 @@ export const pl: Messages = {
       fireball: "Kula ognia",
       iceSpear: "Lodowa włócznia",
       energy: "Energia",
+    },
+    sample: {
+      name: "Przykładowy projekt",
+      chapter: "Rozdział 1",
+      tavern: "Karczma",
+      smithy: "Kuźnia",
+      tunnel: "tajny tunel",
+      villageText: "Spokojne miejsce na skraju lasu. Nikt nie mówi o **starym tunelu** pod karczmą.",
+      mainQuestText:
+        "Złoczyńcę trzeba powstrzymać przed następną pełnią.\n\n**Do ustalenia:** Czy istnieje pokojowe zakończenie?",
     },
   },
   statuses: {

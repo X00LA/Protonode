@@ -93,6 +93,97 @@ export const es: Messages = {
     others: "También hay diferencias en posiciones, grupos, tipos o el nombre del proyecto.",
     failed: (reason) => `No se pudieron cargar o cambiar las versiones. ${reason}`,
   },
+  help: {
+    title: "Ayuda",
+    startTour: "Iniciar introducción",
+    openSample: "Abrir proyecto de ejemplo",
+    emptyProject:
+      "Este proyecto todavía está vacío. Elige un tipo de nodo a la izquierda o deja que la introducción te muestre cómo funciona Protonode.",
+    keys: { Ctrl: "Ctrl", Shift: "Mayús", Delete: "Supr", drag: "arrastrar", click: "clic" },
+    topics: {
+      nodes: {
+        title: "Nodos",
+        texts: [
+          "Haz clic en un tipo de la barra de la izquierda para añadir un nodo y arrástralo a donde quieras.",
+          "Selecciona un nodo para cambiar su nombre, estado, descripción, imágenes, etiquetas y propiedades en el panel de la derecha.",
+          "También puedes arrastrar archivos de imagen a un nodo. La primera imagen se muestra en él.",
+          "Mantén pulsada la tecla [Shift] y arrastra un marco alrededor de varios nodos para seleccionarlos. Después puedes moverlos o eliminarlos juntos, o cambiar su estado.",
+        ],
+      },
+      connections: {
+        title: "Conexiones",
+        texts: [
+          "Arrastra desde el punto del lado derecho de un nodo hasta el punto del lado izquierdo de otro.",
+          "Elige el tipo de las nuevas conexiones en la barra de herramientas. Más tarde puedes cambiarlo en el panel de la derecha.",
+          "Selecciona una conexión para ponerle un texto. Se muestra en lugar del tipo.",
+        ],
+      },
+      structure: {
+        title: "Grupos y diagramas",
+        texts: [
+          "Selecciona varios nodos y pulsa [Ctrl+G] para rodearlos con un marco. Los nodos entran en un grupo o salen de él cuando los arrastras.",
+          "Arrastra un grupo por su título para moverlo con todos sus nodos. La flecha junto al título lo contrae.",
+          "Cada nodo puede contener su propio diagrama. Selecciona el nodo y haz clic en {diagrams.open}. La ruta de arriba a la izquierda lleva de vuelta.",
+          "Con el campo {diagrams.location} mueves nodos a otro diagrama. Sus conexiones se conservan.",
+        ],
+      },
+      types: {
+        title: "Tipos propios y plantillas",
+        texts: [
+          "Haz clic en {types.edit} para crear tus propios tipos de nodos y conexiones. Los tipos de nodos pueden tener campos para textos, números y opciones fijas.",
+          "Haz clic en {toolbar.new} para empezar con un proyecto vacío o una plantilla. Allí también puedes guardar el proyecto abierto como plantilla.",
+        ],
+      },
+      find: {
+        title: "Búsqueda y filtro",
+        texts: [
+          "Pulsa [Ctrl+F] para buscar en todos los diagramas. La búsqueda también encuentra descripciones, etiquetas, propiedades y estados.",
+          "Haz clic en {filter.title}, arriba a la derecha del lienzo, para mostrar solo ciertos nodos. Los demás se atenúan o, si quieres, se ocultan.",
+        ],
+      },
+      saving: {
+        title: "Guardar y compartir",
+        texts: [
+          "Haz clic en {toolbar.save} para guardar el proyecto en una carpeta de tu ordenador. Cada proyecto necesita su propia carpeta.",
+          "Protonode conserva una versión cada vez que guardas. Haz clic en {versions.title} para verlas, ponerles nombre o volver a una de ellas.",
+          "Para compartir un proyecto o hacer una copia de seguridad, haz clic en {toolbar.export} y elige {export.project}.",
+          "También puedes exportar diagramas como imágenes o para otros programas. {toolbar.import} abre archivos de otros programas como proyecto nuevo.",
+        ],
+      },
+    },
+    shortcuts: "Atajos de teclado",
+    actions: {
+      selectSeveral: "Seleccionar varios nodos",
+      addToSelection: "Añadir un nodo a la selección",
+      moveSelection: "Mover los nodos seleccionados",
+      deleteSelection: "Eliminar la selección",
+    },
+  },
+  tour: {
+    title: "Introducción",
+    step: (current, total) => `Paso ${current} de ${total}`,
+    done: "Hecho",
+    next: "Siguiente",
+    skip: "Omitir",
+    end: "Terminar introducción",
+    finish: "Finalizar",
+    steps: {
+      select:
+        "Este es un proyecto de ejemplo. Haz clic en un nodo, por ejemplo {templateTexts.nodes.mainQuest}, para ver todos sus detalles en el panel de la derecha.",
+      add:
+        "Añade tu propio nodo. Haz clic en un tipo de la barra de la izquierda y arrastra el nuevo nodo a un lugar libre.",
+      rename: "Haz clic en tu nuevo nodo y ponle un nombre en el panel de la derecha.",
+      connect:
+        "Conecta dos nodos. Arrastra desde el punto del lado derecho de un nodo hasta el punto del lado izquierdo de otro.",
+      status:
+        "Muestra lo avanzada que está una idea. Selecciona un nodo y marca un estado, por ejemplo {statuses.planned}.",
+      open:
+        "Un nodo puede contener su propio diagrama. Haz doble clic en {templateTexts.nodes.village} para ver su interior.",
+      back: "Aquí hay sitio para los detalles. Haz clic en {diagrams.main}, arriba a la izquierda, para volver.",
+      finish:
+        "Eso es lo básico. {toolbar.save} guarda un proyecto en una carpeta y {toolbar.new} empieza uno propio. Pulsa [F1] para abrir la ayuda en cualquier momento.",
+    },
+  },
   templates: {
     title: "Nuevo proyecto",
     empty: "Proyecto vacío",
@@ -184,6 +275,16 @@ export const es: Messages = {
       fireball: "Bola de fuego",
       iceSpear: "Lanza de hielo",
       energy: "Energía",
+    },
+    sample: {
+      name: "Proyecto de ejemplo",
+      chapter: "Capítulo 1",
+      tavern: "Taberna",
+      smithy: "Herrería",
+      tunnel: "túnel secreto",
+      villageText: "Un lugar tranquilo al borde del bosque. Nadie habla del **viejo túnel** que hay bajo la taberna.",
+      mainQuestText:
+        "Hay que detener al villano antes de la próxima luna llena.\n\n**Por decidir:** ¿Hay un final pacífico?",
     },
   },
   statuses: {

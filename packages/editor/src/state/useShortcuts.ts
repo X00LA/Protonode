@@ -4,14 +4,14 @@ import type { ProjectEditor } from "./useProjectEditor.ts";
 export interface ShortcutActions {
   onNew(): void;
   onGroup(): void;
+  onHelp(): void;
 }
 
-/** Ctrl (or Cmd on macOS) + N, O, S, G, Z, Shift+Z and Y. */
+/** F1, and Ctrl (or Cmd on macOS) + N, O, S, G, Z, Shift+Z and Y. */
 export function useShortcuts(editor: ProjectEditor, actions: ShortcutActions): void {
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.target instanceof Element && event.target.closest("dialog")) return;
-      if (!(event.ctrlKey || event.metaKey) || event.altKey) return;
       const action = findAction(editor, actions, event);
       if (!action) return;
       event.preventDefault();
@@ -24,10 +24,12 @@ export function useShortcuts(editor: ProjectEditor, actions: ShortcutActions): v
 
 function findAction(
   editor: ProjectEditor,
-  { onNew, onGroup }: ShortcutActions,
+  { onNew, onGroup, onHelp }: ShortcutActions,
   event: KeyboardEvent,
 ): (() => unknown) | undefined {
   const key = event.key.toLowerCase();
+  if (key === "f1") return onHelp;
+  if (!(event.ctrlKey || event.metaKey) || event.altKey) return undefined;
   if (event.shiftKey) return key === "z" ? editor.redo : undefined;
   switch (key) {
     case "n":

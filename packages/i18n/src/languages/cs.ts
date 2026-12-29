@@ -92,6 +92,94 @@ export const cs: Messages = {
     others: "Liší se také pozice, skupiny, typy nebo název projektu.",
     failed: (reason) => `Verze se nepodařilo načíst nebo změnit. ${reason}`,
   },
+  help: {
+    title: "Nápověda",
+    startTour: "Spustit úvod",
+    openSample: "Otevřít ukázkový projekt",
+    emptyProject:
+      "Tento projekt je zatím prázdný. Vyberte vlevo typ uzlu, nebo si v úvodu nechte ukázat, jak Protonode funguje.",
+    keys: { Ctrl: "Ctrl", Shift: "Shift", Delete: "Delete", drag: "tažení", click: "kliknutí" },
+    topics: {
+      nodes: {
+        title: "Uzly",
+        texts: [
+          "Kliknutím na typ v liště vlevo přidáte uzel. Potom ho přetáhněte na požadované místo.",
+          "Vyberte uzel a v panelu vpravo změňte jeho název, stav, popis, obrázky, štítky a vlastnosti.",
+          "Na uzel můžete také přetáhnout soubory s obrázky. První obrázek se na něm zobrazí.",
+          "Podržte [Shift] a tažením rámečku vyberte několik uzlů. Potom je můžete společně přesunout, smazat nebo změnit jejich stav.",
+        ],
+      },
+      connections: {
+        title: "Spojení",
+        texts: [
+          "Táhněte z bodu na pravé straně uzlu k bodu na levé straně jiného uzlu.",
+          "Typ nových spojení vyberete v panelu nástrojů. Později ho můžete změnit v panelu vpravo.",
+          "Vyberte spojení a dejte mu popisek. Zobrazí se místo typu.",
+        ],
+      },
+      structure: {
+        title: "Skupiny a diagramy",
+        texts: [
+          "Vyberte několik uzlů a stisknutím [Ctrl+G] je orámujte jako skupinu. Uzly můžete do skupiny i ven z ní přetahovat.",
+          "Tažením za název přesunete skupinu se všemi uzly. Šipka vedle názvu ji sbalí.",
+          "Každý uzel může obsahovat vlastní diagram. Vyberte uzel a klikněte na {diagrams.open}. Cesta vlevo nahoře vede zpět.",
+          "Pomocí pole {diagrams.location} přesunete uzly do jiného diagramu. Jejich spojení zůstanou zachována.",
+        ],
+      },
+      types: {
+        title: "Vlastní typy a šablony",
+        texts: [
+          "Kliknutím na {types.edit} vytvoříte vlastní typy uzlů a spojení. Typy uzlů mohou mít pole pro texty, čísla a pevné možnosti.",
+          "Kliknutím na {toolbar.new} začnete s prázdným projektem nebo šablonou. Můžete tam také uložit otevřený projekt jako šablonu.",
+        ],
+      },
+      find: {
+        title: "Hledání a filtr",
+        texts: [
+          "Stisknutím [Ctrl+F] prohledáte všechny diagramy. Hledání najde i popisy, štítky, vlastnosti a stavy.",
+          "Kliknutím na {filter.title} vpravo nahoře na plátně zobrazíte jen určité uzly. Ostatní zesvětlají, nebo je lze skrýt.",
+        ],
+      },
+      saving: {
+        title: "Ukládání a sdílení",
+        texts: [
+          "Kliknutím na {toolbar.save} uložíte projekt do složky v počítači. Každý projekt potřebuje vlastní složku.",
+          "Protonode si při každém uložení ponechá verzi. Kliknutím na {versions.title} si je můžete prohlédnout, pojmenovat nebo se k některé vrátit.",
+          "Chcete-li projekt sdílet nebo zálohovat, klikněte na {toolbar.export} a vyberte {export.project}.",
+          "Diagramy můžete exportovat také jako obrázky nebo pro jiné programy. {toolbar.import} otevře soubory jiných programů jako nový projekt.",
+        ],
+      },
+    },
+    shortcuts: "Klávesové zkratky",
+    actions: {
+      selectSeveral: "Vybrat více uzlů",
+      addToSelection: "Přidat uzel k výběru",
+      moveSelection: "Přesunout vybrané uzly",
+      deleteSelection: "Smazat výběr",
+    },
+  },
+  tour: {
+    title: "Úvod",
+    step: (current, total) => `Krok ${current} z ${total}`,
+    done: "Hotovo",
+    next: "Další",
+    skip: "Přeskočit",
+    end: "Ukončit úvod",
+    finish: "Dokončit",
+    steps: {
+      select:
+        "Toto je ukázkový projekt. Klikněte na uzel, například {templateTexts.nodes.mainQuest}, a v panelu vpravo uvidíte všechny jeho podrobnosti.",
+      add: "Přidejte vlastní uzel. Klikněte na typ v liště vlevo a nový uzel přetáhněte na volné místo.",
+      rename: "Klikněte na nový uzel a v panelu vpravo mu dejte název.",
+      connect: "Spojte dva uzly. Táhněte z bodu na pravé straně uzlu k bodu na levé straně jiného uzlu.",
+      status: "Ukažte, jak daleko nápad je. Vyberte uzel a zaškrtněte stav, například {statuses.planned}.",
+      open:
+        "Uzel může obsahovat vlastní diagram. Dvojitým kliknutím na {templateTexts.nodes.village} se podíváte dovnitř.",
+      back: "Tady je místo pro podrobnosti. Kliknutím na {diagrams.main} vlevo nahoře se vrátíte.",
+      finish:
+        "To jsou základy. {toolbar.save} uloží projekt do složky a {toolbar.new} založí váš vlastní. Nápovědu kdykoli otevřete klávesou [F1].",
+    },
+  },
   templates: {
     title: "Nový projekt",
     empty: "Prázdný projekt",
@@ -183,6 +271,15 @@ export const cs: Messages = {
       fireball: "Ohnivá koule",
       iceSpear: "Ledové kopí",
       energy: "Energie",
+    },
+    sample: {
+      name: "Ukázkový projekt",
+      chapter: "Kapitola 1",
+      tavern: "Hospoda",
+      smithy: "Kovárna",
+      tunnel: "tajná chodba",
+      villageText: "Klidné místo na okraji lesa. O **staré chodbě** pod hospodou nikdo nemluví.",
+      mainQuestText: "Padoucha je třeba zastavit před příštím úplňkem.\n\n**Zatím otevřené:** Existuje mírový konec?",
     },
   },
   statuses: {

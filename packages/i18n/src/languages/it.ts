@@ -93,6 +93,96 @@ export const it: Messages = {
     others: "Anche posizioni, gruppi, tipi o il nome del progetto sono diversi.",
     failed: (reason) => `Impossibile caricare o modificare le versioni. ${reason}`,
   },
+  help: {
+    title: "Aiuto",
+    startTour: "Avvia introduzione",
+    openSample: "Apri progetto di esempio",
+    emptyProject:
+      "Questo progetto è ancora vuoto. Scegli un tipo di nodo a sinistra o lascia che l’introduzione ti mostri come funziona Protonode.",
+    keys: { Ctrl: "Ctrl", Shift: "Maiusc", Delete: "Canc", drag: "trascina", click: "clic" },
+    topics: {
+      nodes: {
+        title: "Nodi",
+        texts: [
+          "Fai clic su un tipo nella barra a sinistra per aggiungere un nodo, poi trascinalo dove vuoi.",
+          "Seleziona un nodo per modificarne nome, stato, descrizione, immagini, etichette e proprietà nel pannello a destra.",
+          "Puoi anche trascinare file di immagini su un nodo. La prima immagine viene mostrata su di esso.",
+          "Tieni premuto [Shift] e trascina una cornice intorno a più nodi per selezionarli. Poi puoi spostarli o eliminarli insieme, oppure cambiarne lo stato.",
+        ],
+      },
+      connections: {
+        title: "Collegamenti",
+        texts: [
+          "Trascina dal punto sul lato destro di un nodo al punto sul lato sinistro di un altro.",
+          "Scegli il tipo dei nuovi collegamenti nella barra degli strumenti. Puoi cambiarlo in seguito nel pannello a destra.",
+          "Seleziona un collegamento per dargli un testo. Viene mostrato al posto del tipo.",
+        ],
+      },
+      structure: {
+        title: "Gruppi e diagrammi",
+        texts: [
+          "Seleziona più nodi e premi [Ctrl+G] per racchiuderli in una cornice. I nodi entrano in un gruppo o ne escono quando li trascini.",
+          "Trascina un gruppo dal titolo per spostarlo con tutti i suoi nodi. La freccia accanto al titolo lo comprime.",
+          "Ogni nodo può contenere un proprio diagramma. Seleziona il nodo e fai clic su {diagrams.open}. Il percorso in alto a sinistra riporta indietro.",
+          "Con il campo {diagrams.location} sposti i nodi in un altro diagramma. I loro collegamenti vengono mantenuti.",
+        ],
+      },
+      types: {
+        title: "Tipi personalizzati e modelli",
+        texts: [
+          "Fai clic su {types.edit} per creare i tuoi tipi di nodi e collegamenti. I tipi di nodi possono avere campi per testi, numeri e opzioni fisse.",
+          "Fai clic su {toolbar.new} per iniziare con un progetto vuoto o un modello. Lì puoi anche salvare il progetto aperto come modello.",
+        ],
+      },
+      find: {
+        title: "Ricerca e filtro",
+        texts: [
+          "Premi [Ctrl+F] per cercare in tutti i diagrammi. La ricerca trova anche descrizioni, etichette, proprietà e stati.",
+          "Fai clic su {filter.title} in alto a destra nell’area di lavoro per mostrare solo determinati nodi. Gli altri vengono attenuati o, se vuoi, nascosti.",
+        ],
+      },
+      saving: {
+        title: "Salvare e condividere",
+        texts: [
+          "Fai clic su {toolbar.save} per conservare il progetto in una cartella del computer. Ogni progetto ha bisogno di una propria cartella.",
+          "Protonode conserva una versione a ogni salvataggio. Fai clic su {versions.title} per vederle, dare loro un nome o tornare a una di esse.",
+          "Per condividere un progetto o farne una copia di sicurezza, fai clic su {toolbar.export} e scegli {export.project}.",
+          "Puoi anche esportare i diagrammi come immagini o per altri programmi. {toolbar.import} apre i file di altri programmi come nuovo progetto.",
+        ],
+      },
+    },
+    shortcuts: "Scorciatoie da tastiera",
+    actions: {
+      selectSeveral: "Selezionare più nodi",
+      addToSelection: "Aggiungere un nodo alla selezione",
+      moveSelection: "Spostare i nodi selezionati",
+      deleteSelection: "Eliminare la selezione",
+    },
+  },
+  tour: {
+    title: "Introduzione",
+    step: (current, total) => `Passo ${current} di ${total}`,
+    done: "Fatto",
+    next: "Avanti",
+    skip: "Salta",
+    end: "Termina introduzione",
+    finish: "Fine",
+    steps: {
+      select:
+        "Questo è un progetto di esempio. Fai clic su un nodo, ad esempio {templateTexts.nodes.mainQuest}, per vederne tutti i dettagli nel pannello a destra.",
+      add:
+        "Aggiungi un tuo nodo. Fai clic su un tipo nella barra a sinistra e trascina il nuovo nodo in un punto libero.",
+      rename: "Fai clic sul tuo nuovo nodo e dagli un nome nel pannello a destra.",
+      connect:
+        "Collega due nodi. Trascina dal punto sul lato destro di un nodo al punto sul lato sinistro di un altro.",
+      status: "Mostra a che punto è un’idea. Seleziona un nodo e spunta uno stato, ad esempio {statuses.planned}.",
+      open:
+        "Un nodo può contenere un proprio diagramma. Fai doppio clic su {templateTexts.nodes.village} per guardare all’interno.",
+      back: "Qui c’è spazio per i dettagli. Fai clic su {diagrams.main} in alto a sinistra per tornare indietro.",
+      finish:
+        "Queste sono le basi. {toolbar.save} conserva un progetto in una cartella e {toolbar.new} ne inizia uno tuo. Premi [F1] per aprire l’aiuto in qualsiasi momento.",
+    },
+  },
   templates: {
     title: "Nuovo progetto",
     empty: "Progetto vuoto",
@@ -184,6 +274,17 @@ export const it: Messages = {
       fireball: "Palla di fuoco",
       iceSpear: "Lancia di ghiaccio",
       energy: "Energia",
+    },
+    sample: {
+      name: "Progetto di esempio",
+      chapter: "Capitolo 1",
+      tavern: "Taverna",
+      smithy: "Fucina",
+      tunnel: "tunnel segreto",
+      villageText:
+        "Un luogo tranquillo ai margini della foresta. Nessuno parla del **vecchio tunnel** sotto la taverna.",
+      mainQuestText:
+        "Il cattivo va fermato prima della prossima luna piena.\n\n**Da decidere:** Esiste un finale pacifico?",
     },
   },
   statuses: {

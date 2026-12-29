@@ -93,6 +93,95 @@ export const tr: Messages = {
     others: "Konumlar, gruplar, türler veya proje adı da farklı.",
     failed: (reason) => `Sürümler yüklenemedi veya değiştirilemedi. ${reason}`,
   },
+  help: {
+    title: "Yardım",
+    startTour: "Tanıtımı başlat",
+    openSample: "Örnek projeyi aç",
+    emptyProject:
+      "Bu proje henüz boş. Soldan bir düğüm türü seçin veya Protonode’un nasıl çalıştığını tanıtımda görün.",
+    keys: { Ctrl: "Ctrl", Shift: "Shift", Delete: "Delete", drag: "sürükleme", click: "tıklama" },
+    topics: {
+      nodes: {
+        title: "Düğümler",
+        texts: [
+          "Düğüm eklemek için soldaki çubukta bir türe tıklayın, ardından düğümü istediğiniz yere sürükleyin.",
+          "Bir düğümü seçerek adını, durumunu, açıklamasını, görsellerini, etiketlerini ve özelliklerini sağdaki panelde değiştirin.",
+          "Görsel dosyalarını bir düğümün üzerine de sürükleyebilirsiniz. İlk görsel düğümde gösterilir.",
+          "[Shift] tuşunu basılı tutup birkaç düğümün etrafına çerçeve çizerek onları seçin. Ardından birlikte taşıyabilir, silebilir veya durumlarını değiştirebilirsiniz.",
+        ],
+      },
+      connections: {
+        title: "Bağlantılar",
+        texts: [
+          "Bir düğümün sağındaki noktadan başka bir düğümün solundaki noktaya sürükleyin.",
+          "Yeni bağlantıların türünü araç çubuğunda seçin. Daha sonra sağdaki panelde değiştirebilirsiniz.",
+          "Bir bağlantıyı seçerek ona yazı ekleyin. Tür yerine bu yazı gösterilir.",
+        ],
+      },
+      structure: {
+        title: "Gruplar ve diyagramlar",
+        texts: [
+          "Birkaç düğüm seçip [Ctrl+G] tuşlarına basarak onları bir çerçeveye alın. Düğümleri gruba veya grubun dışına sürükleyebilirsiniz.",
+          "Bir grubu tüm düğümleriyle taşımak için başlığından sürükleyin. Başlığın yanındaki ok grubu daraltır.",
+          "Her düğüm kendi diyagramını içerebilir. Düğümü seçip {diagrams.open} düğmesine tıklayın. Sol üstteki yol sizi geri götürür.",
+          "{diagrams.location} alanıyla düğümleri başka bir diyagrama taşıyın. Bağlantıları korunur.",
+        ],
+      },
+      types: {
+        title: "Kendi türleriniz ve şablonlar",
+        texts: [
+          "Kendi düğüm ve bağlantı türlerinizi oluşturmak için {types.edit} düğmesine tıklayın. Düğüm türlerinde metin, sayı ve sabit seçenek alanları olabilir.",
+          "Boş bir projeyle veya bir şablonla başlamak için {toolbar.new} düğmesine tıklayın. Açık projeyi orada şablon olarak da kaydedebilirsiniz.",
+        ],
+      },
+      find: {
+        title: "Arama ve filtre",
+        texts: [
+          "Tüm diyagramlarda arama yapmak için [Ctrl+F] tuşlarına basın. Arama; açıklamaları, etiketleri, özellikleri ve durumları da bulur.",
+          "Yalnızca belirli düğümleri göstermek için tuvalin sağ üstündeki {filter.title} düğmesine tıklayın. Diğerleri soluklaşır veya isterseniz gizlenir.",
+        ],
+      },
+      saving: {
+        title: "Kaydetme ve paylaşma",
+        texts: [
+          "Projeyi bilgisayarınızdaki bir klasörde saklamak için {toolbar.save} düğmesine tıklayın. Her projenin kendi klasörü olmalıdır.",
+          "Protonode her kaydettiğinizde bir sürüm saklar. Sürümlere bakmak, ad vermek veya birine dönmek için {versions.title} düğmesine tıklayın.",
+          "Bir projeyi paylaşmak veya yedeklemek için {toolbar.export} düğmesine tıklayıp {export.project} seçeneğini seçin.",
+          "Diyagramları görsel olarak veya başka programlar için de dışa aktarabilirsiniz. {toolbar.import} başka programların dosyalarını yeni proje olarak açar.",
+        ],
+      },
+    },
+    shortcuts: "Klavye kısayolları",
+    actions: {
+      selectSeveral: "Birkaç düğüm seç",
+      addToSelection: "Seçime düğüm ekle",
+      moveSelection: "Seçili düğümleri taşı",
+      deleteSelection: "Seçimi sil",
+    },
+  },
+  tour: {
+    title: "Tanıtım",
+    step: (current, total) => `Adım ${current} / ${total}`,
+    done: "Tamam",
+    next: "İleri",
+    skip: "Atla",
+    end: "Tanıtımı bitir",
+    finish: "Bitir",
+    steps: {
+      select:
+        "Bu bir örnek proje. Tüm ayrıntılarını sağdaki panelde görmek için bir düğüme, örneğin {templateTexts.nodes.mainQuest} düğümüne tıklayın.",
+      add: "Kendi düğümünüzü ekleyin. Soldaki çubukta bir türe tıklayın ve yeni düğümü boş bir yere sürükleyin.",
+      rename: "Yeni düğümünüze tıklayın ve sağdaki panelde ona bir ad verin.",
+      connect: "İki düğümü bağlayın. Bir düğümün sağındaki noktadan başka bir düğümün solundaki noktaya sürükleyin.",
+      status:
+        "Bir fikrin ne kadar ilerlediğini gösterin. Bir düğüm seçin ve bir aşamayı işaretleyin, örneğin {statuses.planned}.",
+      open:
+        "Bir düğüm kendi diyagramını içerebilir. İçine bakmak için {templateTexts.nodes.village} düğümüne çift tıklayın.",
+      back: "Burada ayrıntılar için yer var. Geri dönmek için sol üstteki {diagrams.main} bağlantısına tıklayın.",
+      finish:
+        "Temel bilgiler bu kadar. {toolbar.save} projeyi bir klasörde saklar, {toolbar.new} kendi projenizi başlatır. Yardımı istediğiniz zaman [F1] tuşuyla açabilirsiniz.",
+    },
+  },
   templates: {
     title: "Yeni proje",
     empty: "Boş proje",
@@ -184,6 +273,16 @@ export const tr: Messages = {
       fireball: "Ateş topu",
       iceSpear: "Buz mızrağı",
       energy: "Enerji",
+    },
+    sample: {
+      name: "Örnek proje",
+      chapter: "Bölüm 1",
+      tavern: "Han",
+      smithy: "Demirci",
+      tunnel: "gizli tünel",
+      villageText: "Ormanın kenarında sakin bir yer. Hanın altındaki **eski tünelden** kimse söz etmez.",
+      mainQuestText:
+        "Kötü adam bir sonraki dolunaydan önce durdurulmalı.\n\n**Henüz belli değil:** Barışçıl bir son var mı?",
     },
   },
   statuses: {

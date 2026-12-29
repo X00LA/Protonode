@@ -19,11 +19,12 @@ export interface ToolbarProps {
   onOpenVersions(): void;
   onOpenExport(): void;
   onOpenSettings(): void;
+  onOpenHelp(): void;
 }
 
 export function Toolbar(props: ToolbarProps) {
   const { editor, connectionType, onConnectionTypeChange, theme, onThemeChange } = props;
-  const { canExport, onReveal, onNew, onOpenVersions, onOpenExport, onOpenSettings } = props;
+  const { canExport, onReveal, onNew, onOpenVersions, onOpenExport, onOpenSettings, onOpenHelp } = props;
   const messages = useMessages();
   const { connectionTypeNames } = useTypes();
 
@@ -95,8 +96,24 @@ export function Toolbar(props: ToolbarProps) {
       <div className="pn-toolbar-group pn-toolbar-end">
         <SearchBox project={editor.project} onChoose={onReveal} />
         <ThemeSwitch theme={theme} onChange={onThemeChange} />
-        <button type="button" onClick={onOpenSettings}>
-          {messages.toolbar.settings}
+        <button
+          type="button"
+          className="pn-icon-button"
+          aria-label={messages.toolbar.settings}
+          title={messages.toolbar.settings}
+          onClick={onOpenSettings}
+        >
+          <ToolbarIcon path="M3 6h10M17 6h4M3 12h4M11 12h10M3 18h10M17 18h4M17 6a2 2 0 1 1-4 0a2 2 0 1 1 4 0M11 12a2 2 0 1 1-4 0a2 2 0 1 1 4 0M17 18a2 2 0 1 1-4 0a2 2 0 1 1 4 0" />
+        </button>
+        <button
+          type="button"
+          className="pn-icon-button"
+          aria-keyshortcuts="F1"
+          aria-label={messages.help.title}
+          title={messages.help.title}
+          onClick={onOpenHelp}
+        >
+          <ToolbarIcon path="M9 9a3 3 0 1 1 4.5 2.6c-1 .6-1.5 1.2-1.5 2.4M12 17.5v.01M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z" />
         </button>
       </div>
     </header>

@@ -93,6 +93,97 @@ export const nl: Messages = {
     others: "Ook posities, groepen, typen of de projectnaam verschillen.",
     failed: (reason) => `De versies konden niet worden geladen of gewijzigd. ${reason}`,
   },
+  help: {
+    title: "Help",
+    startTour: "Introductie starten",
+    openSample: "Voorbeeldproject openen",
+    emptyProject:
+      "Dit project is nog leeg. Kies links een type knooppunt of laat de introductie je zien hoe Protonode werkt.",
+    keys: { Ctrl: "Ctrl", Shift: "Shift", Delete: "Delete", drag: "slepen", click: "klik" },
+    topics: {
+      nodes: {
+        title: "Knooppunten",
+        texts: [
+          "Klik op een type in de balk links om een knooppunt toe te voegen en sleep het naar de gewenste plek.",
+          "Selecteer een knooppunt om in het paneel rechts de naam, status, beschrijving, afbeeldingen, tags en eigenschappen te wijzigen.",
+          "Je kunt ook afbeeldingsbestanden op een knooppunt slepen. De eerste afbeelding wordt erop getoond.",
+          "Houd [Shift] ingedrukt en sleep een kader om meerdere knooppunten om ze te selecteren. Daarna kun je ze samen verplaatsen, verwijderen of hun status wijzigen.",
+        ],
+      },
+      connections: {
+        title: "Verbindingen",
+        texts: [
+          "Sleep van de punt rechts aan een knooppunt naar de punt links aan een ander knooppunt.",
+          "Kies het type van nieuwe verbindingen in de werkbalk. Later kun je het wijzigen in het paneel rechts.",
+          "Selecteer een verbinding om er een label aan te geven. Dat wordt getoond in plaats van het type.",
+        ],
+      },
+      structure: {
+        title: "Groepen en diagrammen",
+        texts: [
+          "Selecteer meerdere knooppunten en druk op [Ctrl+G] om er een kader omheen te zetten. Je kunt knooppunten in een groep en eruit slepen.",
+          "Sleep een groep aan de titel om die met alle knooppunten te verplaatsen. De pijl naast de titel klapt de groep in.",
+          "Elk knooppunt kan een eigen diagram bevatten. Selecteer het knooppunt en klik op {diagrams.open}. Het pad linksboven leidt terug.",
+          "Met het veld {diagrams.location} verplaats je knooppunten naar een ander diagram. Hun verbindingen blijven behouden.",
+        ],
+      },
+      types: {
+        title: "Eigen typen en sjablonen",
+        texts: [
+          "Klik op {types.edit} om eigen typen knooppunten en verbindingen te maken. Typen knooppunten kunnen velden hebben voor teksten, getallen en vaste opties.",
+          "Klik op {toolbar.new} om te beginnen met een leeg project of een sjabloon. Daar kun je ook het geopende project als sjabloon opslaan.",
+        ],
+      },
+      find: {
+        title: "Zoeken en filteren",
+        texts: [
+          "Druk op [Ctrl+F] om in alle diagrammen te zoeken. Er wordt ook gezocht in beschrijvingen, tags, eigenschappen en statussen.",
+          "Klik rechtsboven op het canvas op {filter.title} om alleen bepaalde knooppunten te tonen. De andere worden vervaagd of desgewenst verborgen.",
+        ],
+      },
+      saving: {
+        title: "Opslaan en delen",
+        texts: [
+          "Klik op {toolbar.save} om het project in een map op je computer te bewaren. Elk project heeft een eigen map nodig.",
+          "Protonode bewaart bij elke keer opslaan een versie. Klik op {versions.title} om ze te bekijken, een naam te geven of naar een versie terug te gaan.",
+          "Om een project te delen of er een reservekopie van te maken, klik je op {toolbar.export} en kies je {export.project}.",
+          "Je kunt diagrammen ook exporteren als afbeelding of voor andere programma’s. {toolbar.import} opent bestanden van andere programma’s als nieuw project.",
+        ],
+      },
+    },
+    shortcuts: "Sneltoetsen",
+    actions: {
+      selectSeveral: "Meerdere knooppunten selecteren",
+      addToSelection: "Knooppunt aan de selectie toevoegen",
+      moveSelection: "Geselecteerde knooppunten verplaatsen",
+      deleteSelection: "Selectie verwijderen",
+    },
+  },
+  tour: {
+    title: "Introductie",
+    step: (current, total) => `Stap ${current} van ${total}`,
+    done: "Gedaan",
+    next: "Volgende",
+    skip: "Overslaan",
+    end: "Introductie beëindigen",
+    finish: "Klaar",
+    steps: {
+      select:
+        "Dit is een voorbeeldproject. Klik op een knooppunt, bijvoorbeeld {templateTexts.nodes.mainQuest}, om in het paneel rechts alle details te zien.",
+      add:
+        "Voeg een eigen knooppunt toe. Klik op een type in de balk links en sleep het nieuwe knooppunt naar een vrije plek.",
+      rename: "Klik op je nieuwe knooppunt en geef het een naam in het paneel rechts.",
+      connect:
+        "Verbind twee knooppunten. Sleep van de punt rechts aan een knooppunt naar de punt links aan een ander knooppunt.",
+      status:
+        "Laat zien hoe ver een idee is. Selecteer een knooppunt en vink een stand aan, bijvoorbeeld {statuses.planned}.",
+      open:
+        "Een knooppunt kan een eigen diagram bevatten. Dubbelklik op {templateTexts.nodes.village} om erin te kijken.",
+      back: "Hier is ruimte voor de details. Klik linksboven op {diagrams.main} om terug te gaan.",
+      finish:
+        "Dat zijn de basisfuncties. {toolbar.save} bewaart een project in een map en met {toolbar.new} begin je een eigen project. Druk op [F1] om de help te openen wanneer je maar wilt.",
+    },
+  },
   templates: {
     title: "Nieuw project",
     empty: "Leeg project",
@@ -184,6 +275,16 @@ export const nl: Messages = {
       fireball: "Vuurbal",
       iceSpear: "IJsspeer",
       energy: "Energie",
+    },
+    sample: {
+      name: "Voorbeeldproject",
+      chapter: "Hoofdstuk 1",
+      tavern: "Herberg",
+      smithy: "Smederij",
+      tunnel: "geheime tunnel",
+      villageText: "Een rustige plek aan de rand van het bos. Niemand praat over de **oude tunnel** onder de herberg.",
+      mainQuestText:
+        "De schurk moet vóór de volgende volle maan worden tegengehouden.\n\n**Nog open:** Is er een vreedzaam einde?",
     },
   },
   statuses: {

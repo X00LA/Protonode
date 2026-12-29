@@ -93,6 +93,97 @@ export const fr: Messages = {
     others: "Des positions, des groupes, des types ou le nom du projet sont aussi différents.",
     failed: (reason) => `Les versions n’ont pas pu être chargées ou modifiées. ${reason}`,
   },
+  help: {
+    title: "Aide",
+    startTour: "Démarrer l’introduction",
+    openSample: "Ouvrir le projet d’exemple",
+    emptyProject:
+      "Ce projet est encore vide. Choisissez un type de nœud à gauche ou laissez l’introduction vous montrer comment fonctionne Protonode.",
+    keys: { Ctrl: "Ctrl", Shift: "Maj", Delete: "Suppr", drag: "glisser", click: "clic" },
+    topics: {
+      nodes: {
+        title: "Nœuds",
+        texts: [
+          "Cliquez sur un type dans la barre de gauche pour ajouter un nœud, puis faites-le glisser à l’endroit voulu.",
+          "Sélectionnez un nœud pour modifier son nom, son statut, sa description, ses images, ses étiquettes et ses propriétés dans le panneau de droite.",
+          "Vous pouvez aussi faire glisser des fichiers image sur un nœud. La première image y est affichée.",
+          "Maintenez [Shift] enfoncée et tracez un cadre autour de plusieurs nœuds pour les sélectionner. Vous pouvez ensuite les déplacer ou les supprimer ensemble, ou modifier leur statut.",
+        ],
+      },
+      connections: {
+        title: "Liaisons",
+        texts: [
+          "Faites glisser depuis le point à droite d’un nœud jusqu’au point à gauche d’un autre.",
+          "Choisissez le type des nouvelles liaisons dans la barre d’outils. Vous pouvez le modifier plus tard dans le panneau de droite.",
+          "Sélectionnez une liaison pour lui donner un libellé. Il est affiché à la place du type.",
+        ],
+      },
+      structure: {
+        title: "Groupes et diagrammes",
+        texts: [
+          "Sélectionnez plusieurs nœuds et appuyez sur [Ctrl+G] pour les entourer d’un cadre. Les nœuds rejoignent ou quittent un groupe quand vous les y faites glisser ou les en sortez.",
+          "Faites glisser un groupe par son titre pour le déplacer avec tous ses nœuds. La flèche à côté du titre le réduit.",
+          "Chaque nœud peut contenir son propre diagramme. Sélectionnez le nœud et cliquez sur {diagrams.open}. Le chemin en haut à gauche permet de revenir.",
+          "Le champ {diagrams.location} permet de déplacer des nœuds dans un autre diagramme. Leurs liaisons sont conservées.",
+        ],
+      },
+      types: {
+        title: "Types personnalisés et modèles",
+        texts: [
+          "Cliquez sur {types.edit} pour créer vos propres types de nœuds et de liaisons. Les types de nœuds peuvent avoir des champs pour des textes, des nombres et des options fixes.",
+          "Cliquez sur {toolbar.new} pour commencer avec un projet vide ou un modèle. Vous pouvez aussi y enregistrer le projet ouvert comme modèle.",
+        ],
+      },
+      find: {
+        title: "Recherche et filtre",
+        texts: [
+          "Appuyez sur [Ctrl+F] pour chercher dans tous les diagrammes. La recherche trouve aussi les descriptions, les étiquettes, les propriétés et les statuts.",
+          "Cliquez sur {filter.title} en haut à droite du canevas pour n’afficher que certains nœuds. Les autres sont estompés ou, au choix, masqués.",
+        ],
+      },
+      saving: {
+        title: "Enregistrer et partager",
+        texts: [
+          "Cliquez sur {toolbar.save} pour conserver le projet dans un dossier de votre ordinateur. Chaque projet a besoin de son propre dossier.",
+          "Protonode conserve une version à chaque enregistrement. Cliquez sur {versions.title} pour les consulter, les nommer ou revenir à l’une d’elles.",
+          "Pour partager ou sauvegarder un projet, cliquez sur {toolbar.export} et choisissez {export.project}.",
+          "Vous pouvez aussi exporter des diagrammes sous forme d’images ou pour d’autres programmes. {toolbar.import} ouvre les fichiers d’autres programmes comme nouveau projet.",
+        ],
+      },
+    },
+    shortcuts: "Raccourcis clavier",
+    actions: {
+      selectSeveral: "Sélectionner plusieurs nœuds",
+      addToSelection: "Ajouter un nœud à la sélection",
+      moveSelection: "Déplacer les nœuds sélectionnés",
+      deleteSelection: "Supprimer la sélection",
+    },
+  },
+  tour: {
+    title: "Introduction",
+    step: (current, total) => `Étape ${current} sur ${total}`,
+    done: "Terminé",
+    next: "Suivant",
+    skip: "Passer",
+    end: "Quitter l’introduction",
+    finish: "Terminer",
+    steps: {
+      select:
+        "Voici un projet d’exemple. Cliquez sur un nœud, par exemple {templateTexts.nodes.mainQuest}, pour voir tous ses détails dans le panneau de droite.",
+      add:
+        "Ajoutez votre propre nœud. Cliquez sur un type dans la barre de gauche, puis faites glisser le nouveau nœud vers un endroit libre.",
+      rename: "Cliquez sur votre nouveau nœud et donnez-lui un nom dans le panneau de droite.",
+      connect:
+        "Reliez deux nœuds. Faites glisser depuis le point à droite d’un nœud jusqu’au point à gauche d’un autre.",
+      status:
+        "Montrez où en est une idée. Sélectionnez un nœud et cochez un avancement, par exemple {statuses.planned}.",
+      open:
+        "Un nœud peut contenir son propre diagramme. Double-cliquez sur {templateTexts.nodes.village} pour voir à l’intérieur.",
+      back: "Il y a ici de la place pour les détails. Cliquez sur {diagrams.main} en haut à gauche pour revenir.",
+      finish:
+        "Voilà l’essentiel. {toolbar.save} conserve un projet dans un dossier et {toolbar.new} commence le vôtre. Appuyez sur [F1] pour ouvrir l’aide à tout moment.",
+    },
+  },
   templates: {
     title: "Nouveau projet",
     empty: "Projet vide",
@@ -184,6 +275,16 @@ export const fr: Messages = {
       fireball: "Boule de feu",
       iceSpear: "Lance de glace",
       energy: "Énergie",
+    },
+    sample: {
+      name: "Projet d’exemple",
+      chapter: "Chapitre 1",
+      tavern: "Taverne",
+      smithy: "Forge",
+      tunnel: "tunnel secret",
+      villageText: "Un endroit calme à la lisière de la forêt. Personne ne parle du **vieux tunnel** sous la taverne.",
+      mainQuestText:
+        "Il faut arrêter le méchant avant la prochaine pleine lune.\n\n**À décider :** Existe-t-il une fin pacifique ?",
     },
   },
   statuses: {
