@@ -1,5 +1,4 @@
 import {
-  NODE_TYPES,
   statusesOf,
   type NodeChanges,
   type NodeStatus,
@@ -8,6 +7,7 @@ import {
 } from "@protonode/core";
 import { useMessages } from "../i18n/messages.tsx";
 import { StatusIcon } from "../status/StatusIcon.tsx";
+import { useTypes } from "../types/projectTypes.tsx";
 import { AddField } from "./AddField.tsx";
 import { DescriptionField } from "./DescriptionField.tsx";
 import { ImagesField } from "./ImagesField.tsx";
@@ -23,15 +23,16 @@ export interface NodeFormProps {
 }
 
 export function NodeForm({ node, onChange, onChangeStatus, onAddImages }: NodeFormProps) {
-  const { nodeTypes, inspector: messages } = useMessages();
+  const messages = useMessages().inspector;
+  const { nodeTypes, nodeTypeNames } = useTypes();
 
   return (
     <>
       <SelectField
         label={messages.type}
         value={node.type}
-        options={NODE_TYPES}
-        optionLabels={nodeTypes}
+        options={[...nodeTypes.keys()]}
+        optionLabels={nodeTypeNames}
         onChange={(type) => onChange({ type })}
       />
       <TextField label={messages.name} value={node.name} onChange={(name, editKey) => onChange({ name }, editKey)} />
@@ -43,6 +44,7 @@ export function NodeForm({ node, onChange, onChangeStatus, onAddImages }: NodeFo
       <ImagesField images={node.images} onAdd={onAddImages} onChange={(images) => onChange({ images })} />
       <Tags statuses={statusesOf(node)} tags={node.tags} onChange={(tags) => onChange({ tags })} />
       <Properties
+        fields={nodeTypes.get(node.type)?.fields ?? []}
         properties={node.properties}
         onChange={(properties, editKey) => onChange({ properties }, editKey)}
       />
@@ -95,13 +97,15 @@ function Tags({ statuses, tags, onChange }: TagsProps) {
 }
 
 interface PropertiesProps {
+  /** Properties that belong to the type. They are always shown, even without a value. */
+  fields: readonly string[];
   properties: Readonly<Record<string, string>>;
   onChange(properties: Readonly<Record<string, string>>, editKey?: string): void;
 }
 
-function Properties({ properties, onChange }: PropertiesProps) {
+function Properties({ fields, properties, onChange }: PropertiesProps) {
   const messages = useMessages().inspector;
-  const names = Object.keys(properties);
+  const names = [...fields, ...Object.keys(properties).filter((name) => !fields.includes(name))];
 
   const remove = (name: string) =>
     onChange(Object.fromEntries(Object.entries(properties).filter(([other]) => other !== name)));
@@ -115,7 +119,10 @@ function Properties({ properties, onChange }: PropertiesProps) {
           label={name}
           value={properties[name] ?? ""}
           onChange={(value, editKey) => onChange({ ...properties, [name]: value }, editKey)}
-          onRemove={() => remove(name)}
+          {...(!fields.includes(name) && {
+            onRemove: () => remove(name),
+            removeLabel: messages.removeProperty(name),
+          })}
         />
       ))}
       <AddField

@@ -3,14 +3,16 @@ import type { Messages } from "@protonode/i18n";
 import { useReactFlow } from "@xyflow/react";
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { useMessages } from "../i18n/messages.tsx";
-import { nodeTypeStyle } from "../settings/nodeColors.ts";
+import { typeStyle } from "../settings/nodeColors.ts";
 import { StatusIcons } from "../status/StatusIcon.tsx";
+import { useTypes, type ShownTypes } from "../types/projectTypes.tsx";
 
 const MAX_RESULTS = 50;
 
 /** Search field with a list of matching nodes and connections. Choosing one selects it and moves it into view. */
 export function SearchBox({ project }: { project: Project }) {
   const messages = useMessages();
+  const types = useTypes();
   const { setNodes, setEdges, fitView } = useReactFlow();
   const [query, setQuery] = useState("");
   const [isOpen, setIsOpen] = useState(false);
@@ -18,7 +20,12 @@ export function SearchBox({ project }: { project: Project }) {
   const input = useRef<HTMLInputElement>(null);
   const listId = useId();
 
-  const results = isOpen ? searchProject(project, query, messages).slice(0, MAX_RESULTS) : [];
+  const names = {
+    nodeTypes: types.nodeTypeNames,
+    connectionTypes: types.connectionTypeNames,
+    statuses: messages.statuses,
+  };
+  const results = isOpen ? searchProject(project, query, names).slice(0, MAX_RESULTS) : [];
   const isListVisible = isOpen && query.trim() !== "";
 
   useEffect(() => {
@@ -86,7 +93,7 @@ export function SearchBox({ project }: { project: Project }) {
               onMouseDown={(event) => event.preventDefault()}
               onClick={() => choose(result)}
             >
-              <ResultText result={result} project={project} messages={messages} />
+              <ResultText result={result} project={project} messages={messages} types={types} />
             </li>
           ))}
           {results.length === 0 && <li className="pn-hint">{messages.search.noResults}</li>}
@@ -100,17 +107,18 @@ interface ResultTextProps {
   result: SearchResult;
   project: Project;
   messages: Messages;
+  types: ShownTypes;
 }
 
-function ResultText({ result, project, messages }: ResultTextProps) {
+function ResultText({ result, project, messages, types }: ResultTextProps) {
   if (result.kind === "node") {
     const { name, type } = result.node;
     return (
       <>
-        <span className="pn-search-color" style={nodeTypeStyle(type)} />
+        <span className="pn-search-color" style={typeStyle(types.nodeTypes.get(type)?.color)} />
         <span>{name || messages.inspector.unnamed}</span>
         <StatusIcons statuses={statusesOf(result.node)} />
-        <span className="pn-search-type">{messages.nodeTypes[type]}</span>
+        <span className="pn-search-type">{types.nodeTypeNames[type]}</span>
       </>
     );
   }
@@ -121,7 +129,7 @@ function ResultText({ result, project, messages }: ResultTextProps) {
       <span>
         {nameOf(from)} → {nameOf(to)}
       </span>
-      <span className="pn-search-type">{label || messages.connectionTypes[type]}</span>
+      <span className="pn-search-type">{label || types.connectionTypeNames[type]}</span>
     </>
   );
 }

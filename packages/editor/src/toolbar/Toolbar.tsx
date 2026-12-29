@@ -1,13 +1,14 @@
-import { CONNECTION_TYPES, type ConnectionType, type Theme } from "@protonode/core";
+import { type Theme } from "@protonode/core";
 import { useMessages } from "../i18n/messages.tsx";
 import { SearchBox } from "../search/SearchBox.tsx";
 import { useIsDark } from "../settings/useIsDark.ts";
+import { useTypes } from "../types/projectTypes.tsx";
 import type { ProjectEditor } from "../state/useProjectEditor.ts";
 
 export interface ToolbarProps {
   editor: ProjectEditor;
-  connectionType: ConnectionType;
-  onConnectionTypeChange(type: ConnectionType): void;
+  connectionType: string;
+  onConnectionTypeChange(type: string): void;
   theme: Theme;
   onThemeChange(theme: Theme): void;
   onOpenExport(): void;
@@ -17,6 +18,7 @@ export interface ToolbarProps {
 export function Toolbar(props: ToolbarProps) {
   const { editor, connectionType, onConnectionTypeChange, theme, onThemeChange, onOpenExport, onOpenSettings } = props;
   const messages = useMessages();
+  const { connectionTypeNames } = useTypes();
 
   return (
     <header className="pn-toolbar">
@@ -54,11 +56,11 @@ export function Toolbar(props: ToolbarProps) {
         {messages.toolbar.newConnections}
         <select
           value={connectionType}
-          onChange={(event) => onConnectionTypeChange(event.target.value as ConnectionType)}
+          onChange={(event) => onConnectionTypeChange(event.target.value)}
         >
-          {CONNECTION_TYPES.map((type) => (
+          {Object.entries(connectionTypeNames).map(([type, name]) => (
             <option key={type} value={type}>
-              {messages.connectionTypes[type]}
+              {name}
             </option>
           ))}
         </select>

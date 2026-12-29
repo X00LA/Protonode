@@ -1,4 +1,4 @@
-import { NODE_TYPES, type NodeType } from "@protonode/core";
+import { BUILT_IN_NODE_TYPES, type BuiltInNodeType } from "@protonode/core";
 import type { CSSProperties } from "react";
 
 type ColorPair = readonly [light: string, dark: string];
@@ -60,28 +60,28 @@ export const NODE_COLOR_THEMES = {
     level: ["#6b7080", "#9aa0b0"],
     story: ["#6b7080", "#9aa0b0"],
   },
-} as const satisfies Record<string, Record<NodeType, ColorPair>>;
+} as const satisfies Record<string, Record<BuiltInNodeType, ColorPair>>;
 
 export type NodeColorTheme = keyof typeof NODE_COLOR_THEMES;
 
 export const NODE_COLOR_THEME_IDS = Object.keys(NODE_COLOR_THEMES) as NodeColorTheme[];
 
-/** CSS value for the color of a node type in the current color theme. */
-export function nodeColor(type: NodeType): string {
+/** CSS value for the color of a built-in node type in the current color theme. */
+export function builtInNodeColor(type: BuiltInNodeType): string {
   return `var(--pn-color-${type})`;
 }
 
 /** Sets the colors of a theme for an element and everything inside it. */
 export function nodeColorVariables(theme: NodeColorTheme): CSSProperties {
   return Object.fromEntries(
-    NODE_TYPES.map((type) => {
+    BUILT_IN_NODE_TYPES.map((type) => {
       const [light, dark] = NODE_COLOR_THEMES[theme][type];
       return [`--pn-color-${type}`, `light-dark(${light}, ${dark})`];
     }),
   );
 }
 
-/** Makes the color of a node type available to the style sheet as `--pn-type-color`. */
-export function nodeTypeStyle(type: NodeType): CSSProperties {
-  return { "--pn-type-color": nodeColor(type) } as CSSProperties;
+/** Makes the color of a type available to the style sheet as `--pn-type-color`. */
+export function typeStyle(color: string | undefined): CSSProperties {
+  return { "--pn-type-color": color } as CSSProperties;
 }

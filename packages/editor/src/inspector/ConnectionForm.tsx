@@ -1,5 +1,6 @@
-import { CONNECTION_TYPES, type ConnectionChanges, type ProjectConnection } from "@protonode/core";
+import { type ConnectionChanges, type ProjectConnection } from "@protonode/core";
 import { useMessages } from "../i18n/messages.tsx";
+import { useTypes } from "../types/projectTypes.tsx";
 import { SelectField } from "./SelectField.tsx";
 import { TextField } from "./TextField.tsx";
 
@@ -11,7 +12,8 @@ export interface ConnectionFormProps {
 }
 
 export function ConnectionForm({ connection, fromName, toName, onChange }: ConnectionFormProps) {
-  const { connectionTypes, inspector: messages } = useMessages();
+  const messages = useMessages().inspector;
+  const { connectionTypeNames } = useTypes();
 
   return (
     <>
@@ -21,15 +23,15 @@ export function ConnectionForm({ connection, fromName, toName, onChange }: Conne
       <SelectField
         label={messages.connectionType}
         value={connection.type}
-        options={CONNECTION_TYPES}
-        optionLabels={connectionTypes}
+        options={Object.keys(connectionTypeNames)}
+        optionLabels={connectionTypeNames}
         onChange={(type) => onChange({ type })}
       />
       <TextField
         label={messages.label}
         value={connection.label}
         // Without a label, the canvas shows the type.
-        placeholder={connectionTypes[connection.type]}
+        placeholder={connectionTypeNames[connection.type] ?? ""}
         onChange={(label, editKey) => onChange({ label }, editKey)}
       />
     </>

@@ -1,4 +1,4 @@
-import type { ConnectionType, NodeType, Project, ProjectConnection, ProjectNode } from "../model/project.ts";
+import type { Project, ProjectConnection, ProjectNode } from "../model/project.ts";
 import { statusesOf, type NodeStatus } from "../model/status.ts";
 import { normalize } from "./normalize.ts";
 
@@ -6,11 +6,11 @@ export type SearchResult =
   | { readonly kind: "node"; readonly node: ProjectNode }
   | { readonly kind: "connection"; readonly connection: ProjectConnection };
 
-/** Names of types and statuses in the current language, so that they can be searched as well. */
+/** Names of all types, by ID, and of statuses in the current language, so that they can be searched as well. */
 export interface SearchableNames {
-  readonly nodeTypes: Readonly<Record<NodeType, string>>;
+  readonly nodeTypes: Readonly<Record<string, string>>;
   readonly statuses: Readonly<Record<NodeStatus, string>>;
-  readonly connectionTypes: Readonly<Record<ConnectionType, string>>;
+  readonly connectionTypes: Readonly<Record<string, string>>;
 }
 
 /**
@@ -30,13 +30,13 @@ export function searchProject(project: Project, query: string, names: Searchable
     matches(
       node.name,
       node.description,
-      names.nodeTypes[node.type],
+      names.nodeTypes[node.type] ?? "",
       ...statusesOf(node).map((status) => names.statuses[status]),
       ...node.tags,
       ...Object.entries(node.properties).flat(),
     ),
   );
-  const connections = project.connections.filter(({ type, label }) => matches(label, names.connectionTypes[type]));
+  const connections = project.connections.filter(({ type, label }) => matches(label, names.connectionTypes[type] ?? ""));
 
   return [
     ...nodes.filter(({ name }) => matches(name)),

@@ -2,8 +2,10 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   createConnection,
+  createConnectionType,
   createImageName,
   createNode,
+  createNodeType,
   createProject,
   parseProject,
   ProjectFormatError,
@@ -21,14 +23,27 @@ const hero = {
   images: [createImageName("image/png"), createImageName("image/jpeg")],
 };
 const castle = createNode("location", "Schloss Übersee", { x: 300, y: 0 });
+const quest = { ...createNodeType("#1f6fe0"), name: "Quest", fields: ["Reward", "Giver"] };
+const rivals = { ...createConnectionType("#d92020"), name: "rivals" };
+const search = createNode(quest.id, "Search", { x: 0, y: 300 });
 const project: Project = {
   ...createProject("Test"),
+  nodeTypes: [quest],
+  connectionTypes: [rivals],
+  nodes: [hero, castle, search],
+  connections: [createConnection("located-in", hero.id, castle.id), createConnection(rivals.id, hero.id, search.id)],
+};
+/** Without anything that older versions did not have */
+const simple: Project = {
+  ...project,
+  nodeTypes: [],
+  connectionTypes: [],
   nodes: [hero, castle],
-  connections: [createConnection("located-in", hero.id, castle.id)],
+  connections: project.connections.slice(0, 1),
 };
 
-function change(edit: (data: any) => void): string {
-  const data = JSON.parse(serializeProject(project));
+function change(edit: (data: any) => void, from = project): string {
+  const data = JSON.parse(serializeProject(from));
   edit(data);
   return JSON.stringify(data);
 }
@@ -46,9 +61,20 @@ describe("project file", () => {
         delete node.stage;
         delete node.flags;
       }
-    });
-    const nodes = project.nodes.map((node) => ({ ...node, stage: null, flags: [], images: [] }));
-    expect(parseProject(old)).toEqual({ ...project, nodes });
+      delete data.nodeTypes;
+      delete data.connectionTypes;
+    }, simple);
+    const nodes = simple.nodes.map((node) => ({ ...node, stage: null, flags: [], images: [] }));
+    expect(parseProject(old)).toEqual({ ...simple, nodes });
+  });
+
+  it("converts projects of version 2", () => {
+    const old = change((data) => {
+      data.formatVersion = 2;
+      delete data.nodeTypes;
+      delete data.connectionTypes;
+    }, simple);
+    expect(parseProject(old)).toEqual(simple);
   });
 
   it("opens projects without a status, and puts flags in order", () => {
@@ -69,8 +95,11 @@ describe("project file", () => {
   it.each([
     ["broken JSON", "{"],
     ["a list instead of a project", "[]"],
-    ["a newer format version", change((data) => (data.formatVersion = 3))],
+    ["a newer format version", change((data) => (data.formatVersion = 4))],
     ["an unknown node type", change((data) => (data.nodes[0].type = "spaceship"))],
+    ["an unknown connection type", change((data) => (data.connections[0].type = quest.id))],
+    ["a type with an invalid color", change((data) => (data.nodeTypes[0].color = "red;background:url(x)"))],
+    ["a type that replaces a built-in one", change((data) => (data.nodeTypes[0].id = "level"))],
     ["an unknown stage", change((data) => (data.nodes[0].stage = "bugged"))],
     ["an unknown flag", change((data) => (data.nodes[0].flags = ["idea"]))],
     ["an image outside of the project", change((data) => (data.nodes[0].images = ["../secret.png"]))],

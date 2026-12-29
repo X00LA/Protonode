@@ -1,19 +1,19 @@
 import { isImageName } from "../model/images.ts";
-import {
-  CONNECTION_TYPES,
-  NODE_TYPES,
-  type Position,
-  type Project,
-  type ProjectConnection,
-  type ProjectNode,
-} from "../model/project.ts";
+import type { Position, Project, ProjectConnection, ProjectNode } from "../model/project.ts";
 import { NODE_FLAGS, NODE_STAGES, sortFlags, type NodeFlag, type NodeStage } from "../model/status.ts";
+import {
+  BUILT_IN_CONNECTION_TYPES,
+  BUILT_IN_NODE_TYPES,
+  isColor,
+  type ConnectionType,
+  type NodeType,
+} from "../model/types.ts";
 
 /**
  * Increase this when the format changes, convert older versions in `convertOldVersion`,
  * and describe the change in docs/FILE_FORMAT.md.
  */
-export const FORMAT_VERSION = 2;
+export const FORMAT_VERSION = 3;
 
 /** Name of the main file inside a project folder. */
 export const PROJECT_FILE_NAME = "protonode.json";
@@ -40,28 +40,64 @@ export function parseProject(content: string): Project {
     throw new ProjectFormatError(`Unsupported format version: ${String(root.formatVersion)}`);
   }
 
+  const nodeTypes = readArray(root.nodeTypes, "nodeTypes", readNodeType);
+  const connectionTypes = readArray(root.connectionTypes, "connectionTypes", readConnectionType);
+  const nodeTypeIds = [...BUILT_IN_NODE_TYPES, ...nodeTypes.map(({ id }) => id)];
+  const connectionTypeIds = [...BUILT_IN_CONNECTION_TYPES, ...connectionTypes.map(({ id }) => id)];
+  if ([nodeTypeIds, connectionTypeIds].some((ids) => new Set(ids).size !== ids.length)) {
+    throw new ProjectFormatError("The file contains duplicate IDs");
+  }
+
   const project: Project = {
     id: readString(root.id, "id"),
     name: readString(root.name, "name"),
-    nodes: readArray(root.nodes, "nodes", readNode),
-    connections: readArray(root.connections, "connections", readConnection),
+    nodeTypes,
+    connectionTypes,
+    nodes: readArray(root.nodes, "nodes", (node, path) => readNode(node, path, nodeTypeIds)),
+    connections: readArray(root.connections, "connections", (connection, path) =>
+      readConnection(connection, path, connectionTypeIds),
+    ),
   };
   checkReferences(project);
   return project;
 }
 
 function convertOldVersion(root: Record<string, unknown>): Record<string, unknown> {
-  if (root.formatVersion !== 1) return root;
-  // Version 2 added images. The status, also new, is optional.
-  const nodes = readArray(root.nodes, "nodes", (node, path) => ({ ...readObject(node, path), images: [] }));
-  return { ...root, formatVersion: 2, nodes };
+  let current = root;
+  if (current.formatVersion === 1) {
+    // Version 2 added images. The status, also new, is optional.
+    const nodes = readArray(current.nodes, "nodes", (node, path) => ({ ...readObject(node, path), images: [] }));
+    current = { ...current, formatVersion: 2, nodes };
+  }
+  if (current.formatVersion === 2) {
+    // Version 3 added types of the project.
+    current = { ...current, formatVersion: 3, nodeTypes: [], connectionTypes: [] };
+  }
+  return current;
 }
 
-function readNode(value: unknown, path: string): ProjectNode {
+function readNodeType(value: unknown, path: string): NodeType {
+  const type = readObject(value, path);
+  return {
+    ...readConnectionType(value, path),
+    fields: [...new Set(readArray(type.fields, `${path}.fields`, readString))],
+  };
+}
+
+function readConnectionType(value: unknown, path: string): ConnectionType {
+  const type = readObject(value, path);
+  return {
+    id: readString(type.id, `${path}.id`),
+    name: readString(type.name, `${path}.name`),
+    color: readColor(type.color, `${path}.color`),
+  };
+}
+
+function readNode(value: unknown, path: string, types: readonly string[]): ProjectNode {
   const node = readObject(value, path);
   return {
     id: readString(node.id, `${path}.id`),
-    type: readOneOf(node.type, NODE_TYPES, `${path}.type`),
+    type: readOneOf(node.type, types, `${path}.type`),
     name: readString(node.name, `${path}.name`),
     stage: readStage(node.stage, `${path}.stage`),
     flags: readFlags(node.flags, `${path}.flags`),
@@ -87,11 +123,11 @@ function readFlags(value: unknown, path: string): NodeFlag[] {
   return sortFlags(readArray(value, path, (flag, flagPath) => readOneOf(flag, NODE_FLAGS, flagPath)));
 }
 
-function readConnection(value: unknown, path: string): ProjectConnection {
+function readConnection(value: unknown, path: string, types: readonly string[]): ProjectConnection {
   const connection = readObject(value, path);
   return {
     id: readString(connection.id, `${path}.id`),
-    type: readOneOf(connection.type, CONNECTION_TYPES, `${path}.type`),
+    type: readOneOf(connection.type, types, `${path}.type`),
     label: readString(connection.label, `${path}.label`),
     from: readString(connection.from, `${path}.from`),
     to: readString(connection.to, `${path}.to`),
@@ -129,6 +165,12 @@ function readArray<T>(value: unknown, path: string, readItem: (item: unknown, pa
 function readString(value: unknown, path: string): string {
   if (typeof value !== "string") fail(path, "text");
   return value;
+}
+
+function readColor(value: unknown, path: string): string {
+  const color = readString(value, path);
+  if (!isColor(color)) fail(path, 'a color such as "#1f6fe0"');
+  return color;
 }
 
 function readImageName(value: unknown, path: string): string {

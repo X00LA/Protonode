@@ -1,4 +1,4 @@
-import type { NodeType, ProjectNode } from "../model/project.ts";
+import type { ProjectNode } from "../model/project.ts";
 import type { NodeFlag, NodeStage } from "../model/status.ts";
 import { normalize } from "./normalize.ts";
 
@@ -7,7 +7,7 @@ import { normalize } from "./normalize.ts";
  * Within a list, one match is enough: two types show the nodes of both.
  */
 export interface NodeFilter {
-  readonly types: readonly NodeType[];
+  readonly types: readonly string[];
   readonly stages: readonly NodeStage[];
   readonly flags: readonly NodeFlag[];
   readonly tags: readonly string[];

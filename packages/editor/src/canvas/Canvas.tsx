@@ -1,7 +1,6 @@
 import {
   createConnection,
   removalOperations,
-  type ConnectionType,
   type Operation,
   type Project,
 } from "@protonode/core";
@@ -25,7 +24,7 @@ import { FilterPanel } from "../filter/FilterPanel.tsx";
 import { useNodeFilter } from "../filter/useNodeFilter.ts";
 import { useMessages } from "../i18n/messages.tsx";
 import { dropFiles } from "../images/dropFiles.ts";
-import { nodeColor } from "../settings/nodeColors.ts";
+import { useTypes } from "../types/projectTypes.tsx";
 import { GRID_SIZE, mergeFlowElements, toFlowEdge, toFlowNode, type FlowNode } from "./flowElements.ts";
 import { ProjectNodeView } from "./ProjectNodeView.tsx";
 
@@ -34,7 +33,7 @@ const nodeTypes = { project: ProjectNodeView };
 export interface CanvasProps {
   project: Project;
   /** Type for newly drawn connections. */
-  connectionType: ConnectionType;
+  connectionType: string;
   /** Thickness of the connections in pixels. */
   connectionWidth: number;
   snapToGrid: boolean;
@@ -49,6 +48,7 @@ export interface CanvasProps {
  */
 export function Canvas({ project, connectionType, connectionWidth, snapToGrid, onChange, onAddImages }: CanvasProps) {
   const messages = useMessages();
+  const types = useTypes();
   const [nodes, setNodes, onNodesChange] = useNodesState(project.nodes.map(toFlowNode));
   const [edges, setEdges, onEdgesChange] = useEdgesState<Edge>([]);
   const filter = useNodeFilter(project);
@@ -62,10 +62,10 @@ export function Canvas({ project, connectionType, connectionWidth, snapToGrid, o
 
   useEffect(() => {
     const next = project.connections.map((connection) =>
-      toFlowEdge(connection, messages.connectionTypes, connectionWidth),
+      toFlowEdge(connection, types.connectionTypes.get(connection.type), connectionWidth),
     );
     setEdges((current) => mergeFlowElements(current, next));
-  }, [project.connections, messages, connectionWidth, setEdges]);
+  }, [project.connections, types, connectionWidth, setEdges]);
 
   const handleNodesChange: OnNodesChange<FlowNode> = (changes) => {
     onNodesChange(changes);
@@ -119,7 +119,7 @@ export function Canvas({ project, connectionType, connectionWidth, snapToGrid, o
         <MiniMap<FlowNode>
           pannable
           zoomable
-          nodeColor={({ data }) => nodeColor(data.node.type)}
+          nodeColor={({ data }) => types.nodeTypes.get(data.node.type)?.color ?? ""}
           nodeClassName={({ className }) => className ?? ""}
         />
         <FilterPanel project={project} state={filter} />

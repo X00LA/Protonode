@@ -1,8 +1,8 @@
-import { LANGUAGES, NODE_TYPES, THEMES } from "@protonode/core";
+import { BUILT_IN_NODE_TYPES, LANGUAGES, THEMES } from "@protonode/core";
 import { LANGUAGE_NAMES } from "@protonode/i18n";
 import { Dialog } from "../dialog/Dialog.tsx";
 import { systemLanguage, useMessages } from "../i18n/messages.tsx";
-import { NODE_COLOR_THEME_IDS, nodeColor, nodeColorVariables } from "./nodeColors.ts";
+import { builtInNodeColor, NODE_COLOR_THEME_IDS, nodeColorVariables } from "./nodeColors.ts";
 import { CONNECTION_WIDTH, type Settings } from "./useSettings.ts";
 
 export interface SettingsDialogProps {
@@ -72,8 +72,8 @@ export function SettingsDialog({ settings, onChange, onClose }: SettingsDialogPr
               />
               {messages.nodeColorThemes[theme]}
               <span className="pn-swatches" aria-hidden="true">
-                {NODE_TYPES.map((type) => (
-                  <span key={type} style={{ background: nodeColor(type) }} />
+                {BUILT_IN_NODE_TYPES.map((type) => (
+                  <span key={type} style={{ background: builtInNodeColor(type) }} />
                 ))}
               </span>
             </label>

@@ -1,4 +1,10 @@
 import type { Project, ProjectConnection, ProjectNode } from "../model/project.ts";
+import {
+  isBuiltInConnectionType,
+  isBuiltInNodeType,
+  type ConnectionType,
+  type NodeType,
+} from "../model/types.ts";
 
 /**
  * Every change to a project is one of these small steps.
@@ -10,11 +16,21 @@ export type Operation =
   | { readonly kind: "removeNode"; readonly id: string }
   | { readonly kind: "addConnection"; readonly connection: ProjectConnection }
   | { readonly kind: "updateConnection"; readonly id: string; readonly changes: ConnectionChanges }
-  | { readonly kind: "removeConnection"; readonly id: string };
+  | { readonly kind: "removeConnection"; readonly id: string }
+  | { readonly kind: "addNodeType"; readonly nodeType: NodeType }
+  | { readonly kind: "updateNodeType"; readonly id: string; readonly changes: NodeTypeChanges }
+  | { readonly kind: "removeNodeType"; readonly id: string }
+  | { readonly kind: "addConnectionType"; readonly connectionType: ConnectionType }
+  | { readonly kind: "updateConnectionType"; readonly id: string; readonly changes: ConnectionTypeChanges }
+  | { readonly kind: "removeConnectionType"; readonly id: string };
 
 export type NodeChanges = Partial<Omit<ProjectNode, "id">>;
 
 export type ConnectionChanges = Partial<Pick<ProjectConnection, "type" | "label">>;
+
+export type NodeTypeChanges = Partial<Omit<NodeType, "id">>;
+
+export type ConnectionTypeChanges = Partial<Omit<ConnectionType, "id">>;
 
 export class OperationError extends Error {
   override name = "OperationError";
@@ -24,9 +40,11 @@ export function applyOperation(project: Project, operation: Operation): Project 
   switch (operation.kind) {
     case "addNode":
       assertUnused(project.nodes, operation.node.id);
+      assertNodeType(project, operation.node.type);
       return { ...project, nodes: [...project.nodes, operation.node] };
 
     case "updateNode":
+      if (operation.changes.type !== undefined) assertNodeType(project, operation.changes.type);
       return { ...project, nodes: update<ProjectNode>(project.nodes, operation.id, operation.changes) };
 
     case "removeNode":
@@ -40,14 +58,53 @@ export function applyOperation(project: Project, operation: Operation): Project 
       assertUnused(project.connections, operation.connection.id);
       find(project.nodes, operation.connection.from);
       find(project.nodes, operation.connection.to);
+      assertConnectionType(project, operation.connection.type);
       return { ...project, connections: [...project.connections, operation.connection] };
 
     case "updateConnection":
+      if (operation.changes.type !== undefined) assertConnectionType(project, operation.changes.type);
       return { ...project, connections: update<ProjectConnection>(project.connections, operation.id, operation.changes) };
 
     case "removeConnection":
       find(project.connections, operation.id);
       return { ...project, connections: project.connections.filter(({ id }) => id !== operation.id) };
+
+    case "addNodeType": {
+      const { id } = operation.nodeType;
+      assertUnused(project.nodeTypes, id);
+      if (isBuiltInNodeType(id)) throw new OperationError(`ID already in use: ${id}`);
+      return { ...project, nodeTypes: [...project.nodeTypes, operation.nodeType] };
+    }
+
+    case "updateNodeType":
+      return { ...project, nodeTypes: update<NodeType>(project.nodeTypes, operation.id, operation.changes) };
+
+    case "removeNodeType":
+      find(project.nodeTypes, operation.id);
+      if (project.nodes.some(({ type }) => type === operation.id)) {
+        throw new OperationError(`Type ${operation.id} still has nodes`);
+      }
+      return { ...project, nodeTypes: project.nodeTypes.filter(({ id }) => id !== operation.id) };
+
+    case "addConnectionType": {
+      const { id } = operation.connectionType;
+      assertUnused(project.connectionTypes, id);
+      if (isBuiltInConnectionType(id)) throw new OperationError(`ID already in use: ${id}`);
+      return { ...project, connectionTypes: [...project.connectionTypes, operation.connectionType] };
+    }
+
+    case "updateConnectionType":
+      return {
+        ...project,
+        connectionTypes: update<ConnectionType>(project.connectionTypes, operation.id, operation.changes),
+      };
+
+    case "removeConnectionType":
+      find(project.connectionTypes, operation.id);
+      if (project.connections.some(({ type }) => type === operation.id)) {
+        throw new OperationError(`Type ${operation.id} still has connections`);
+      }
+      return { ...project, connectionTypes: project.connectionTypes.filter(({ id }) => id !== operation.id) };
   }
 }
 
@@ -75,6 +132,28 @@ export function invertOperation(project: Project, operation: Operation): Operati
 
     case "removeConnection":
       return { kind: "addConnection", connection: find(project.connections, operation.id) };
+
+    case "addNodeType":
+      return { kind: "removeNodeType", id: operation.nodeType.id };
+
+    case "updateNodeType": {
+      const nodeType = find(project.nodeTypes, operation.id);
+      return { ...operation, changes: currentValues(nodeType, operation.changes) };
+    }
+
+    case "removeNodeType":
+      return { kind: "addNodeType", nodeType: find(project.nodeTypes, operation.id) };
+
+    case "addConnectionType":
+      return { kind: "removeConnectionType", id: operation.connectionType.id };
+
+    case "updateConnectionType": {
+      const connectionType = find(project.connectionTypes, operation.id);
+      return { ...operation, changes: currentValues(connectionType, operation.changes) };
+    }
+
+    case "removeConnectionType":
+      return { kind: "addConnectionType", connectionType: find(project.connectionTypes, operation.id) };
   }
 }
 
@@ -94,6 +173,34 @@ export function removalOperations(
       .filter(({ id }) => nodes.has(id))
       .map(({ id }): Operation => ({ kind: "removeNode", id })),
   ];
+}
+
+/** Operations that delete a node type. Its nodes are kept and become generic. */
+export function nodeTypeRemoval(project: Project, typeId: string): Operation[] {
+  return [
+    ...project.nodes
+      .filter(({ type }) => type === typeId)
+      .map(({ id }): Operation => ({ kind: "updateNode", id, changes: { type: "generic" } })),
+    { kind: "removeNodeType", id: typeId },
+  ];
+}
+
+/** Operations that delete a connection type. Its connections are kept with the general type. */
+export function connectionTypeRemoval(project: Project, typeId: string): Operation[] {
+  return [
+    ...project.connections
+      .filter(({ type }) => type === typeId)
+      .map(({ id }): Operation => ({ kind: "updateConnection", id, changes: { type: "related" } })),
+    { kind: "removeConnectionType", id: typeId },
+  ];
+}
+
+function assertNodeType(project: Project, type: string): void {
+  if (!isBuiltInNodeType(type)) find(project.nodeTypes, type);
+}
+
+function assertConnectionType(project: Project, type: string): void {
+  if (!isBuiltInConnectionType(type)) find(project.connectionTypes, type);
 }
 
 function find<T extends { readonly id: string }>(items: readonly T[], id: string): T {

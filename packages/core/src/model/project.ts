@@ -1,20 +1,5 @@
 import type { NodeFlag, NodeStage } from "./status.ts";
-
-export const NODE_TYPES = [
-  "generic",
-  "character",
-  "location",
-  "item",
-  "mechanic",
-  "level",
-  "story",
-] as const;
-
-export type NodeType = (typeof NODE_TYPES)[number];
-
-export const CONNECTION_TYPES = ["related", "requires", "unlocks", "located-in"] as const;
-
-export type ConnectionType = (typeof CONNECTION_TYPES)[number];
+import type { ConnectionType, NodeType } from "./types.ts";
 
 export interface Position {
   readonly x: number;
@@ -23,7 +8,8 @@ export interface Position {
 
 export interface ProjectNode {
   readonly id: string;
-  readonly type: NodeType;
+  /** A built-in type or the ID of a type of the project */
+  readonly type: string;
   readonly name: string;
   readonly stage: NodeStage | null;
   readonly flags: readonly NodeFlag[];
@@ -39,7 +25,8 @@ export interface ProjectNode {
 /** A directed connection between two nodes. */
 export interface ProjectConnection {
   readonly id: string;
-  readonly type: ConnectionType;
+  /** A built-in type or the ID of a type of the project */
+  readonly type: string;
   readonly label: string;
   readonly from: string;
   readonly to: string;
@@ -49,6 +36,8 @@ export interface ProjectConnection {
 export interface Project {
   readonly id: string;
   readonly name: string;
+  readonly nodeTypes: readonly NodeType[];
+  readonly connectionTypes: readonly ConnectionType[];
   readonly nodes: readonly ProjectNode[];
   readonly connections: readonly ProjectConnection[];
 }

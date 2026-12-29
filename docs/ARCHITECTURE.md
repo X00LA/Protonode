@@ -24,7 +24,7 @@ The team server (Milestone 4) will be added as `apps/server`. It will reuse `cor
 ```
 packages/core/src/
   appearance/    Available languages and themes
-  model/         Project, nodes, their status, connections and functions to create them
+  model/         Project, nodes, their status, connections, types and functions to create them
   operations/    All possible changes, and undo/redo
   search/        Search in nodes and connections, filter for nodes
   format/        Reading and writing project files
@@ -43,6 +43,7 @@ packages/editor/src/
   search/        Search field
   filter/        Filter panel, and which nodes are faded or hidden
   status/        Colors and icons for the status of nodes
+  types/         All types of the open project, and the dialog to edit them
   markdown/      Formatted display of Markdown
   settings/      Settings dialog, themes and node colors
   i18n/          Passes the texts of the chosen language to the interface
@@ -96,11 +97,14 @@ Releases are built, tested and published by GitHub (`.github/workflows/release.y
 3. Commit and push to `main`, and wait until the check has passed.
 4. Push the tag: `git tag v<version>` and `git push origin v<version>`.
 
-## Example: adding a node type
+## Example: adding a built-in node type
 
-1. Add it to `NODE_TYPES` in `packages/core/src/model/project.ts`.
+Users can add types to their projects themselves. This is only for types that every project should have.
+
+1. Add it to `BUILT_IN_NODE_TYPES` in `packages/core/src/model/types.ts`.
 2. Add its names in every language in `packages/i18n/src/languages`.
 3. Add its colors in `packages/editor/src/settings/nodeColors.ts`.
+4. Older versions of Protonode cannot open projects with the new type, so increase `FORMAT_VERSION`.
 
 The type check fails until nothing is missing.
 

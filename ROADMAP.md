@@ -69,7 +69,8 @@ Requirements for the file format:
 
 Goal: keep a concept with hundreds of nodes manageable.
 
-- [ ] Custom node and connection types with their own fields
+- [x] Custom node types with their own names, colors and fields
+- [x] Custom connection types with their own names and colors
 - [ ] Project templates for common game and worldbuilding setups
 - [x] Status of nodes with colors, icons and automatic tags
 - [x] Filter by type, status, tag and property

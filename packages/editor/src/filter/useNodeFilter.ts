@@ -1,4 +1,11 @@
-import { EMPTY_FILTER, isFilterEmpty, matchesFilter, type NodeFilter, type Project } from "@protonode/core";
+import {
+  EMPTY_FILTER,
+  isBuiltInNodeType,
+  isFilterEmpty,
+  matchesFilter,
+  type NodeFilter,
+  type Project,
+} from "@protonode/core";
 import type { Edge } from "@xyflow/react";
 import { useMemo, useState } from "react";
 import type { FlowNode } from "../canvas/flowElements.ts";
@@ -19,7 +26,12 @@ export interface FilterState {
 export function useNodeFilter(project: Project): FilterState & {
   apply(nodes: FlowNode[], edges: Edge[]): { nodes: FlowNode[]; edges: Edge[] };
 } {
-  const [filter, setFilter] = useState(EMPTY_FILTER);
+  const [chosenFilter, setFilter] = useState(EMPTY_FILTER);
+  // Types that have been deleted in the meantime are left out.
+  const filter = useMemo(() => {
+    const exists = (type: string) => isBuiltInNodeType(type) || project.nodeTypes.some(({ id }) => id === type);
+    return { ...chosenFilter, types: chosenFilter.types.filter(exists) };
+  }, [chosenFilter, project.nodeTypes]);
   const [hidesOthers, setHidesOthers] = useState(false);
   // Nodes that are added later stay visible until the filter changes. Otherwise, they would vanish at once.
   const [filteredIds, setFilteredIds] = useState<ReadonlySet<string>>(new Set());

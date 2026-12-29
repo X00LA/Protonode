@@ -2,7 +2,7 @@
 
 This page describes how Protonode stores projects, for everybody who wants to read, create or convert them with other programs.
 
-**Current version: 2**
+**Current version: 3**
 
 ## Project folder
 
@@ -18,9 +18,24 @@ my-game/
 
 ```json
 {
-  "formatVersion": 2,
+  "formatVersion": 3,
   "id": "5b0c1f0e6d2a4c55a3b1f7d7f7a1c001",
   "name": "My game",
+  "nodeTypes": [
+    {
+      "id": "5b0c1f0e6d2a4c55a3b1f7d7f7a1c006",
+      "name": "Quest",
+      "color": "#1f6fe0",
+      "fields": ["Reward"]
+    }
+  ],
+  "connectionTypes": [
+    {
+      "id": "5b0c1f0e6d2a4c55a3b1f7d7f7a1c007",
+      "name": "is guarded by",
+      "color": "#d92020"
+    }
+  ],
   "nodes": [
     {
       "id": "5b0c1f0e6d2a4c55a3b1f7d7f7a1c002",
@@ -68,15 +83,28 @@ All fields are required, except `stage` and `flags`. Empty texts, lists and obje
 | `formatVersion` | Number | Version of this format |
 | `id` | Text | ID of the project |
 | `name` | Text | Name of the project |
+| `nodeTypes` | List | Node types that users have added, see [Types](#types) |
+| `connectionTypes` | List | Connection types that users have added, see [Types](#types) |
 | `nodes` | List | See [Nodes](#nodes) |
 | `connections` | List | See [Connections](#connections) |
+
+## Types
+
+Every project has the built-in types that are listed under [Nodes](#nodes) and [Connections](#connections). These lists contain further ones:
+
+| Field | Type | Meaning |
+|---|---|---|
+| `id` | Text | Unique among all node types or all connection types, never changes, and is not the name of a built-in type |
+| `name` | Text | Name in plain text |
+| `color` | Text | Color with six hexadecimal digits, such as `#1f6fe0` |
+| `fields` | List of texts | Only for node types: names of the properties that Protonode offers for every node of this type. The values are in the `properties` of the nodes. |
 
 ## Nodes
 
 | Field | Type | Meaning |
 |---|---|---|
 | `id` | Text | Unique among all nodes, never changes |
-| `type` | Text | `generic`, `character`, `location`, `item`, `mechanic`, `level` or `story` |
+| `type` | Text | `generic`, `character`, `location`, `item`, `mechanic`, `level`, `story` or the ID of a node type of the project |
 | `name` | Text | Name in plain text |
 | `stage` | Text or `null` | `idea`, `considered`, `planned`, `approved` or `finished`. `null` or missing: no stage |
 | `flags` | List of texts | Any of `bugged`, `needs-testing`, `needs-discussion` and `on-hold`. May be missing |
@@ -91,7 +119,7 @@ All fields are required, except `stage` and `flags`. Empty texts, lists and obje
 | Field | Type | Meaning |
 |---|---|---|
 | `id` | Text | Unique among all connections, never changes |
-| `type` | Text | `related`, `requires`, `unlocks` or `located-in` |
+| `type` | Text | `related`, `requires`, `unlocks`, `located-in` or the ID of a connection type of the project |
 | `label` | Text | Label. If it is empty, Protonode shows the name of the type. |
 | `from` | Text | ID of the node where the connection starts |
 | `to` | Text | ID of the node where the connection ends |
@@ -116,3 +144,4 @@ Protonode opens projects of all older versions and saves them in the current one
 |---|---|---|
 | 1 | 0.1.0 | First version |
 | 2 | 0.2.0 | Nodes have `images`, `stage` and `flags` |
+| 3 | 0.3.0 | Projects have `nodeTypes` and `connectionTypes` |

@@ -1,5 +1,7 @@
-import type { ConnectionType, ProjectConnection, ProjectNode } from "@protonode/core";
+import type { ProjectConnection, ProjectNode } from "@protonode/core";
 import { MarkerType, type Edge, type Node } from "@xyflow/react";
+import type { CSSProperties } from "react";
+import type { ShownConnectionType } from "../types/projectTypes.tsx";
 
 /** React Flow's view of a project node. */
 export type FlowNode = Node<{ node: ProjectNode }, "project">;
@@ -13,7 +15,7 @@ export function toFlowNode(node: ProjectNode): FlowNode {
 
 export function toFlowEdge(
   connection: ProjectConnection,
-  typeNames: Readonly<Record<ConnectionType, string>>,
+  type: ShownConnectionType | undefined,
   width: number,
 ): Edge {
   const arrowSize = 16 + 5 * width;
@@ -21,12 +23,15 @@ export function toFlowEdge(
     id: connection.id,
     source: connection.from,
     target: connection.to,
-    label: connection.label || typeNames[connection.type],
+    label: connection.label || type?.name,
+    // The style sheet uses another color for selected connections.
+    style: type?.color ? ({ "--xy-edge-stroke": type.color } as CSSProperties) : {},
     markerEnd: {
       type: MarkerType.ArrowClosed,
       width: arrowSize,
       height: arrowSize,
       markerUnits: "userSpaceOnUse",
+      ...(type?.color && { color: type.color }),
     },
   };
 }

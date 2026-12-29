@@ -1,4 +1,4 @@
-import type { Appearance, ConnectionType, ProjectStorage } from "@protonode/core";
+import type { Appearance, ProjectStorage } from "@protonode/core";
 import { ReactFlowProvider } from "@xyflow/react";
 import { useEffect, useState } from "react";
 import { Canvas } from "./canvas/Canvas.tsx";
@@ -9,10 +9,12 @@ import { ImagesContext } from "./images/ProjectImage.tsx";
 import { Inspector } from "./inspector/Inspector.tsx";
 import { SettingsDialog } from "./settings/SettingsDialog.tsx";
 import { settingsStyle, useSettings, type Settings } from "./settings/useSettings.ts";
-import { useProjectEditor } from "./state/useProjectEditor.ts";
+import { useProjectEditor, type ProjectEditor } from "./state/useProjectEditor.ts";
 import { useShortcuts } from "./state/useShortcuts.ts";
 import { NodePalette } from "./toolbar/NodePalette.tsx";
 import { Toolbar } from "./toolbar/Toolbar.tsx";
+import { TypesProvider, useTypes } from "./types/projectTypes.tsx";
+import { TypesDialog } from "./types/TypesDialog.tsx";
 
 export interface EditorProps {
   storage: ProjectStorage;
@@ -50,16 +52,39 @@ interface WorkspaceProps {
 }
 
 function Workspace({ storage, settings, onSettingsChange }: WorkspaceProps) {
-  const messages = useMessages();
   const editor = useProjectEditor(storage);
-  const [connectionType, setConnectionType] = useState<ConnectionType>("related");
-  const [isExportOpen, setIsExportOpen] = useState(false);
-  const [areSettingsOpen, setAreSettingsOpen] = useState(false);
   useShortcuts(editor);
 
   return (
-    // A new key per project resets selection and viewport when another project is opened.
+    // A new key per project resets selection, filter and viewport when another project is opened.
     <ReactFlowProvider key={editor.project.id}>
+      <TypesProvider project={editor.project}>
+        <ImagesContext value={editor.images}>
+          <ProjectView editor={editor} settings={settings} onSettingsChange={onSettingsChange} />
+        </ImagesContext>
+      </TypesProvider>
+    </ReactFlowProvider>
+  );
+}
+
+interface ProjectViewProps {
+  editor: ProjectEditor;
+  settings: Settings;
+  onSettingsChange(changes: Partial<Settings>): void;
+}
+
+function ProjectView({ editor, settings, onSettingsChange }: ProjectViewProps) {
+  const messages = useMessages();
+  const { connectionTypes } = useTypes();
+  const [chosenConnectionType, setConnectionType] = useState("related");
+  // The chosen type might have been deleted.
+  const connectionType = connectionTypes.has(chosenConnectionType) ? chosenConnectionType : "related";
+  const [areTypesOpen, setAreTypesOpen] = useState(false);
+  const [isExportOpen, setIsExportOpen] = useState(false);
+  const [areSettingsOpen, setAreSettingsOpen] = useState(false);
+
+  return (
+    <>
       <Toolbar
         editor={editor}
         connectionType={connectionType}
@@ -77,20 +102,26 @@ function Workspace({ storage, settings, onSettingsChange }: WorkspaceProps) {
           </button>
         </div>
       )}
-      <ImagesContext value={editor.images}>
-        <div className="pn-workspace">
-          <NodePalette project={editor.project} snapToGrid={settings.snapToGrid} onChange={editor.change} />
-          <Canvas
-            project={editor.project}
-            connectionType={connectionType}
-            connectionWidth={settings.connectionWidth}
-            snapToGrid={settings.snapToGrid}
-            onChange={editor.change}
-            onAddImages={editor.addImages}
-          />
-          <Inspector project={editor.project} onChange={editor.change} onAddImages={editor.addImages} />
-        </div>
-      </ImagesContext>
+      <div className="pn-workspace">
+        <NodePalette
+          project={editor.project}
+          snapToGrid={settings.snapToGrid}
+          onChange={editor.change}
+          onEditTypes={() => setAreTypesOpen(true)}
+        />
+        <Canvas
+          project={editor.project}
+          connectionType={connectionType}
+          connectionWidth={settings.connectionWidth}
+          snapToGrid={settings.snapToGrid}
+          onChange={editor.change}
+          onAddImages={editor.addImages}
+        />
+        <Inspector project={editor.project} onChange={editor.change} onAddImages={editor.addImages} />
+      </div>
+      {areTypesOpen && (
+        <TypesDialog project={editor.project} onChange={editor.change} onClose={() => setAreTypesOpen(false)} />
+      )}
       {isExportOpen && <ExportDialog editor={editor} onClose={() => setIsExportOpen(false)} />}
       {areSettingsOpen && (
         <SettingsDialog
@@ -99,6 +130,6 @@ function Workspace({ storage, settings, onSettingsChange }: WorkspaceProps) {
           onClose={() => setAreSettingsOpen(false)}
         />
       )}
-    </ReactFlowProvider>
+    </>
   );
 }

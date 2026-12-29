@@ -1,4 +1,5 @@
-import type { ConnectionType, NodeType, Position, Project, ProjectConnection, ProjectNode } from "./project.ts";
+import type { Position, Project, ProjectConnection, ProjectNode } from "./project.ts";
+import type { ConnectionType, NodeType } from "./types.ts";
 
 // Available in browsers and in Node.js, but not part of the plain language library.
 declare const crypto: { getRandomValues(array: Uint8Array): Uint8Array };
@@ -13,10 +14,10 @@ export function createId(): string {
 }
 
 export function createProject(name: string): Project {
-  return { id: createId(), name, nodes: [], connections: [] };
+  return { id: createId(), name, nodeTypes: [], connectionTypes: [], nodes: [], connections: [] };
 }
 
-export function createNode(type: NodeType, name: string, position: Position): ProjectNode {
+export function createNode(type: string, name: string, position: Position): ProjectNode {
   return {
     id: createId(),
     type,
@@ -31,6 +32,14 @@ export function createNode(type: NodeType, name: string, position: Position): Pr
   };
 }
 
-export function createConnection(type: ConnectionType, from: string, to: string): ProjectConnection {
+export function createNodeType(color: string): NodeType {
+  return { id: createId(), name: "", color, fields: [] };
+}
+
+export function createConnectionType(color: string): ConnectionType {
+  return { id: createId(), name: "", color };
+}
+
+export function createConnection(type: string, from: string, to: string): ProjectConnection {
   return { id: createId(), type, label: "", from, to };
 }

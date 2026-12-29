@@ -1,11 +1,12 @@
-import { NODE_FLAGS, NODE_STAGES, NODE_TYPES, type Project } from "@protonode/core";
+import { NODE_FLAGS, NODE_STAGES, type Project } from "@protonode/core";
 import { Panel } from "@xyflow/react";
 import { useId, useState, type ReactNode } from "react";
 import { useMessages } from "../i18n/messages.tsx";
 import { SelectField } from "../inspector/SelectField.tsx";
 import { TextField } from "../inspector/TextField.tsx";
-import { nodeTypeStyle } from "../settings/nodeColors.ts";
+import { typeStyle } from "../settings/nodeColors.ts";
 import { StatusIcon } from "../status/StatusIcon.tsx";
+import { useTypes } from "../types/projectTypes.tsx";
 import type { FilterState } from "./useNodeFilter.ts";
 
 export interface FilterPanelProps {
@@ -53,6 +54,7 @@ export function FilterPanel({ project, state }: FilterPanelProps) {
 
 function FilterOptions({ project, state: { filter, change, hidesOthers, setHidesOthers } }: FilterPanelProps) {
   const messages = useMessages();
+  const { nodeTypes, nodeTypeNames } = useTypes();
   // Chosen entries stay in the list, even if no node has them anymore.
   const tags = sorted([...project.nodes.flatMap((node) => node.tags), ...filter.tags]);
   const properties = sorted([
@@ -64,12 +66,12 @@ function FilterOptions({ project, state: { filter, change, hidesOthers, setHides
     <>
       <Checkboxes
         label={messages.inspector.type}
-        options={NODE_TYPES}
+        options={[...nodeTypes.keys()]}
         chosen={filter.types}
         describe={(type) => (
           <>
-            <span className="pn-search-color" style={nodeTypeStyle(type)} />
-            <span>{messages.nodeTypes[type]}</span>
+            <span className="pn-search-color" style={typeStyle(nodeTypes.get(type)?.color)} />
+            <span>{nodeTypeNames[type]}</span>
           </>
         )}
         onChange={(types) => change({ types })}
