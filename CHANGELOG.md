@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-29
+
 ### Added
 
 - **Status of nodes:** choose a stage (idea, considered, planned, approved or finished) and any number of flags (bugged, needs testing, needs further discussion, on hold), also for several nodes at once
@@ -50,5 +52,6 @@ First release to download.
 - Projects stayed marked as unsaved after undoing all changes
 - Error messages when opening or saving a project were hard to understand
 
-[Unreleased]: https://github.com/X00LA/Protonode/compare/v0.1.0...main
+[Unreleased]: https://github.com/X00LA/Protonode/compare/v0.2.0...main
+[0.2.0]: https://github.com/X00LA/Protonode/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/X00LA/Protonode/releases/tag/v0.1.0
