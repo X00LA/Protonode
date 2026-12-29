@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-29
+
 ### Added
 
 - **Groups:** put nodes into named, colored frames, move them together and collapse them to a small box. Nodes join and leave a group by drag and drop
@@ -19,7 +21,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
-- Export saves the open diagram
+- Export saves the diagram that is open, not the ones inside of its nodes
 - "New" opens a window to choose a template or an empty project
 - Projects are saved in version 3 of the file format. Older projects are converted when they are saved. Protonode 0.2.0 and older cannot open the new version.
 
@@ -69,6 +71,7 @@ First release to download.
 - Projects stayed marked as unsaved after undoing all changes
 - Error messages when opening or saving a project were hard to understand
 
-[Unreleased]: https://github.com/X00LA/Protonode/compare/v0.2.0...main
+[Unreleased]: https://github.com/X00LA/Protonode/compare/v0.3.0...main
+[0.3.0]: https://github.com/X00LA/Protonode/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/X00LA/Protonode/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/X00LA/Protonode/releases/tag/v0.1.0
