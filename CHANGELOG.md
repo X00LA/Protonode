@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-29
+
 ### Added
 
 - **Version history:** every time a project is saved, Protonode keeps a version of it. Look at the differences to the open project, give important versions a name and restore any of them. Restoring can be undone
@@ -83,7 +85,8 @@ First release to download.
 - Projects stayed marked as unsaved after undoing all changes
 - Error messages when opening or saving a project were hard to understand
 
-[Unreleased]: https://github.com/X00LA/Protonode/compare/v0.3.0...main
+[Unreleased]: https://github.com/X00LA/Protonode/compare/v0.4.0...main
+[0.4.0]: https://github.com/X00LA/Protonode/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/X00LA/Protonode/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/X00LA/Protonode/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/X00LA/Protonode/releases/tag/v0.1.0
