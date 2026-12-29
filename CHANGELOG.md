@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Added
 
 - **Groups:** put nodes into named, colored frames, move them together and collapse them to a small box. Nodes join and leave a group by drag and drop
+- **Nested diagrams:** every node can have its own diagram, on as many levels as needed. Connections to nodes in other diagrams are kept, and the search finds everything
 - **Project templates:** start a new project with types and example nodes for a role-playing game, a game world or game mechanics, in all languages
 - **Own templates:** save a project as a template, with or without its nodes
 - **Own node types:** with a name, a color and fields that every node of the type offers as properties
@@ -18,6 +19,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- Export saves the open diagram
 - "New" opens a window to choose a template or an empty project
 - Projects are saved in version 3 of the file format. Older projects are converted when they are saved. Protonode 0.2.0 and older cannot open the new version.
 

@@ -1,3 +1,4 @@
+import { idsInside } from "../diagrams/diagrams.ts";
 import { isImageName } from "../model/images.ts";
 import type { Position, Project, ProjectConnection, ProjectGroup, ProjectNode, Size } from "../model/project.ts";
 import { NODE_FLAGS, NODE_STAGES, sortFlags, type NodeFlag, type NodeStage } from "../model/status.ts";
@@ -125,6 +126,7 @@ function readNode(value: unknown, path: string, types: readonly string[]): Proje
       ]),
     ),
     images: readArray(node.images, `${path}.images`, readImageName),
+    diagram: readOptional(node.diagram, null, (diagram) => readString(diagram, `${path}.diagram`)),
     group: readOptional(node.group, null, (group) => readString(group, `${path}.group`)),
     position: readPosition(node.position, `${path}.position`),
   };
@@ -136,6 +138,7 @@ function readGroup(value: unknown, path: string): ProjectGroup {
     id: readString(group.id, `${path}.id`),
     name: readString(group.name, `${path}.name`),
     color: readColor(group.color, `${path}.color`),
+    diagram: readOptional(group.diagram, null, (diagram) => readString(diagram, `${path}.diagram`)),
     position: readPosition(group.position, `${path}.position`),
     size: readSize(group.size, `${path}.size`),
     isCollapsed: readBoolean(group.isCollapsed, `${path}.isCollapsed`),
@@ -174,17 +177,27 @@ function readSize(value: unknown, path: string): Size {
 
 function checkReferences(project: Project): void {
   const nodeIds = new Set(project.nodes.map(({ id }) => id));
-  const groupIds = new Set(project.groups.map(({ id }) => id));
+  const diagramOfGroup = new Map(project.groups.map(({ id, diagram }) => [id, diagram]));
   const connectionIds = new Set(project.connections.map(({ id }) => id));
-  const nodeAndGroupIds = new Set([...nodeIds, ...groupIds]);
+  const nodeAndGroupIds = new Set([...nodeIds, ...diagramOfGroup.keys()]);
   if (
     nodeAndGroupIds.size !== project.nodes.length + project.groups.length ||
     connectionIds.size !== project.connections.length
   ) {
     throw new ProjectFormatError("The file contains duplicate IDs");
   }
-  for (const { id, group } of project.nodes) {
-    if (group !== null && !groupIds.has(group)) throw new ProjectFormatError(`Node ${id} is in a missing group`);
+  for (const { id, group, diagram } of project.nodes) {
+    if (group !== null && diagramOfGroup.get(group) !== diagram) {
+      throw new ProjectFormatError(`Node ${id} is in a missing group or in one of another diagram`);
+    }
+  }
+  // Only what can be reached from the main diagram is valid. This also excludes nodes inside of each other.
+  const mainNodes = project.nodes.filter(({ diagram }) => diagram === null);
+  const reachable = idsInside(project, mainNodes.map(({ id }) => id));
+  for (const { id, diagram } of [...project.nodes, ...project.groups]) {
+    if (diagram !== null && !reachable.has(id)) {
+      throw new ProjectFormatError(`${id} is in the diagram of a missing node, or in its own diagram`);
+    }
   }
   for (const { id, from, to } of project.connections) {
     if (!nodeIds.has(from) || !nodeIds.has(to)) {

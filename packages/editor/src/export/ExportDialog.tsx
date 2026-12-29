@@ -11,11 +11,13 @@ const FORMATS = ["png", "svg"] as const;
 
 export interface ExportDialogProps {
   editor: ProjectEditor;
+  /** Name of the file without extension */
+  name: string;
   onClose(): void;
 }
 
-/** Saves the whole project as an image. */
-export function ExportDialog({ editor, onClose }: ExportDialogProps) {
+/** Saves the open diagram as an image. */
+export function ExportDialog({ editor, name, onClose }: ExportDialogProps) {
   const messages = useMessages().export;
   const { getNodes, getEdges } = useReactFlow<FlowElement, FlowEdge>();
   const [format, setFormat] = useState<(typeof FORMATS)[number]>("png");
@@ -48,7 +50,7 @@ export function ExportDialog({ editor, onClose }: ExportDialogProps) {
             type="button"
             className="pn-primary"
             onClick={() => {
-              void editor.exportFile(`${editor.project.name}.${format}`, createFile);
+              void editor.exportFile(`${name}.${format}`, createFile);
               close();
             }}
           >

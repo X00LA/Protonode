@@ -1,6 +1,8 @@
 import {
   createConnection,
+  diagramContents,
   frameOperations,
+  idsInside,
   moveOperations,
   placeOnCanvas,
   removalOperations,
@@ -21,9 +23,11 @@ import {
   type OnNodesChange,
 } from "@xyflow/react";
 import "@xyflow/react/style.css";
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useMemo, useState } from "react";
+import { DiagramPath } from "../diagrams/DiagramPath.tsx";
+import { OpenDiagramContext } from "../diagrams/openDiagram.ts";
 import { FilterPanel } from "../filter/FilterPanel.tsx";
-import { useNodeFilter } from "../filter/useNodeFilter.ts";
+import type { AppliedFilter } from "../filter/useNodeFilter.ts";
 import { CollapsedGroup, GroupActionsContext, GroupFrame } from "../groups/GroupView.tsx";
 import { useMessages } from "../i18n/messages.tsx";
 import { dropFiles } from "../images/dropFiles.ts";
@@ -44,6 +48,9 @@ const nodeTypes = { project: ProjectNodeView, frame: GroupFrame, collapsed: Coll
 
 export interface CanvasProps {
   project: Project;
+  /** The diagram to show. It must not change, so give the canvas a new key for another one. */
+  diagram: string | null;
+  filter: AppliedFilter;
   /** Type for newly drawn connections. */
   connectionType: string;
   /** Thickness of the connections in pixels. */
@@ -55,30 +62,30 @@ export interface CanvasProps {
 }
 
 /**
- * Shows the project with React Flow.
+ * Shows one diagram of the project with React Flow.
  * React Flow keeps its own copy for smooth dragging. Finished changes are reported as operations.
  */
-export function Canvas({ project, connectionType, connectionWidth, snapToGrid, onChange, onAddImages }: CanvasProps) {
+export function Canvas(props: CanvasProps) {
+  const { project, diagram, filter, connectionType, connectionWidth, snapToGrid, onChange, onAddImages } = props;
+  const contents = useMemo(() => diagramContents(project, diagram), [project, diagram]);
+  const openDiagram = useContext(OpenDiagramContext);
   const messages = useMessages();
   const types = useTypes();
-  const [nodes, setNodes, onNodesChange] = useNodesState<FlowElement>(toFlowElements(project));
+  const [nodes, setNodes, onNodesChange] = useNodesState<FlowElement>(toFlowElements(project, diagram));
   const [edges, setEdges, onEdgesChange] = useEdgesState<FlowEdge>([]);
   const [dropTarget, setDropTarget] = useState<string | null>(null);
   const sizeOf = useNodeSize();
-  const filter = useNodeFilter(project);
   const shown = filter.apply(nodes, edges);
-  // In an empty project, React Flow would wait and make the view jump when the first node is added.
-  const [fitViewOnOpen] = useState(project.nodes.length + project.groups.length > 0);
-
-  const { groups, nodes: projectNodes, connections } = project;
-  useEffect(() => {
-    setNodes((current) => mergeFlowElements(current, toFlowElements({ groups, nodes: projectNodes })));
-  }, [groups, projectNodes, setNodes]);
+  // In an empty diagram, React Flow would wait and make the view jump when the first node is added.
+  const [fitViewOnOpen] = useState(contents.nodes.length + contents.groups.length > 0);
 
   useEffect(() => {
-    const next = toFlowEdges({ groups, nodes: projectNodes, connections }, types, connectionWidth);
-    setEdges((current) => mergeFlowElements(current, next));
-  }, [groups, projectNodes, connections, types, connectionWidth, setEdges]);
+    setNodes((current) => mergeFlowElements(current, toFlowElements(project, diagram)));
+  }, [project, diagram, setNodes]);
+
+  useEffect(() => {
+    setEdges((current) => mergeFlowElements(current, toFlowEdges(project, diagram, types, connectionWidth)));
+  }, [project, diagram, types, connectionWidth, setEdges]);
 
   const handleNodesChange: OnNodesChange<FlowElement> = (changes) => {
     onNodesChange(changes);
@@ -88,14 +95,14 @@ export function Canvas({ project, connectionType, connectionWidth, snapToGrid, o
     const moves = changes.getByType("position").flatMap(({ id, position, dragging }) =>
       position && !dragging ? [[id, { x: position.x, y: position.y }] as const] : [],
     );
-    onChange(moveOperations(project, new Map(moves), sizeOf));
+    onChange(moveOperations(contents, new Map(moves), sizeOf));
   };
 
   const showDropTarget: OnNodeDrag<FlowElement> = (_event, _node, dragged) => {
     const targets = dragged.map((element) => {
       if (element.type !== "project") return null;
       const { group } = element.data.node;
-      const next = placeOnCanvas(project, positionOnCanvas(project, element), sizeOf(element.id), group).group;
+      const next = placeOnCanvas(contents, positionOnCanvas(project, element), sizeOf(element.id), group).group;
       return next === group ? null : next;
     });
     setDropTarget(targets.find((target) => target !== null) ?? null);
@@ -112,7 +119,7 @@ export function Canvas({ project, connectionType, connectionWidth, snapToGrid, o
       <GroupActionsContext
         value={{
           dropTarget,
-          changeFrame: (id, changes) => onChange(frameOperations(project, id, changes, sizeOf)),
+          changeFrame: (id, changes) => onChange(frameOperations(contents, id, changes, sizeOf)),
         }}
       >
         <ReactFlow
@@ -124,12 +131,18 @@ export function Canvas({ project, connectionType, connectionWidth, snapToGrid, o
           onConnect={({ source, target }) =>
             onChange([{ kind: "addConnection", connection: createConnection(connectionType, source, target) }])
           }
+          onNodeDoubleClick={(_event, { type, data, id }) => {
+            if (type === "project" && data.innerCount > 0) openDiagram(id);
+          }}
           onNodeDrag={showDropTarget}
           onNodeDragStop={() => setDropTarget(null)}
           // React Flow would also delete the nodes in a deleted group.
           onBeforeDelete={async (deleted) => {
             const nodes = deleted.nodes.filter(({ selected }) => selected);
             const nodeIds = new Set(nodes.filter(({ type }) => type === "project").map(({ id }) => id));
+            const inside = idsInside(project, nodeIds);
+            const innerCount = project.nodes.filter(({ id }) => inside.has(id)).length;
+            if (innerCount > 0 && !window.confirm(messages.diagrams.confirmRemove(innerCount))) return false;
             const edges = deleted.edges.filter(
               ({ selected, source, target }) => selected || nodeIds.has(source) || nodeIds.has(target),
             );
@@ -170,6 +183,7 @@ export function Canvas({ project, connectionType, connectionWidth, snapToGrid, o
             }
             nodeClassName={({ type, className = "" }) => `pn-minimap-${type} ${className}`}
           />
+          <DiagramPath project={project} diagram={diagram} />
           <FilterPanel project={project} state={filter} />
         </ReactFlow>
       </GroupActionsContext>

@@ -26,8 +26,9 @@ export interface ProjectEditor {
   change(operations: readonly Operation[], editKey?: string): void;
   /** Adds image files to a node, and shows an error if some of them cannot be used. */
   addImages(nodeId: string, files: readonly File[]): Promise<void>;
-  undo(): void;
-  redo(): void;
+  /** Undo and redo return the project as it is afterwards. */
+  undo(): Project;
+  redo(): Project;
   /** Shows a new project. The images of a template are loaded from `templateLocation`. */
   create(project: Project, templateLocation?: string): Promise<void>;
   open(): Promise<void>;
@@ -116,8 +117,14 @@ export function useProjectEditor(storage: ProjectStorage): ProjectEditor {
       });
       setError(names.length < files.length ? messages.imagesRejected : null);
     },
-    undo: () => setHistory(undo),
-    redo: () => setHistory(redo),
+    undo: () => {
+      setHistory(undo);
+      return undo(history).project;
+    },
+    redo: () => {
+      setHistory(redo);
+      return redo(history).project;
+    },
     create: (next, templateLocation) =>
       withStorage(async () => {
         if (!mayDiscardChanges()) return;

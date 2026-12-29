@@ -60,6 +60,15 @@ export const ja: Messages = {
     expand: "グループを展開",
     hint: "ノードを枠の中や外にドラッグできます。グループを削除しても、中のノードは残ります。",
   },
+  diagrams: {
+    title: "ダイアグラム",
+    main: "メインダイアグラム",
+    open: "ダイアグラムを開く",
+    location: "配置先",
+    elsewhere: "他のダイアグラムへの接続",
+    path: "開いているダイアグラム",
+    confirmRemove: (count) => `ダイアグラムの中身もすべて削除されます。中のノード: ${count}。続行しますか？`,
+  },
   templates: {
     title: "新規プロジェクト",
     empty: "空のプロジェクト",

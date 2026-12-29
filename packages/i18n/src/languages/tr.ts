@@ -60,6 +60,15 @@ export const tr: Messages = {
     expand: "Grubu genişlet",
     hint: "Düğümleri çerçevenin içine veya dışına sürükleyin. Grubu silerseniz düğümleri korunur.",
   },
+  diagrams: {
+    title: "Diyagram",
+    main: "Ana diyagram",
+    open: "Diyagramı aç",
+    location: "Bulunduğu yer",
+    elsewhere: "Diğer diyagramlarla bağlantılar",
+    path: "Açık diyagramlar",
+    confirmRemove: (count) => `Diyagramın tüm içeriği de silinecek. İçindeki düğümler: ${count}. Devam edilsin mi?`,
+  },
   templates: {
     title: "Yeni proje",
     empty: "Boş proje",

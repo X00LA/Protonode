@@ -3,6 +3,7 @@ import {
   isBuiltInNodeType,
   isFilterEmpty,
   matchesFilter,
+  withOuterNodes,
   type NodeFilter,
   type Project,
 } from "@protonode/core";
@@ -21,10 +22,12 @@ export interface FilterState {
   setHidesOthers(hidesOthers: boolean): void;
 }
 
-/** The filter belongs to the view. It is not saved, and never changes the project. */
-export function useNodeFilter(project: Project): FilterState & {
+export interface AppliedFilter extends FilterState {
   apply(nodes: FlowElement[], edges: FlowEdge[]): { nodes: FlowElement[]; edges: FlowEdge[] };
-} {
+}
+
+/** The filter belongs to the view. It is not saved, and never changes the project. */
+export function useNodeFilter(project: Project): AppliedFilter {
   const [chosenFilter, setFilter] = useState(EMPTY_FILTER);
   // Types that have been deleted in the meantime are left out.
   const filter = useMemo(() => {
@@ -41,13 +44,12 @@ export function useNodeFilter(project: Project): FilterState & {
     setFilteredIds(new Set(project.nodes.map(({ id }) => id)));
   };
 
-  const others = useMemo(
-    () =>
-      new Set(
-        project.nodes.filter((node) => filteredIds.has(node.id) && !matchesFilter(node, filter)).map(({ id }) => id),
-      ),
-    [project.nodes, filteredIds, filter],
-  );
+  const others = useMemo(() => {
+    const matches = project.nodes.filter((node) => !filteredIds.has(node.id) || matchesFilter(node, filter));
+    // Nodes with a match in their diagram lead the way to it.
+    const wanted = withOuterNodes(project, matches.map(({ id }) => id));
+    return new Set(project.nodes.filter(({ id }) => !wanted.has(id)).map(({ id }) => id));
+  }, [project, filteredIds, filter]);
 
   return {
     filter,
@@ -69,18 +71,20 @@ export function useNodeFilter(project: Project): FilterState & {
 function markOthers(nodes: FlowElement[], edges: FlowEdge[], others: ReadonlySet<string>, hidesOthers: boolean) {
   const mark = hidesOthers ? hide : fade;
   const projectNodes = nodes.filter(({ type }) => type === "project");
-  const visible = new Set(projectNodes.filter(({ id, selected }) => selected || !others.has(id)).map(({ id }) => id));
-  for (const { selected, data } of edges) {
-    if (selected) for (const { from, to } of data?.connections ?? []) visible.add(from).add(to);
-  }
+  const selected = new Set(nodes.filter((node) => node.selected).map(({ id }) => id));
+  for (const edge of edges) if (edge.selected) selected.add(edge.source).add(edge.target);
+  const isNodeVisible = (id: string) => selected.has(id) || !others.has(id);
   const isVisible = (element: FlowElement) => {
-    if (element.type === "project" || element.selected) return element.selected || visible.has(element.id);
-    return element.data.nodeCount === 0 || projectNodes.some(({ id, parentId }) => parentId === element.id && visible.has(id));
+    if (element.type === "project" || selected.has(element.id)) return isNodeVisible(element.id);
+    return (
+      element.data.nodeCount === 0 ||
+      projectNodes.some(({ id, parentId }) => parentId === element.id && isNodeVisible(id))
+    );
   };
   return {
     nodes: nodes.map((node) => (isVisible(node) ? unmark(node) : mark(node))),
     edges: edges.map((edge) =>
-      edge.selected || edge.data?.connections.some(({ from, to }) => visible.has(from) && visible.has(to))
+      edge.selected || edge.data?.connections.some(({ from, to }) => isNodeVisible(from) && isNodeVisible(to))
         ? unmark(edge)
         : mark(edge),
     ),

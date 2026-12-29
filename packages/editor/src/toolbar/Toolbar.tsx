@@ -1,4 +1,4 @@
-import { type Theme } from "@protonode/core";
+import type { SearchResult, Theme } from "@protonode/core";
 import { useMessages } from "../i18n/messages.tsx";
 import { SearchBox } from "../search/SearchBox.tsx";
 import { useIsDark } from "../settings/useIsDark.ts";
@@ -11,6 +11,9 @@ export interface ToolbarProps {
   onConnectionTypeChange(type: string): void;
   theme: Theme;
   onThemeChange(theme: Theme): void;
+  /** The open diagram contains something that can be exported. */
+  canExport: boolean;
+  onReveal(result: SearchResult): void;
   onNew(): void;
   onOpenExport(): void;
   onOpenSettings(): void;
@@ -18,7 +21,7 @@ export interface ToolbarProps {
 
 export function Toolbar(props: ToolbarProps) {
   const { editor, connectionType, onConnectionTypeChange, theme, onThemeChange } = props;
-  const { onNew, onOpenExport, onOpenSettings } = props;
+  const { canExport, onReveal, onNew, onOpenExport, onOpenSettings } = props;
   const messages = useMessages();
   const { connectionTypeNames } = useTypes();
 
@@ -42,7 +45,7 @@ export function Toolbar(props: ToolbarProps) {
             />
           )}
         </button>
-        <button type="button" onClick={onOpenExport} disabled={editor.project.nodes.length === 0}>
+        <button type="button" onClick={onOpenExport} disabled={!canExport}>
           {messages.toolbar.export}
         </button>
       </div>
@@ -68,7 +71,7 @@ export function Toolbar(props: ToolbarProps) {
         </select>
       </label>
       <div className="pn-toolbar-group pn-toolbar-end">
-        <SearchBox project={editor.project} onChange={editor.change} />
+        <SearchBox project={editor.project} onChoose={onReveal} />
         <ThemeSwitch theme={theme} onChange={onThemeChange} />
         <button type="button" onClick={onOpenSettings}>
           {messages.toolbar.settings}

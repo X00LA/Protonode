@@ -60,6 +60,15 @@ export const pt: Messages = {
     expand: "Expandir grupo",
     hint: "Arraste nós para dentro ou para fora da moldura. Se você excluir o grupo, os nós dele serão mantidos.",
   },
+  diagrams: {
+    title: "Diagrama",
+    main: "Diagrama principal",
+    open: "Abrir diagrama",
+    location: "Está em",
+    elsewhere: "Conexões com outros diagramas",
+    path: "Diagramas abertos",
+    confirmRemove: (count) => `Todo o conteúdo do diagrama também será excluído. Nós dentro dele: ${count}. Continuar?`,
+  },
   templates: {
     title: "Novo projeto",
     empty: "Projeto vazio",

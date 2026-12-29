@@ -1,9 +1,19 @@
-import type { Appearance, ProjectStorage } from "@protonode/core";
+import {
+  diagramContents,
+  diagramOfChange,
+  diagramPath,
+  type Appearance,
+  type Project,
+  type ProjectStorage,
+} from "@protonode/core";
 import { ReactFlowProvider, useReactFlow } from "@xyflow/react";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Canvas } from "./canvas/Canvas.tsx";
+import { OpenDiagramContext } from "./diagrams/openDiagram.ts";
+import { useReveal } from "./diagrams/useReveal.ts";
 import "./editor.css";
 import { ExportDialog } from "./export/ExportDialog.tsx";
+import { useNodeFilter } from "./filter/useNodeFilter.ts";
 import { useGrouping } from "./groups/useGrouping.ts";
 import { MessagesProvider, systemLanguage, useMessages } from "./i18n/messages.tsx";
 import { ImagesContext } from "./images/ProjectImage.tsx";
@@ -74,7 +84,23 @@ interface ProjectViewProps {
   onSettingsChange(changes: Partial<Settings>): void;
 }
 
-function ProjectView({ editor, settings, onSettingsChange }: ProjectViewProps) {
+function ProjectView({ editor: projectEditor, settings, onSettingsChange }: ProjectViewProps) {
+  const { project } = projectEditor;
+  const [chosenDiagram, openDiagram] = useState<string | null>(null);
+  // The node of the diagram might have been deleted.
+  const diagram = project.nodes.some(({ id }) => id === chosenDiagram) ? chosenDiagram : null;
+  const contents = useMemo(() => diagramContents(project, diagram), [project, diagram]);
+  const followChange = (after: Project) => {
+    openDiagram(diagramOfChange(project, after, diagram));
+    return after;
+  };
+  const editor: ProjectEditor = {
+    ...projectEditor,
+    undo: () => followChange(projectEditor.undo()),
+    redo: () => followChange(projectEditor.redo()),
+  };
+  const filter = useNodeFilter(project);
+  const reveal = useReveal(project, openDiagram, editor.change);
   const messages = useMessages();
   const { connectionTypes } = useTypes();
   const [chosenConnectionType, setConnectionType] = useState("related");
@@ -85,7 +111,7 @@ function ProjectView({ editor, settings, onSettingsChange }: ProjectViewProps) {
   const [isExportOpen, setIsExportOpen] = useState(false);
   const [areSettingsOpen, setAreSettingsOpen] = useState(false);
   const { getNodes } = useReactFlow();
-  const { addGroup, groupNodes } = useGrouping(editor.project, editor.change);
+  const { addGroup, groupNodes } = useGrouping(contents, diagram, editor.change);
   const openNew = () => setIsNewOpen(true);
   useShortcuts(editor, {
     onNew: openNew,
@@ -93,13 +119,15 @@ function ProjectView({ editor, settings, onSettingsChange }: ProjectViewProps) {
   });
 
   return (
-    <>
+    <OpenDiagramContext value={openDiagram}>
       <Toolbar
         editor={editor}
         connectionType={connectionType}
         onConnectionTypeChange={setConnectionType}
         theme={settings.theme}
         onThemeChange={(theme) => onSettingsChange({ theme })}
+        canExport={contents.nodes.length + contents.groups.length > 0}
+        onReveal={reveal}
         onNew={openNew}
         onOpenExport={() => setIsExportOpen(true)}
         onOpenSettings={() => setAreSettingsOpen(true)}
@@ -114,14 +142,18 @@ function ProjectView({ editor, settings, onSettingsChange }: ProjectViewProps) {
       )}
       <div className="pn-workspace">
         <NodePalette
-          project={editor.project}
+          project={contents}
+          diagram={diagram}
           snapToGrid={settings.snapToGrid}
           onChange={editor.change}
           onAddGroup={addGroup}
           onEditTypes={() => setAreTypesOpen(true)}
         />
         <Canvas
-          project={editor.project}
+          key={diagram}
+          project={project}
+          diagram={diagram}
+          filter={filter}
           connectionType={connectionType}
           connectionWidth={settings.connectionWidth}
           snapToGrid={settings.snapToGrid}
@@ -129,7 +161,12 @@ function ProjectView({ editor, settings, onSettingsChange }: ProjectViewProps) {
           onAddImages={editor.addImages}
         />
         <Inspector
-          project={editor.project}
+          project={project}
+          diagram={diagram}
+          onReveal={(id) => {
+            const node = project.nodes.find((candidate) => candidate.id === id);
+            if (node) reveal({ kind: "node", node });
+          }}
           onChange={editor.change}
           onAddImages={editor.addImages}
           onGroupNodes={groupNodes}
@@ -139,7 +176,10 @@ function ProjectView({ editor, settings, onSettingsChange }: ProjectViewProps) {
       {areTypesOpen && (
         <TypesDialog project={editor.project} onChange={editor.change} onClose={() => setAreTypesOpen(false)} />
       )}
-      {isExportOpen && <ExportDialog editor={editor} onClose={() => setIsExportOpen(false)} />}
+      {isExportOpen && <ExportDialog
+          editor={editor}
+          name={diagramPath(project, diagram).at(-1)?.name || project.name}
+          onClose={() => setIsExportOpen(false)} />}
       {areSettingsOpen && (
         <SettingsDialog
           settings={settings}
@@ -147,6 +187,6 @@ function ProjectView({ editor, settings, onSettingsChange }: ProjectViewProps) {
           onClose={() => setAreSettingsOpen(false)}
         />
       )}
-    </>
+    </OpenDiagramContext>
   );
 }

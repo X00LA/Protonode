@@ -60,6 +60,15 @@ export const de: Messages = {
     expand: "Gruppe ausklappen",
     hint: "Ziehe Knoten in den Rahmen oder aus ihm heraus. Wenn du die Gruppe löschst, bleiben ihre Knoten erhalten.",
   },
+  diagrams: {
+    title: "Diagramm",
+    main: "Hauptdiagramm",
+    open: "Diagramm öffnen",
+    location: "Befindet sich in",
+    elsewhere: "Verbindungen zu anderen Diagrammen",
+    path: "Geöffnete Diagramme",
+    confirmRemove: (count) => `Alles im Diagramm wird mit gelöscht. Knoten darin: ${count}. Fortfahren?`,
+  },
   templates: {
     title: "Neues Projekt",
     empty: "Leeres Projekt",

@@ -60,6 +60,15 @@ export const es: Messages = {
     expand: "Expandir grupo",
     hint: "Arrastra nodos dentro o fuera del marco. Si eliminas el grupo, sus nodos se conservan.",
   },
+  diagrams: {
+    title: "Diagrama",
+    main: "Diagrama principal",
+    open: "Abrir diagrama",
+    location: "Se encuentra en",
+    elsewhere: "Conexiones con otros diagramas",
+    path: "Diagramas abiertos",
+    confirmRemove: (count) => `También se eliminará todo el contenido del diagrama. Nodos dentro: ${count}. ¿Continuar?`,
+  },
   templates: {
     title: "Nuevo proyecto",
     empty: "Proyecto vacío",

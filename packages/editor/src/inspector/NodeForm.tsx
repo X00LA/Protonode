@@ -6,6 +6,7 @@ import {
   type ProjectNode,
   type TypeField,
 } from "@protonode/core";
+import type { ReactNode } from "react";
 import { useMessages } from "../i18n/messages.tsx";
 import { StatusIcon } from "../status/StatusIcon.tsx";
 import { useTypes } from "../types/projectTypes.tsx";
@@ -23,9 +24,11 @@ export interface NodeFormProps {
   onChange(changes: NodeChanges, editKey?: string): void;
   onChangeStatus(operations: readonly Operation[]): void;
   onAddImages(files: readonly File[]): void;
+  /** Fields for the diagram */
+  children: ReactNode;
 }
 
-export function NodeForm({ node, onChange, onChangeStatus, onAddImages }: NodeFormProps) {
+export function NodeForm({ node, onChange, onChangeStatus, onAddImages, children }: NodeFormProps) {
   const messages = useMessages().inspector;
   const { nodeTypes, nodeTypeNames } = useTypes();
 
@@ -51,6 +54,7 @@ export function NodeForm({ node, onChange, onChangeStatus, onAddImages }: NodeFo
         properties={node.properties}
         onChange={(properties, editKey) => onChange({ properties }, editKey)}
       />
+      {children}
     </>
   );
 }

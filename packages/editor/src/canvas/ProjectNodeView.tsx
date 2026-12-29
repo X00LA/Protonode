@@ -1,5 +1,6 @@
 import { statusesOf } from "@protonode/core";
 import { Handle, Position, type NodeProps } from "@xyflow/react";
+import { DiagramLabel } from "../diagrams/DiagramLabel.tsx";
 import { useMessages } from "../i18n/messages.tsx";
 import { ProjectImage } from "../images/ProjectImage.tsx";
 import { typeStyle } from "../settings/nodeColors.ts";
@@ -8,7 +9,7 @@ import { statusStyle } from "../status/statusStyle.ts";
 import { useTypes } from "../types/projectTypes.tsx";
 import type { FlowNode } from "./flowElements.ts";
 
-export function ProjectNodeView({ data: { node } }: NodeProps<FlowNode>) {
+export function ProjectNodeView({ data: { node, innerCount } }: NodeProps<FlowNode>) {
   const messages = useMessages();
   const type = useTypes().nodeTypes.get(node.type);
   const [image] = node.images;
@@ -30,6 +31,7 @@ export function ProjectNodeView({ data: { node } }: NodeProps<FlowNode>) {
         <StatusIcons statuses={statuses} />
       </div>
       <div className="pn-node-name">{node.name || messages.inspector.unnamed}</div>
+      {innerCount > 0 && <DiagramLabel nodeId={node.id} nodeCount={innerCount} />}
       <Handle type="source" position={Position.Right} />
     </div>
   );

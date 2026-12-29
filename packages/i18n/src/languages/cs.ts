@@ -60,6 +60,15 @@ export const cs: Messages = {
     expand: "Rozbalit skupinu",
     hint: "Přetahujte uzly do rámečku nebo z něj. Když skupinu smažete, její uzly zůstanou zachovány.",
   },
+  diagrams: {
+    title: "Diagram",
+    main: "Hlavní diagram",
+    open: "Otevřít diagram",
+    location: "Nachází se v",
+    elsewhere: "Spojení s jinými diagramy",
+    path: "Otevřené diagramy",
+    confirmRemove: (count) => `Smaže se i celý obsah diagramu. Uzly uvnitř: ${count}. Pokračovat?`,
+  },
   templates: {
     title: "Nový projekt",
     empty: "Prázdný projekt",

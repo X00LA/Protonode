@@ -1,3 +1,4 @@
+import { idsInside } from "../diagrams/diagrams.ts";
 import { absolutePosition } from "../groups/groups.ts";
 import type { Project, ProjectConnection, ProjectGroup, ProjectNode } from "../model/project.ts";
 import {
@@ -48,11 +49,13 @@ export function applyOperation(project: Project, operation: Operation): Project 
       assertUnused([...project.nodes, ...project.groups], operation.node.id);
       assertNodeType(project, operation.node.type);
       if (operation.node.group !== null) find(project.groups, operation.node.group);
+      if (operation.node.diagram !== null) find(project.nodes, operation.node.diagram);
       return { ...project, nodes: [...project.nodes, operation.node] };
 
     case "updateNode":
       if (operation.changes.type !== undefined) assertNodeType(project, operation.changes.type);
       if (operation.changes.group) find(project.groups, operation.changes.group);
+      if (operation.changes.diagram) assertOutside(project, operation.changes.diagram, operation.id);
       return { ...project, nodes: update<ProjectNode>(project.nodes, operation.id, operation.changes) };
 
     case "removeNode":
@@ -60,13 +63,18 @@ export function applyOperation(project: Project, operation: Operation): Project 
       if (project.connections.some(({ from, to }) => from === operation.id || to === operation.id)) {
         throw new OperationError(`Node ${operation.id} still has connections`);
       }
+      if ([...project.nodes, ...project.groups].some(({ diagram }) => diagram === operation.id)) {
+        throw new OperationError(`The diagram of node ${operation.id} is not empty`);
+      }
       return { ...project, nodes: project.nodes.filter(({ id }) => id !== operation.id) };
 
     case "addGroup":
       assertUnused([...project.nodes, ...project.groups], operation.group.id);
+      if (operation.group.diagram !== null) find(project.nodes, operation.group.diagram);
       return { ...project, groups: [...project.groups, operation.group] };
 
     case "updateGroup":
+      if (operation.changes.diagram) find(project.nodes, operation.changes.diagram);
       return { ...project, groups: update<ProjectGroup>(project.groups, operation.id, operation.changes) };
 
     case "removeGroup":
@@ -192,6 +200,7 @@ export function invertOperation(project: Project, operation: Operation): Operati
 
 /**
  * Operations that remove the given nodes, groups and connections, and all connections of those nodes.
+ * The diagram of a node is removed with everything in it.
  * Nodes in a removed group are kept, unless they are given as well.
  */
 export function removalOperations(
@@ -199,15 +208,13 @@ export function removalOperations(
   nodeAndGroupIds: Iterable<string>,
   connectionIds: Iterable<string> = [],
 ): Operation[] {
-  const nodes = new Set(nodeAndGroupIds);
+  const chosen = new Set(nodeAndGroupIds);
+  const nodes = new Set([...chosen, ...idsInside(project, chosen)]);
   const connections = new Set(connectionIds);
   return [
     ...project.connections
       .filter(({ id, from, to }) => connections.has(id) || nodes.has(from) || nodes.has(to))
       .map(({ id }): Operation => ({ kind: "removeConnection", id })),
-    ...project.nodes
-      .filter(({ id }) => nodes.has(id))
-      .map(({ id }): Operation => ({ kind: "removeNode", id })),
     ...project.nodes
       .filter(({ id, group }) => group !== null && nodes.has(group) && !nodes.has(id))
       .map((node): Operation => ({
@@ -215,9 +222,8 @@ export function removalOperations(
         id: node.id,
         changes: { group: null, position: absolutePosition(project, node) },
       })),
-    ...project.groups
-      .filter(({ id }) => nodes.has(id))
-      .map(({ id }): Operation => ({ kind: "removeGroup", id })),
+    // The innermost diagrams first, because only nodes with an empty diagram can be removed
+    ...[...elementsByDepth(project, nodes)].reverse().flat(),
   ];
 }
 
@@ -239,6 +245,30 @@ export function connectionTypeRemoval(project: Project, typeId: string): Operati
       .map(({ id }): Operation => ({ kind: "updateConnection", id, changes: { type: "related" } })),
     { kind: "removeConnectionType", id: typeId },
   ];
+}
+
+/** Operations that remove nodes and groups, for each level of diagrams, starting with the main diagram. */
+function elementsByDepth(project: Project, ids: ReadonlySet<string>): Operation[][] {
+  const levels: Operation[][] = [];
+  let diagrams: ReadonlySet<string | null> = new Set([null]);
+  while (diagrams.size > 0) {
+    const nodes = project.nodes.filter(({ diagram }) => diagrams.has(diagram));
+    const groups = project.groups.filter(({ diagram }) => diagrams.has(diagram));
+    levels.push([
+      ...nodes.filter(({ id }) => ids.has(id)).map(({ id }): Operation => ({ kind: "removeNode", id })),
+      ...groups.filter(({ id }) => ids.has(id)).map(({ id }): Operation => ({ kind: "removeGroup", id })),
+    ]);
+    diagrams = new Set(nodes.map(({ id }) => id));
+  }
+  return levels;
+}
+
+/** Makes sure that a node is not moved into its own diagram. */
+function assertOutside(project: Project, diagram: string, nodeId: string): void {
+  find(project.nodes, diagram);
+  if (diagram === nodeId || idsInside(project, [nodeId]).has(diagram)) {
+    throw new OperationError(`Node ${nodeId} cannot be in its own diagram`);
+  }
 }
 
 function assertNodeType(project: Project, type: string): void {

@@ -366,6 +366,67 @@
   outline-offset: 8px;
 }
 
+.pn-editor button.pn-diagram-label {
+  display: block;
+  margin-top: 6px;
+  padding: 2px 8px;
+  color: inherit;
+  background: color-mix(in srgb, var(--pn-type-color) 20%, transparent);
+  border: 0;
+  border-radius: 4px;
+  font: inherit;
+  font-size: 11px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pn-editor button.pn-diagram-label:hover {
+  background: color-mix(in srgb, var(--pn-type-color) 40%, transparent);
+}
+
+.pn-diagram-path ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  max-width: 60vw;
+  margin: 0;
+  padding: 4px 12px;
+  background: var(--pn-surface);
+  border: 1px solid var(--pn-border);
+  border-radius: 6px;
+  list-style: none;
+}
+
+.pn-diagram-path li {
+  overflow-wrap: anywhere;
+}
+
+.pn-diagram-path li + li::before {
+  margin: 0 8px;
+  color: var(--pn-muted);
+  content: "›";
+}
+
+.pn-diagram-path [aria-current] {
+  font-weight: 600;
+}
+
+.pn-editor .pn-diagram-path button {
+  padding: 0;
+  color: inherit;
+  background: none;
+  border: 0;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.pn-editor .pn-inspector button.pn-link {
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+
 .pn-minimap-frame {
   opacity: 0.35;
 }

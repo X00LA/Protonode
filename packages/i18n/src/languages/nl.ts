@@ -60,6 +60,15 @@ export const nl: Messages = {
     expand: "Groep uitklappen",
     hint: "Sleep knooppunten in of uit het kader. Als je de groep verwijdert, blijven de knooppunten behouden.",
   },
+  diagrams: {
+    title: "Diagram",
+    main: "Hoofddiagram",
+    open: "Diagram openen",
+    location: "Bevindt zich in",
+    elsewhere: "Verbindingen met andere diagrammen",
+    path: "Geopende diagrammen",
+    confirmRemove: (count) => `Alles in het diagram wordt ook verwijderd. Knooppunten erin: ${count}. Doorgaan?`,
+  },
   templates: {
     title: "Nieuw project",
     empty: "Leeg project",

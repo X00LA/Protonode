@@ -18,6 +18,9 @@ const STACK_OFFSET = 5;
 /** Opacity of the area and the head of a group, as in the style sheet. */
 const GROUP_OPACITY = { area: 0.08, head: 0.22 };
 
+/** Opacity of the area behind the label of a node with a diagram, as in the style sheet. */
+const LABEL_OPACITY = 0.2;
+
 /** Images are embedded with more pixels than on the canvas, so that they stay sharp when enlarged. */
 const IMAGE_SCALE = 3;
 
@@ -38,7 +41,7 @@ export interface SvgImage {
 }
 
 /**
- * Draws the whole project as SVG, no matter which part is visible. Collapsed groups stay collapsed.
+ * Draws the open diagram as SVG, no matter which part is visible. Collapsed groups stay collapsed.
  * It only uses basic shapes and texts, so that other programs can open and edit it.
  */
 export async function createSvg(options: SvgOptions): Promise<SvgImage> {
@@ -280,7 +283,14 @@ async function drawNode(
     group.append(drawStatusIcon(icon, bounds));
   }
 
-  for (const part of box.querySelectorAll(".pn-node-type, .pn-node-name")) group.append(...drawText(part, place));
+  const label = box.querySelector(".pn-diagram-label");
+  if (label) {
+    const { x, y, width, height } = place(label.getBoundingClientRect());
+    const color = colorOf(box, "border-left-color") ?? "none";
+    group.append(element("rect", { x, y, width, height, rx: 4, fill: color, "fill-opacity": LABEL_OPACITY }));
+  }
+
+  for (const part of box.querySelectorAll(".pn-node-type, .pn-node-name, .pn-diagram-label span")) group.append(...drawText(part, place));
 
   // Connection points, but only where a connection starts or ends
   for (const side of ["target", "source"] as const) {

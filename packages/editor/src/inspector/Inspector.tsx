@@ -2,14 +2,19 @@ import type { Operation, Project } from "@protonode/core";
 import { useEdges, useNodes } from "@xyflow/react";
 import { useMessages } from "../i18n/messages.tsx";
 import { ConnectionForm } from "./ConnectionForm.tsx";
+import { DiagramField, MoveToDiagram } from "./DiagramField.tsx";
 import { GroupForm } from "./GroupForm.tsx";
 import { NodeForm } from "./NodeForm.tsx";
 import { StatusField } from "./StatusField.tsx";
 
 export interface InspectorProps {
   project: Project;
+  /** The open diagram */
+  diagram: string | null;
   onChange(operations: readonly Operation[], editKey?: string): void;
   onAddImages(nodeId: string, files: readonly File[]): void;
+  /** Shows a node, no matter in which diagram it is. */
+  onReveal(nodeId: string): void;
   /** Puts a frame around nodes. */
   onGroupNodes(ids: readonly string[]): void;
 }
@@ -31,8 +36,8 @@ export function Inspector(props: InspectorProps) {
   );
 }
 
-/** Several elements at once. Nodes can be grouped, and their status can be changed together. */
-function SelectedElements({ project, onChange, onGroupNodes, ids }: InspectorProps & { ids: readonly string[] }) {
+/** Several elements at once. Nodes can be grouped and moved, and their status can be changed together. */
+function SelectedElements({ project, diagram, onChange, onGroupNodes, ids }: InspectorProps & { ids: readonly string[] }) {
   const messages = useMessages();
   const nodes = project.nodes.filter(({ id }) => ids.includes(id));
 
@@ -45,13 +50,14 @@ function SelectedElements({ project, onChange, onGroupNodes, ids }: InspectorPro
             {messages.groups.groupNodes}
           </button>
           <StatusField nodes={nodes} onChange={onChange} />
+          <MoveToDiagram project={project} diagram={diagram} ids={ids} onChange={onChange} />
         </>
       )}
     </>
   );
 }
 
-function SelectedElement({ project, onChange, onAddImages, id }: InspectorProps & { id: string | undefined }) {
+function SelectedElement({ project, diagram, onChange, onAddImages, onReveal, id }: InspectorProps & { id: string | undefined }) {
   const messages = useMessages().inspector;
   const findNode = (nodeId: string | undefined) => project.nodes.find((node) => node.id === nodeId);
 
@@ -64,7 +70,9 @@ function SelectedElement({ project, onChange, onAddImages, id }: InspectorProps 
         onChange={(changes, editKey) => onChange([{ kind: "updateNode", id: node.id, changes }], editKey)}
         onChangeStatus={onChange}
         onAddImages={(files) => onAddImages(node.id, files)}
-      />
+      >
+        <DiagramField project={project} node={node} onChange={onChange} onReveal={onReveal} />
+      </NodeForm>
     );
   }
 
@@ -76,7 +84,9 @@ function SelectedElement({ project, onChange, onAddImages, id }: InspectorProps 
         group={group}
         nodeCount={project.nodes.filter((member) => member.group === group.id).length}
         onChange={(changes, editKey) => onChange([{ kind: "updateGroup", id: group.id, changes }], editKey)}
-      />
+      >
+        <MoveToDiagram project={project} diagram={diagram} ids={[group.id]} onChange={onChange} />
+      </GroupForm>
     );
   }
 

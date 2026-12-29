@@ -61,6 +61,15 @@ export const zh: Messages = {
     expand: "展开分组",
     hint: "可以将节点拖入或拖出边框。删除分组时，其中的节点会保留。",
   },
+  diagrams: {
+    title: "图表",
+    main: "主图表",
+    open: "打开图表",
+    location: "所在位置",
+    elsewhere: "与其他图表的连接",
+    path: "已打开的图表",
+    confirmRemove: (count) => `图表中的所有内容也会被删除。其中的节点：${count}。要继续吗？`,
+  },
   templates: {
     title: "新建项目",
     empty: "空白项目",

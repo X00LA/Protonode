@@ -6,7 +6,9 @@ import { typeStyle } from "../settings/nodeColors.ts";
 import { useTypes, type ShownNodeType } from "../types/projectTypes.tsx";
 
 export interface NodePaletteProps {
+  /** Only the contents of the open diagram */
   project: Project;
+  diagram: string | null;
   snapToGrid: boolean;
   onChange(operations: readonly Operation[]): void;
   onAddGroup(): void;
@@ -14,7 +16,7 @@ export interface NodePaletteProps {
 }
 
 /** Bar with a button for each node type that adds a node of this type, one for groups, and one to edit the types. */
-export function NodePalette({ project, snapToGrid, onChange, onAddGroup, onEditTypes }: NodePaletteProps) {
+export function NodePalette({ project, diagram, snapToGrid, onChange, onAddGroup, onEditTypes }: NodePaletteProps) {
   const messages = useMessages();
   const { nodeTypes } = useTypes();
   const newPosition = useNewPosition();
@@ -22,7 +24,12 @@ export function NodePalette({ project, snapToGrid, onChange, onAddGroup, onEditT
   const add = ({ id, name: typeName }: ShownNodeType) => {
     const position = newPosition({ snapToGrid, index: project.nodes.length });
     const name = isBuiltInNodeType(id) ? messages.newNodeNames[id] : typeName;
-    onChange([{ kind: "addNode", node: { ...createNode(id, name, position), ...placeOnCanvas(project, position, USUAL_NODE_SIZE) } }]);
+    const node = {
+      ...createNode(id, name, position),
+      ...placeOnCanvas(project, position, USUAL_NODE_SIZE),
+      diagram,
+    };
+    onChange([{ kind: "addNode", node }]);
   };
 
   return (

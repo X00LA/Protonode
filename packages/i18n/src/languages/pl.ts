@@ -60,6 +60,15 @@ export const pl: Messages = {
     expand: "Rozwiń grupę",
     hint: "Przeciągaj węzły do ramki lub poza nią. Jeśli usuniesz grupę, jej węzły zostaną zachowane.",
   },
+  diagrams: {
+    title: "Diagram",
+    main: "Diagram główny",
+    open: "Otwórz diagram",
+    location: "Znajduje się w",
+    elsewhere: "Połączenia z innymi diagramami",
+    path: "Otwarte diagramy",
+    confirmRemove: (count) => `Cała zawartość diagramu również zostanie usunięta. Węzły wewnątrz: ${count}. Kontynuować?`,
+  },
   templates: {
     title: "Nowy projekt",
     empty: "Pusty projekt",

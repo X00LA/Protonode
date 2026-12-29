@@ -1,8 +1,6 @@
-import { frameOperations, searchProject, statusesOf, type Operation, type Project, type SearchResult } from "@protonode/core";
+import { diagramPath, searchProject, statusesOf, type Project, type SearchResult } from "@protonode/core";
 import type { Messages } from "@protonode/i18n";
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
-import { useNodeSize } from "../canvas/useNodeSize.ts";
-import { useSelect } from "../canvas/useSelect.ts";
 import { useMessages } from "../i18n/messages.tsx";
 import { typeStyle } from "../settings/nodeColors.ts";
 import { StatusIcons } from "../status/StatusIcon.tsx";
@@ -12,15 +10,13 @@ const MAX_RESULTS = 50;
 
 export interface SearchBoxProps {
   project: Project;
-  onChange(operations: readonly Operation[]): void;
+  onChoose(result: SearchResult): void;
 }
 
-/** Search field with a list of matching nodes, groups and connections. Choosing one selects it and moves it into view. */
-export function SearchBox({ project, onChange }: SearchBoxProps) {
+/** Search field with a list of matching nodes, groups and connections. */
+export function SearchBox({ project, onChoose }: SearchBoxProps) {
   const messages = useMessages();
   const types = useTypes();
-  const select = useSelect();
-  const sizeOf = useNodeSize();
   const [query, setQuery] = useState("");
   const [isOpen, setIsOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -47,16 +43,7 @@ export function SearchBox({ project, onChange }: SearchBoxProps) {
   }, []);
 
   const choose = (result: SearchResult) => {
-    const id = idOf(result);
-    const elements = result.kind === "connection" ? [result.connection.from, result.connection.to] : [id];
-    // The result might be hidden in a collapsed group.
-    const groups = project.nodes.filter((node) => elements.includes(node.id)).map(({ group }) => group);
-    onChange(
-      project.groups
-        .filter((group) => group.isCollapsed && groups.includes(group.id))
-        .flatMap(({ id }) => frameOperations(project, id, { isCollapsed: false }, sizeOf)),
-    );
-    select(id, elements);
+    onChoose(result);
     setIsOpen(false);
   };
 
@@ -124,13 +111,14 @@ interface ResultTextProps {
 
 function ResultText({ result, project, messages, types }: ResultTextProps) {
   if (result.kind === "node") {
-    const { name, type } = result.node;
+    const { name, type, diagram } = result.node;
+    const place = diagramPath(project, diagram).map((node) => node.name || messages.inspector.unnamed);
     return (
       <>
         <span className="pn-search-color" style={typeStyle(types.nodeTypes.get(type)?.color)} />
         <span>{name || messages.inspector.unnamed}</span>
         <StatusIcons statuses={statusesOf(result.node)} />
-        <span className="pn-search-type">{types.nodeTypeNames[type]}</span>
+        <span className="pn-search-type">{[types.nodeTypeNames[type], ...place.slice(-1)].join(" · ")}</span>
       </>
     );
   }

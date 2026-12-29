@@ -60,6 +60,15 @@ export const it: Messages = {
     expand: "Espandi gruppo",
     hint: "Trascina i nodi dentro o fuori dalla cornice. Se elimini il gruppo, i suoi nodi vengono mantenuti.",
   },
+  diagrams: {
+    title: "Diagramma",
+    main: "Diagramma principale",
+    open: "Apri diagramma",
+    location: "Si trova in",
+    elsewhere: "Collegamenti ad altri diagrammi",
+    path: "Diagrammi aperti",
+    confirmRemove: (count) => `Verrà eliminato anche tutto il contenuto del diagramma. Nodi all’interno: ${count}. Continuare?`,
+  },
   templates: {
     title: "Nuovo progetto",
     empty: "Progetto vuoto",

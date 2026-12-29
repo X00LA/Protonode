@@ -28,13 +28,14 @@ export function createNode(type: string, name: string, position: Position): Proj
     tags: [],
     properties: {},
     images: [],
+    diagram: null,
     group: null,
     position,
   };
 }
 
 export function createGroup(name: string, color: string, position: Position, size: Size): ProjectGroup {
-  return { id: createId(), name, color, position, size, isCollapsed: false };
+  return { id: createId(), name, color, diagram: null, position, size, isCollapsed: false };
 }
 
 export function createNodeType(color: string): NodeType {

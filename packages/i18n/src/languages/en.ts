@@ -59,6 +59,15 @@ export const en = {
     expand: "Expand group",
     hint: "Drag nodes into or out of the frame. If you delete the group, its nodes are kept.",
   },
+  diagrams: {
+    title: "Diagram",
+    main: "Main diagram",
+    open: "Open diagram",
+    location: "Located in",
+    elsewhere: "Connections to other diagrams",
+    path: "Open diagrams",
+    confirmRemove: (count: number) => `Everything in the diagram will be deleted as well. Nodes inside: ${count}. Continue?`,
+  },
   templates: {
     title: "New project",
     empty: "Empty project",

@@ -45,6 +45,7 @@ my-game/
       "id": "5b0c1f0e6d2a4c55a3b1f7d7f7a1c008",
       "name": "The north",
       "color": "#2f9e8f",
+      "diagram": null,
       "position": { "x": 360, "y": 120 },
       "size": { "width": 240, "height": 180 },
       "isCollapsed": false
@@ -61,6 +62,7 @@ my-game/
       "tags": ["main character"],
       "properties": { "Age": "32" },
       "images": ["5b0c1f0e6d2a4c55a3b1f7d7f7a1c003.png"],
+      "diagram": null,
       "group": null,
       "position": { "x": 100, "y": 200 }
     },
@@ -74,6 +76,7 @@ my-game/
       "tags": [],
       "properties": {},
       "images": [],
+      "diagram": null,
       "group": "5b0c1f0e6d2a4c55a3b1f7d7f7a1c008",
       "position": { "x": 40, "y": 80 }
     }
@@ -90,7 +93,7 @@ my-game/
 }
 ```
 
-All fields are required, except `groups`, `group`, `stage` and `flags`. Empty texts, lists and objects are allowed. Protonode does not keep fields that are not described here when it saves a project.
+All fields are required, except `groups`, `group`, `diagram`, `stage` and `flags`. Empty texts, lists and objects are allowed. Protonode does not keep fields that are not described here when it saves a project.
 
 ## Project
 
@@ -139,7 +142,8 @@ The values are in the `properties` of the nodes, always as text. Numbers have a 
 | `tags` | List of texts | Tags. Those that Protonode shows for the stage and the flags are not included. |
 | `properties` | Object with texts | Custom properties: the name of the property and its value |
 | `images` | List of texts | File names of the images in the `images` folder. The canvas shows the first one. |
-| `group` | Text or `null` | ID of the group that contains the node. `null` or missing: no group |
+| `diagram` | Text or `null` | ID of the node whose diagram contains this node, see [Diagrams](#diagrams). `null` or missing: main diagram |
+| `group` | Text or `null` | ID of the group that contains the node. It has to be in the same diagram. `null` or missing: no group |
 | `position` | Object | Top left corner of the node: `x` grows to the right, `y` grows downwards. For nodes in a group, the distance from the top left corner of the group; for all others, the position on the canvas |
 
 ## Groups
@@ -151,11 +155,18 @@ A group is a frame with a name. It contains the nodes that have its ID as `group
 | `id` | Text | Unique among all nodes and groups, never changes |
 | `name` | Text | Name in plain text |
 | `color` | Text | Color with six hexadecimal digits, such as `#1f6fe0` |
+| `diagram` | Text or `null` | ID of the node whose diagram contains this group. `null` or missing: main diagram |
 | `position` | Object | Top left corner of the frame on the canvas: `x` and `y` |
 | `size` | Object | `width` and `height` of the frame, also while the group is collapsed |
 | `isCollapsed` | `true` or `false` | Whether Protonode shows only a small box instead of the frame and its nodes |
 
 Later groups in the list are on top of earlier ones. Groups cannot contain other groups.
+
+## Diagrams
+
+Every node can have its own diagram, for example a city with its districts. There is no list of diagrams: a diagram consists of all nodes and groups with the ID of the outer node as `diagram`. Each one has its own canvas with its own positions. Everything else is in the main diagram.
+
+A node cannot be in its own diagram, not even indirectly.
 
 ## Connections
 
@@ -167,7 +178,7 @@ Later groups in the list are on top of earlier ones. Groups cannot contain other
 | `from` | Text | ID of the node where the connection starts |
 | `to` | Text | ID of the node where the connection ends |
 
-Both nodes have to exist in the project.
+Both nodes have to exist in the project. They can be in different diagrams. An outer diagram then shows the connection at the node whose diagram contains the end.
 
 ## IDs
 
@@ -187,4 +198,4 @@ Protonode opens projects of all older versions and saves them in the current one
 |---|---|---|
 | 1 | 0.1.0 | First version |
 | 2 | 0.2.0 | Nodes have `images`, `stage` and `flags` |
-| 3 | 0.3.0 | Projects have `nodeTypes`, `connectionTypes` and `groups`, nodes have `group` |
+| 3 | 0.3.0 | Projects have `nodeTypes`, `connectionTypes` and `groups`, nodes have `group` and `diagram` |

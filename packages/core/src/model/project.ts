@@ -24,7 +24,9 @@ export interface ProjectNode {
   readonly properties: Readonly<Record<string, string>>;
   /** Names of image files that belong to the project. The first one is shown on the canvas. */
   readonly images: readonly string[];
-  /** ID of the group that the node belongs to */
+  /** ID of the node whose diagram contains this node, or `null` for the main diagram */
+  readonly diagram: string | null;
+  /** ID of the group that the node belongs to. It is in the same diagram. */
   readonly group: string | null;
   /** Relative to the group, or on the canvas if the node is in no group */
   readonly position: Position;
@@ -36,6 +38,8 @@ export interface ProjectGroup {
   readonly name: string;
   /** Hex color such as "#1f6fe0" */
   readonly color: string;
+  /** ID of the node whose diagram contains this group, or `null` for the main diagram */
+  readonly diagram: string | null;
   readonly position: Position;
   /** Size of the frame when the group is not collapsed */
   readonly size: Size;

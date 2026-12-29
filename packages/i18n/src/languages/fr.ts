@@ -60,6 +60,15 @@ export const fr: Messages = {
     expand: "Développer le groupe",
     hint: "Faites glisser des nœuds dans le cadre ou hors de celui-ci. Si vous supprimez le groupe, ses nœuds sont conservés.",
   },
+  diagrams: {
+    title: "Diagramme",
+    main: "Diagramme principal",
+    open: "Ouvrir le diagramme",
+    location: "Se trouve dans",
+    elsewhere: "Liaisons vers d’autres diagrammes",
+    path: "Diagrammes ouverts",
+    confirmRemove: (count) => `Tout le contenu du diagramme sera aussi supprimé. Nœuds à l’intérieur : ${count}. Continuer ?`,
+  },
   templates: {
     title: "Nouveau projet",
     empty: "Projet vide",

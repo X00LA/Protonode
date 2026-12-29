@@ -25,6 +25,7 @@ The team server (Milestone 4) will be added as `apps/server`. It will reuse `cor
 packages/core/src/
   appearance/    Available languages and themes
   model/         Project, nodes, their status, connections, types and functions to create them
+  diagrams/      Which nodes belong to which diagram, and moving them to another one
   groups/        Which nodes belong to a group when something is moved or resized
   operations/    All possible changes, and undo/redo
   search/        Search in nodes, groups and connections, filter for nodes
@@ -36,7 +37,8 @@ packages/i18n/src/
 packages/editor/src/
   Editor.tsx     Puts the parts of the interface together
   state/         Open project, unsaved changes, shortcuts
-  canvas/        Display of nodes and connections (React Flow)
+  canvas/        Display of one diagram (React Flow)
+  diagrams/      Opening diagrams, and the path to the open one
   groups/        Display of groups, and functions to create them
   images/        Images of the open project
   export/        Export as PNG and SVG

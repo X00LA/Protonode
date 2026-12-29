@@ -1,5 +1,7 @@
 import {
   absolutePosition,
+  diagramContents,
+  representativesIn,
   type Position,
   type Project,
   type ProjectConnection,
@@ -12,14 +14,14 @@ import type { CSSProperties } from "react";
 import type { ShownConnectionType, ShownTypes } from "../types/projectTypes.tsx";
 
 /** React Flow's view of a project node. */
-export type FlowNode = Node<{ node: ProjectNode }, "project">;
+export type FlowNode = Node<{ node: ProjectNode; innerCount: number }, "project">;
 
 /** React Flow's view of a group: a frame with nodes inside, or a small box if it is collapsed. */
 export type FlowGroup = Node<{ group: ProjectGroup; nodeCount: number }, "frame" | "collapsed">;
 
 export type FlowElement = FlowNode | FlowGroup;
 
-/** One connection, or several that end at the same collapsed group and are shown as a single line. */
+/** One connection, or several that end inside of the same group or node and are shown as a single line. */
 export type FlowEdge = Edge<{ connections: readonly ProjectConnection[] }>;
 
 /** Distance between the lines of the grid. */
@@ -28,17 +30,21 @@ export const GRID_SIZE = 20;
 /** Used for nodes that have never been shown, because their group is collapsed. */
 export const USUAL_NODE_SIZE: Size = { width: 140, height: 52 };
 
-/** Groups come first, because React Flow needs to know them before their nodes. */
-export function toFlowElements({ groups, nodes }: Pick<Project, "groups" | "nodes">): FlowElement[] {
+/** Nodes and groups of one diagram. Groups come first, because React Flow needs to know them before their nodes. */
+export function toFlowElements(project: Project, diagram: string | null): FlowElement[] {
+  const { groups, nodes } = diagramContents(project, diagram);
+  const innerNodes = Map.groupBy(project.nodes, (node) => node.diagram);
   const collapsed = collapsedGroups(groups);
   const nodeCounts = Map.groupBy(nodes, ({ group }) => group);
   return [
     ...groups.map((group) => toFlowGroup(group, nodeCounts.get(group.id)?.length ?? 0)),
-    ...nodes.map((node) => toFlowNode(node, node.group !== null && collapsed.has(node.group))),
+    ...nodes.map((node) =>
+      toFlowNode(node, innerNodes.get(node.id)?.length ?? 0, node.group !== null && collapsed.has(node.group)),
+    ),
   ];
 }
 
-function toFlowNode(node: ProjectNode, isHidden: boolean): FlowNode {
+function toFlowNode(node: ProjectNode, innerCount: number, isHidden: boolean): FlowNode {
   return {
     id: node.id,
     type: "project",
@@ -46,7 +52,7 @@ function toFlowNode(node: ProjectNode, isHidden: boolean): FlowNode {
     // All of them are always set, so that merging replaces old values.
     parentId: node.group ?? undefined,
     hidden: isHidden,
-    data: { node },
+    data: { node, innerCount },
     // Nothing that is not visible can be deleted by accident.
     ...(isHidden && { selected: false }),
   };
@@ -66,30 +72,41 @@ function toFlowGroup(group: ProjectGroup, nodeCount: number): FlowGroup {
   };
 }
 
-/** Connections of nodes in collapsed groups lead to the group. Those within such a group are not shown. */
+/**
+ * Connections as they are shown in one diagram. Those of nodes in collapsed groups lead to the group,
+ * and those of nodes in the diagram of another node lead to that node.
+ */
 export function toFlowEdges(
-  { groups, nodes, connections }: Pick<Project, "groups" | "nodes" | "connections">,
+  project: Project,
+  diagram: string | null,
   types: ShownTypes,
   width: number,
 ): FlowEdge[] {
-  const collapsed = collapsedGroups(groups);
-  const groupOf = new Map(nodes.map(({ id, group }) => [id, group]));
+  const collapsed = collapsedGroups(project.groups);
+  const groupOf = new Map(project.nodes.map(({ id, group }) => [id, group]));
+  const representative = representativesIn(project, diagram);
   const shownEnd = (nodeId: string) => {
-    const group = groupOf.get(nodeId) ?? null;
-    return group !== null && collapsed.has(group) ? group : nodeId;
+    const node = representative(nodeId);
+    const group = (node !== null && groupOf.get(node)) || null;
+    return group !== null && collapsed.has(group) ? group : node;
   };
 
-  const lines = Map.groupBy(
-    connections.filter(({ from, to }) => shownEnd(from) !== shownEnd(to) || shownEnd(from) === from),
-    ({ id, from, to }) => {
-      const [source, target] = [shownEnd(from), shownEnd(to)];
-      return source === from && target === to ? id : `${source} ${target}`;
-    },
-  );
-  return [...lines].map(([key, bundle]) => {
-    const [first] = bundle as [ProjectConnection, ...ProjectConnection[]];
-    const ends = { source: shownEnd(first.from), target: shownEnd(first.to) };
-    if (bundle.length === 1) return { ...toFlowEdge(bundle, types, width), id: first.id, ...ends };
+  const lines = new Map<string, { source: string; target: string; bundle: ProjectConnection[] }>();
+  for (const connection of project.connections) {
+    const { id, from, to } = connection;
+    const [source, target] = [shownEnd(from), shownEnd(to)];
+    if (source === null || target === null) continue;
+    // Both ends are inside of the same group or node, unless a node is connected to itself.
+    if (source === target && (source !== from || target !== to)) continue;
+    const key = source === from && target === to ? id : `${source} ${target}`;
+    const line = lines.get(key);
+    if (line) line.bundle.push(connection);
+    else lines.set(key, { source, target, bundle: [connection] });
+  }
+  return [...lines].map(([key, { source, target, bundle }]) => {
+    const ends = { source, target };
+    const [first] = bundle;
+    if (first && bundle.length === 1) return { ...toFlowEdge(bundle, types, width), id: first.id, ...ends };
     // Not a connection that could be edited or deleted
     return { ...toFlowEdge(bundle, types, width), id: key, ...ends, selectable: false, focusable: false, deletable: false };
   });

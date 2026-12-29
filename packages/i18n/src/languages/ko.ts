@@ -60,6 +60,15 @@ export const ko: Messages = {
     expand: "그룹 펼치기",
     hint: "노드를 프레임 안이나 밖으로 끌어다 놓으세요. 그룹을 삭제해도 노드는 유지됩니다.",
   },
+  diagrams: {
+    title: "다이어그램",
+    main: "기본 다이어그램",
+    open: "다이어그램 열기",
+    location: "위치",
+    elsewhere: "다른 다이어그램과의 연결",
+    path: "열린 다이어그램",
+    confirmRemove: (count) => `다이어그램의 모든 내용도 삭제됩니다. 내부 노드: ${count}. 계속할까요?`,
+  },
   templates: {
     title: "새 프로젝트",
     empty: "빈 프로젝트",
